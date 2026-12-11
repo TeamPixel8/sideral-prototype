@@ -25,13 +25,24 @@
   };
 
   /* 1. page swaps */
-  function show(file, fromHash) {
-    realFetch(file).then(function (r) { return r.text(); }).then(function (html) {
+  /* The page you opened is kept in memory, so going back to it needs no download. */
+  var loaded = {};
+  loaded[window.__PREVIEW_CURRENT__] = { main: document.querySelector('#main').innerHTML, bodyClass: document.body.className };
+
+  function load(file) {
+    if (loaded[file]) return Promise.resolve(loaded[file]);
+    return realFetch(file).then(function (r) { if (!r.ok) throw new Error('not found'); return r.text(); }).then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html');
-      var next = doc.querySelector('#main');
-      if (!next) return;
-      document.querySelector('#main').innerHTML = next.innerHTML;
-      document.body.className = doc.body.className;
+      var main = doc.querySelector('#main');
+      if (!main) throw new Error('no content');
+      loaded[file] = { main: main.innerHTML, bodyClass: doc.body.className };
+      return loaded[file];
+    });
+  }
+  function show(file, fromHash) {
+    load(file).then(function (page) {
+      document.querySelector('#main').innerHTML = page.main;
+      document.body.className = page.bodyClass;
       window.scrollTo(0, 0);
       document.querySelectorAll('#main video[autoplay]').forEach(function (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
       document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = cart.item_count; });

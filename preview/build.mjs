@@ -212,7 +212,7 @@ async function renderPage(p) {
   let html = await engine.parseAndRender(layout, { content_for_layout: content }, { globals: p.globals });
   // Point store URLs at the static preview files. Anything not built stays as-is and the preview script explains it.
   html = html.replace(/href="(\/[^"#?]*)"/g, (m, url) => (routeMap[url] ? `href="${routeMap[url]}"` : m));
-  return html.replace('</body>', `<script>window.__PREVIEW_PAGES__=${JSON.stringify(Object.fromEntries(pages.map((x) => [x.file, x.hash])))}</script><script src="preview.js"></script></body>`);
+  return html.replace('</body>', `<script>window.__PREVIEW_PAGES__=${JSON.stringify(Object.fromEntries(pages.map((x) => [x.file, x.hash])))};window.__PREVIEW_CURRENT__=${JSON.stringify(p.file)}</script><script src="preview.js"></script></body>`);
 }
 
 /* ---------------------------------------------------------------- build */
