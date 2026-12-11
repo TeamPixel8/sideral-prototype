@@ -1,6 +1,6 @@
 {%- comment -%}
   Product card. Used on the home page, the collection page and the product page.
-  Reads these product metafields (namespace "custom"): short_title, audience, accent,
+  Reads these product metafields (namespace "custom"): short_title, audience,
   card_tag, card_description, facts, price_note. All are optional.
   Usage: {% render 'card-product', product: product %}
 {%- endcomment -%}
@@ -9,9 +9,8 @@
   assign card_title = info.short_title.value | default: product.title
   assign image = product.featured_image
 -%}
-<article class="card-product{% if info.accent.value == 'folic' %} card-product--folic{% endif %}" data-audience="{{ info.audience.value | default: 'adults' }}">
+<article class="card-product" data-audience="{{ info.audience.value | default: 'adults' }}">
   <div class="card-product__media">
-    {% render 'halo' %}
     {%- if image -%}
       <img src="{{ image | image_url: width: 900 }}" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy">
     {%- endif -%}

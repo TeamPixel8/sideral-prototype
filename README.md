@@ -72,7 +72,6 @@ Create these in Settings > Custom data > Products. Namespace is `custom`. All ar
 | --- | --- | --- | --- |
 | `short_title` | Single line text | `Forte INT.` | Card title, product page title |
 | `audience` | Single line text | `adults` or `children` | Filter buttons on Shop all |
-| `accent` | Single line text | `folic` | Magenta ring on Folic cards. Leave empty for red |
 | `card_tag` | Single line text | `3 boxes · save 5%` | Small tag on the card picture |
 | `card_description` | Single line text | `One capsule a day.` | Card text |
 | `facts` | List of single line text | `30 capsules`, `Vegan` | Small chips on the card |
