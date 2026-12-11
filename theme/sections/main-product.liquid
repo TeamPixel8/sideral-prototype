@@ -1,0 +1,174 @@
+{%- comment -%}
+  Product page, top part: picture gallery on the left, buying options on the right.
+
+  Product metafields used here (namespace "custom", all optional):
+    short_title    short name, for example "Forte INT."
+    intro          one or two sentences under the title
+    highlights     list of short points (shown as bullets)
+    pack_label     label for this pack size, for example "1 box · 30 capsules"
+    pack_sibling   the other pack size of the same product (a product reference)
+    npn            Health Canada licence number
+
+  Subscriptions: the "How often" choice appears when the product has a selling plan
+  (set up in the Appstle app). Until then, the section can show a sample of it. The sample
+  is switched on in the section settings and does not change the order.
+{%- endcomment -%}
+{%- liquid
+  assign info = product.metafields.custom
+  assign short_title = info.short_title.value | default: product.title
+  assign sibling = info.pack_sibling.value
+  assign variant = product.selected_or_first_available_variant
+  assign image = product.featured_image
+  assign has_plan = false
+  if product.selling_plan_groups.size > 0
+    assign has_plan = true
+    assign plan_group = product.selling_plan_groups | first
+    assign plan = plan_group.selling_plans | first
+  endif
+-%}
+<section class="product">
+  <div class="product__panel">
+    <div class="gallery" data-gallery>
+      <div class="gallery__main">
+        {%- if image -%}
+          <img data-gallery-main src="{{ image | image_url: width: 1400 }}" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" fetchpriority="high">
+        {%- endif -%}
+      </div>
+      {%- if product.images.size > 1 -%}
+        <div class="gallery__thumbs">
+          {%- for thumb in product.images -%}
+            <button type="button" class="gallery__thumb" data-thumb="{{ thumb | image_url: width: 1400 }}" data-alt="{{ thumb.alt | escape }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ 'accessibility.show_image' | t: number: forloop.index }}">
+              <img src="{{ thumb | image_url: width: 200 }}" alt="" width="{{ thumb.width }}" height="{{ thumb.height }}" loading="lazy">
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="buy">
+      <nav class="breadcrumb xs muted" aria-label="{{ 'accessibility.breadcrumb' | t }}">
+        <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> /
+        <a href="{{ routes.all_products_collection_url }}">{{ 'general.shop' | t }}</a> /
+        <span aria-current="page">{{ short_title | escape }}</span>
+      </nav>
+
+      <h1 class="h3 buy__title">
+        {%- if info.short_title.value != blank -%}{{ section.settings.title_prefix | escape }} {% endif -%}
+        {{- short_title | escape -}}
+      </h1>
+      {% render 'rating', product: product %}
+
+      {%- if info.intro.value != blank -%}
+        <p>{% render 'copy', text: info.intro.value %}</p>
+      {%- else -%}
+        <div class="rte">{{ product.description }}</div>
+      {%- endif -%}
+
+      {%- if info.highlights.value != blank -%}
+        <ul class="bullets">
+          {%- for point in info.highlights.value -%}
+            <li>{% render 'copy', text: point %}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if info.pack_label.value != blank -%}
+        <div class="buy__group">
+          <p class="label muted">{{ 'products.how_many' | t }}</p>
+          <div class="option-pills">
+            <span class="option-pill" aria-current="true">{{ info.pack_label.value | escape }}</span>
+            {%- if sibling -%}
+              <a class="option-pill" href="{{ sibling.url }}">{{ sibling.metafields.custom.pack_label.value | default: sibling.title | escape }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- form 'product', product, class: 'buy__group', data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+
+        <fieldset class="buy__group">
+          <legend class="label muted">{{ 'products.how_often' | t }}</legend>
+          {%- if has_plan -%}
+            {%- assign allocation = variant.selling_plan_allocations | where: 'selling_plan_group_id', plan_group.id | first -%}
+            <label class="plan">
+              <input type="radio" name="selling_plan" value="{{ plan.id }}">
+              <span class="plan__text"><span class="plan__title">{{ plan_group.name | escape }}</span><span class="small muted">{{ plan.name | escape }}</span></span>
+              <span class="plan__price">{{ allocation.price | default: variant.price | money }}</span>
+            </label>
+          {%- elsif section.settings.show_subscription_sample -%}
+            <label class="plan">
+              <input type="radio" name="purchase_option_sample" value="subscribe">
+              <span class="plan__text"><span class="plan__title">{% render 'copy', text: section.settings.subscription_title %}</span><span class="small muted">{% render 'copy', text: section.settings.subscription_text %}</span></span>
+              <span class="plan__price"><mark class="todo">[price]</mark></span>
+            </label>
+          {%- endif -%}
+          <label class="plan">
+            <input type="radio" name="{% if has_plan %}selling_plan{% else %}purchase_option_sample{% endif %}" value="" checked>
+            <span class="plan__text"><span class="plan__title">{{ 'products.one_time' | t }}</span><span class="small muted">{{ 'products.one_time_note' | t }}</span></span>
+            <span class="plan__price">{{ variant.price | money }}</span>
+          </label>
+          {%- if info.price_note.value != blank -%}
+            <p class="xs muted">{{ info.price_note.value | escape }}</p>
+          {%- endif -%}
+        </fieldset>
+
+        <div class="buy__row">
+          <div class="stepper" data-stepper>
+            <button type="button" data-step="-1" aria-label="{{ 'products.decrease' | t }}">−</button>
+            <label class="visually-hidden" for="quantity-{{ section.id }}">{{ 'products.quantity' | t }}</label>
+            <input id="quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1" max="99" inputmode="numeric">
+            <button type="button" data-step="1" aria-label="{{ 'products.increase' | t }}">+</button>
+          </div>
+          <button type="submit" class="btn btn--primary"{% unless product.available %} disabled{% endunless %}>
+            {%- if product.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+          </button>
+        </div>
+      {%- endform -%}
+
+      <div class="buy__foot">
+        <p class="xs muted">
+          {{- section.settings.trust_line | escape -}}
+          {%- if info.npn.value != blank %} · {{ 'products.npn' | t: number: info.npn.value }}{% endif -%}
+        </p>
+        {%- if section.settings.pharmacy_label != blank -%}
+          <p class="small" style="margin-top: 8px;"><a class="link" href="{{ settings.pharmacy_url | default: '#' }}">{{ section.settings.pharmacy_label | escape }} {% render 'arrow' %}</a></p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} The four number tiles sit inside the same white panel. {%- endcomment -%}
+    {%- liquid
+      assign facts = info
+      if info.stats.value == blank and sibling
+        assign facts = sibling.metafields.custom
+      endif
+    -%}
+    {%- if facts.stats.value != blank -%}
+      <ul class="stats">
+        {%- for stat in facts.stats.value -%}
+          <li class="stat">
+            <p class="stat__value">{{ stat.value | escape }}</p>
+            <p class="small muted stat__label">{% render 'copy', text: stat.label %}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "text", "id": "title_prefix", "label": "Text before the short product name", "default": "SiderAL®" },
+    { "type": "text", "id": "trust_line", "label": "Line under the button", "default": "Free shipping over $200 · Ships across Canada" },
+    { "type": "text", "id": "pharmacy_label", "label": "Where-to-buy link label", "default": "Prefer a pharmacy? See where to buy" },
+    { "type": "header", "content": "Subscription sample" },
+    { "type": "paragraph", "content": "Shown only while the product has no real subscription plan. It is for review and does not change the order." },
+    { "type": "checkbox", "id": "show_subscription_sample", "label": "Show the sample", "default": true },
+    { "type": "text", "id": "subscription_title", "label": "Sample title", "default": "Subscribe and save [0]%" },
+    { "type": "text", "id": "subscription_text", "label": "Sample text", "default": "Delivered every 30 days. Skip or cancel any time." }
+  ]
+}
+{% endschema %}

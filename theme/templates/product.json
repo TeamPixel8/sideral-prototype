@@ -1,0 +1,51 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "title_prefix": "SiderAL®",
+        "trust_line": "Free shipping over $200 · Ships across Canada",
+        "pharmacy_label": "Prefer a pharmacy? See where to buy",
+        "show_subscription_sample": true,
+        "subscription_title": "Subscribe and save [0]%",
+        "subscription_text": "Delivered every 30 days. Skip or cancel any time."
+      }
+    },
+    "dosing": {
+      "type": "product-dosing",
+      "settings": {
+        "label": "How to take it",
+        "warning_title": "Keep out of reach of children",
+        "warning_text": "There is enough iron in this package to seriously harm a child. Always read and follow the label."
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "How much is shipping?", "answer": "$9.99 in the GTA and $14.99 elsewhere in Canada. Orders over $200 ship free." } },
+        "q2": { "type": "question", "settings": { "question": "Can I buy it at a pharmacy?", "answer": "Yes. Selected Shoppers Drug Mart stores and Origins Pharmacy carry SiderAL®, and any pharmacy can order it through McKesson." } },
+        "q3": { "type": "question", "settings": { "question": "How does Subscribe and save work?", "answer": "[To come from Sigma: the saving, how often it ships, and how to skip or cancel.]" } },
+        "q4": { "type": "question", "settings": { "question": "Can I take it with other medication?", "answer": "[Answer to come from Sigma's medical team.]" } },
+        "q5": { "type": "question", "settings": { "question": "What if I need to return it?", "answer": "[Returns policy to come from Sigma.]" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5"],
+      "settings": { "heading": "Before you buy.", "text": "" }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Other ways to take it.",
+        "products": [
+          "sideral®-forte-int-full-pack-of-30-capsules",
+          "sideral®-folic-full-pack-of-30-sachets",
+          "sideral®-gocce-p-pediatric-drop-formulation-4-5g"
+        ],
+        "show_quiz_card": true,
+        "quiz_heading": "Not sure which one?",
+        "quiz_text": "Four quick questions and we will point you to the right SiderAL®.",
+        "quiz_label": "Take the quiz"
+      }
+    }
+  },
+  "order": ["main", "dosing", "faq", "related"]
+}

@@ -1,0 +1,75 @@
+{
+  "shop": {
+    "name": "SiderAL® Iron Canada",
+    "description": "SiderAL® Sucrosomial® iron supplements, shipped across Canada.",
+    "url": "https://shop.sideraliron.ca",
+    "currency": "CAD"
+  },
+  "collection_order": [
+    "sideral®-forte-int-full-pack-of-30-capsules",
+    "sideral®-folic-full-pack-of-30-sachets",
+    "sideral®-gocce-p-pediatric-drop-formulation-4-5g",
+    "sideral®-forte-int-full-pack-of-30-capsules-x-3-pack-free-shipping",
+    "sideral®-folic-full-pack-of-30-sachets-3-full-boxes-5-discount"
+  ],
+  "product_slugs": {
+    "sideral®-forte-int-full-pack-of-30-capsules": "forte-int",
+    "sideral®-folic-full-pack-of-30-sachets": "folic",
+    "sideral®-gocce-p-pediatric-drop-formulation-4-5g": "gocce-p",
+    "sideral®-forte-int-full-pack-of-30-capsules-x-3-pack-free-shipping": "forte-int-3-boxes",
+    "sideral®-folic-full-pack-of-30-sachets-3-full-boxes-5-discount": "folic-3-boxes"
+  },
+  "media": {
+    "logo.png": [700, 300],
+    "hero-poster.jpg": [1600, 900],
+    "hero-photo.jpg": [1416, 720],
+    "sucrosome.webp": [654, 619]
+  },
+  "preview_settings": {
+    "theme": { "logo": "logo.png" },
+    "hero-video": { "video": { "file": "hero.mp4", "poster": "hero-poster.jpg" }, "image": "hero-poster.jpg" },
+    "science-teaser": { "image": "sucrosome.webp" }
+  },
+  "menus": {
+    "main-menu": { "title": "Main menu", "links": [
+      { "title": "Shop", "url": "/collections/all", "links": [
+        { "title": "Forte INT. capsules", "url": "/products/sideral®-forte-int-full-pack-of-30-capsules", "links": [] },
+        { "title": "Folic sachets", "url": "/products/sideral®-folic-full-pack-of-30-sachets", "links": [] },
+        { "title": "Gocce P drops for children", "url": "/products/sideral®-gocce-p-pediatric-drop-formulation-4-5g", "links": [] },
+        { "title": "Shop all", "url": "/collections/all", "links": [] }
+      ] },
+      { "title": "Science", "url": "/pages/science", "links": [] },
+      { "title": "Learn", "url": "/blogs/learn", "links": [] },
+      { "title": "Where to buy", "url": "/pages/where-to-buy", "links": [] }
+    ] },
+    "footer-shop": { "title": "Shop", "links": [
+      { "title": "Forte INT.", "url": "/products/sideral®-forte-int-full-pack-of-30-capsules", "links": [] },
+      { "title": "Folic", "url": "/products/sideral®-folic-full-pack-of-30-sachets", "links": [] },
+      { "title": "Gocce P (Kids)", "url": "/products/sideral®-gocce-p-pediatric-drop-formulation-4-5g", "links": [] },
+      { "title": "Subscribe & Save", "url": "/pages/subscribe-and-save", "links": [] }
+    ] },
+    "footer-learn": { "title": "Learn", "links": [
+      { "title": "Iron deficiency 101", "url": "/pages/iron-deficiency-101", "links": [] },
+      { "title": "Blog", "url": "/blogs/learn", "links": [] },
+      { "title": "Iron quiz", "url": "/pages/quiz", "links": [] },
+      { "title": "FAQ", "url": "/pages/faq", "links": [] }
+    ] },
+    "footer-support": { "title": "Support", "links": [
+      { "title": "Where to buy", "url": "/pages/where-to-buy", "links": [] },
+      { "title": "Contact", "url": "/pages/contact", "links": [] },
+      { "title": "Shipping & returns", "url": "/policies/shipping-policy", "links": [] },
+      { "title": "Track order", "url": "/account", "links": [] }
+    ] },
+    "footer-professionals": { "title": "Professionals", "links": [
+      { "title": "Professionals hub", "url": "/pages/professionals", "links": [] },
+      { "title": "Clinical studies", "url": "/pages/clinical-evidence", "links": [] },
+      { "title": "Pharmacy ordering", "url": "/pages/pharmacy-ordering", "links": [] },
+      { "title": "Wholesale", "url": "/pages/wholesale", "links": [] }
+    ] },
+    "footer-legal": { "title": "Legal", "links": [
+      { "title": "Privacy", "url": "/policies/privacy-policy", "links": [] },
+      { "title": "Terms", "url": "/policies/terms-of-service", "links": [] },
+      { "title": "Shipping", "url": "/policies/shipping-policy", "links": [] }
+    ] }
+  }
+}

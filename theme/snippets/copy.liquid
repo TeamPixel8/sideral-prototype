@@ -1,0 +1,6 @@
+{%- comment -%}
+  Prints plain text. Anything in [square brackets] is copy that is still to come
+  from the client, so it is highlighted. Remove the brackets and the highlight goes.
+  Usage: {% render 'copy', text: section.settings.text %}
+{%- endcomment -%}
+{{- text | escape | newline_to_br | replace: '[', '<mark class="todo">[' | replace: ']', ']</mark>' -}}

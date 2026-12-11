@@ -1,0 +1,80 @@
+{%- comment -%}
+  Two columns: questions on the left, where-to-buy tiles on the right.
+  Questions use the browser's own <details> element, so they work without JavaScript.
+{%- endcomment -%}
+<section class="section wrap">
+  <div class="split">
+    <div>
+      <div class="section-head"><h2 class="h2">{{ section.settings.faq_heading | escape }}</h2></div>
+      <div class="faq">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'question' -%}
+            <details {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.question | escape }}</summary>
+              <div class="faq__answer"><p>{% render 'copy', text: block.settings.answer %}</p></div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    <div>
+      <div class="section-head"><h2 class="h2">{{ section.settings.retailers_heading | escape }}</h2></div>
+      <ul class="retailers">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'retailer' -%}
+            <li class="retailer" {{ block.shopify_attributes }}>
+              <span class="retailer__logo xs">
+                {%- if block.settings.logo -%}
+                  <img src="{{ block.settings.logo | image_url: width: 320 }}" alt="" width="{{ block.settings.logo.width }}" height="{{ block.settings.logo.height }}" loading="lazy">
+                {%- else -%}
+                  <mark class="todo">[logo]</mark>
+                {%- endif -%}
+              </span>
+              <p class="strong">{{ block.settings.name | escape }}</p>
+              <p class="small muted">{% render 'copy', text: block.settings.text %}</p>
+              {%- if block.settings.link_label != blank -%}
+                <a class="link" href="{{ block.settings.link | default: '#' }}">{{ block.settings.link_label | escape }}<span class="visually-hidden">: {{ block.settings.name | escape }}</span> {% render 'arrow' %}</a>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+      {%- if section.settings.retailers_note != blank -%}
+        <p class="xs muted" style="margin-top: 16px;">{% render 'copy', text: section.settings.retailers_note %}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ and where to buy",
+  "settings": [
+    { "type": "text", "id": "faq_heading", "label": "Questions heading", "default": "Good questions." },
+    { "type": "text", "id": "retailers_heading", "label": "Where to buy heading", "default": "Where to buy." },
+    { "type": "text", "id": "retailers_note", "label": "Note under the tiles" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer" }
+      ]
+    },
+    {
+      "type": "retailer",
+      "name": "Where-to-buy tile",
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "Logo" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Retailer" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ and where to buy" }]
+}
+{% endschema %}

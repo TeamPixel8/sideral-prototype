@@ -1,0 +1,143 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-video",
+      "settings": {
+        "scrim": "#756748",
+        "heading": "Low iron?\nStart here.",
+        "text": "Three ways to take SiderAL®, shipped across Canada or picked up at your pharmacy.",
+        "price_product": "sideral®-forte-int-full-pack-of-30-capsules",
+        "price_prefix": "From",
+        "price_note": "Free shipping over $200",
+        "button_label": "Shop now",
+        "button_link": "/collections/all",
+        "button_2_label": "Find a pharmacy",
+        "button_2_link": "/pages/where-to-buy"
+      }
+    },
+    "quiz": {
+      "type": "quiz-teaser",
+      "settings": {
+        "heading": "Which SiderAL® is right for you?",
+        "question": "Question 1 of 4 · Who is it for?",
+        "options": "Me\nMy child\nSomeone I care for",
+        "button_label": "Start the quiz"
+      }
+    },
+    "products": {
+      "type": "featured-products",
+      "blocks": {
+        "shipping": { "type": "message", "settings": { "title": "Free shipping over $200", "text": "$9.99 in the GTA, $14.99 elsewhere in Canada." } },
+        "subscribe": { "type": "message", "settings": { "title": "Subscribe and save [0]%", "text": "Skip or cancel any time." } },
+        "pharmacies": { "type": "message", "settings": { "title": "Also in pharmacies", "text": "Ask your pharmacist or find one near you." } }
+      },
+      "block_order": ["shipping", "subscribe", "pharmacies"],
+      "settings": {
+        "heading": "Three ways to take it.",
+        "products": [
+          "sideral®-forte-int-full-pack-of-30-capsules",
+          "sideral®-folic-full-pack-of-30-sachets",
+          "sideral®-gocce-p-pediatric-drop-formulation-4-5g"
+        ],
+        "link_label": "Shop all",
+        "link": "/collections/all"
+      }
+    },
+    "save": {
+      "type": "ways-to-save",
+      "blocks": {
+        "subscribe": {
+          "type": "subscribe",
+          "settings": {
+            "heading": "Subscribe & Save",
+            "text": "A new box at your door before the last one runs out.",
+            "bullets": "Save [0]% on every order\nDelivered every 30 days\nSkip or cancel any time",
+            "button_label": "Start a subscription",
+            "button_link": "/collections/all"
+          }
+        },
+        "packs": {
+          "type": "packs",
+          "settings": {
+            "heading": "Three boxes, 5% off.",
+            "text": "A three-month supply in one order.",
+            "products": [
+              "sideral®-forte-int-full-pack-of-30-capsules-x-3-pack-free-shipping",
+              "sideral®-folic-full-pack-of-30-sachets-3-full-boxes-5-discount"
+            ],
+            "button_label": "Shop three-packs",
+            "button_link": "/collections/all"
+          }
+        }
+      },
+      "block_order": ["subscribe", "packs"],
+      "settings": { "heading": "Two ways to save." }
+    },
+    "compare": {
+      "type": "comparison-table",
+      "blocks": {
+        "row1": { "type": "row", "settings": { "label": "Iron protected through the stomach", "footnote": "1", "ours": true, "other": false } },
+        "row2": { "type": "row", "settings": { "label": "No metallic aftertaste", "footnote": "1", "ours": true, "other": false } },
+        "row3": { "type": "row", "settings": { "label": "Gentle on the stomach", "footnote": "1", "ours": true, "other": false } },
+        "row4": { "type": "row", "settings": { "label": "Can be taken without water (Folic)", "footnote": "", "ours": true, "other": false } }
+      },
+      "block_order": ["row1", "row2", "row3", "row4"],
+      "settings": {
+        "heading": "Not all iron is built the same.",
+        "text": "A plain comparison, so people can see the difference before they buy.",
+        "column_ours": "SiderAL® Sucrosomial® iron",
+        "column_other": "Conventional iron salts",
+        "note": "1 [client-approved claim] These lines paraphrase the PharmaNutra brand book. Sigma to approve the wording and sources for Canada before anything goes live."
+      }
+    },
+    "science": {
+      "type": "science-teaser",
+      "settings": {
+        "label": "Sucrosomial® Technology",
+        "heading": "The iron is on the inside.",
+        "text": "Each sucrosome holds the iron inside a protective matrix. [client-approved claim]",
+        "link_label": "See how it works",
+        "link": "/pages/science"
+      }
+    },
+    "author": {
+      "type": "author-articles",
+      "blocks": {
+        "a1": { "type": "article", "settings": { "tag": "Iron science", "title": "Oral iron vs IV iron: what patients need to know", "link": "/blogs/learn" } },
+        "a2": { "type": "article", "settings": { "tag": "Guide", "title": "What is iron deficiency? Causes, symptoms and treatment", "link": "/blogs/learn" } },
+        "a3": { "type": "article", "settings": { "tag": "Patient story", "title": "Sara's story: iron deficiency in teen athletes", "link": "/blogs/learn" } }
+      },
+      "block_order": ["a1", "a2", "a3"],
+      "settings": {
+        "quote": "[A short quote from Dr Rozario on why he writes about iron. To come from Sigma.]",
+        "initials": "DR",
+        "name": "Dr Duncan Rozario",
+        "role": "Chief Medical Officer, Sigma Life Sciences"
+      }
+    },
+    "faq": {
+      "type": "faq-retailers",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "How do I take SiderAL® Forte INT.?", "answer": "Adults 18 and over: one capsule once a day with a glass of water, or as directed by your doctor." } },
+        "q2": { "type": "question", "settings": { "question": "Is there one for children?", "answer": "Yes. SiderAL® Gocce P is made for children. One serving is 1 mL a day. [Age range to confirm with Sigma]" } },
+        "q3": { "type": "question", "settings": { "question": "How much is shipping?", "answer": "$9.99 in the GTA and $14.99 elsewhere in Canada. Orders over $200 ship free." } },
+        "q4": { "type": "question", "settings": { "question": "Can my pharmacy order it?", "answer": "Yes. Pharmacies can order SiderAL® through McKesson. The order numbers are on the Where to Buy page." } },
+        "r1": { "type": "retailer", "settings": { "name": "Online, from us", "text": "Ships across Canada.", "link_label": "Shop now", "link": "/collections/all" } },
+        "r2": { "type": "retailer", "settings": { "name": "Shoppers Drug Mart", "text": "Selected stores in the GTA and Surrey, BC.", "link_label": "See stores", "link": "/pages/where-to-buy" } },
+        "r3": { "type": "retailer", "settings": { "name": "Origins Pharmacy", "text": "Three locations.", "link_label": "See stores", "link": "/pages/where-to-buy" } },
+        "r4": { "type": "retailer", "settings": { "name": "Find a pharmacy", "text": "Search by city or postal code.", "link_label": "Search", "link": "/pages/where-to-buy" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "r1", "r2", "r3", "r4"],
+      "settings": {
+        "faq_heading": "Good questions.",
+        "retailers_heading": "Where to buy.",
+        "retailers_note": "[Retailer logos and the full pharmacy list to come from Sigma.]"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": { "heading": "Iron, explained by doctors.", "text": "One short email a month. No spam, unsubscribe any time." }
+    }
+  },
+  "order": ["hero", "quiz", "products", "save", "compare", "science", "author", "faq", "newsletter"]
+}

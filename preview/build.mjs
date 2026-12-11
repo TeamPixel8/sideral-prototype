@@ -1,0 +1,250 @@
+/* Local preview builder.
+   Renders the Shopify theme in /theme to static HTML in /dist, without a Shopify store.
+   It uses LiquidJS plus small stand-ins for the Shopify-only tags, filters and objects the theme uses.
+   The data comes from /preview/data (real products copied from the live shop, plus proposed metafields).
+
+   This is a preview tool only. Nothing in /preview is part of the theme.
+   Run:  npm run build   (or: npm run serve) */
+
+import { Liquid, Value } from 'liquidjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const THEME = path.join(ROOT, 'theme');
+const PREVIEW = path.join(ROOT, 'preview');
+const DIST = path.join(ROOT, 'dist');
+const read = (p) => fs.readFileSync(p, 'utf8');
+const readJson = (p) => JSON.parse(read(p).replace(/^\s*\/\*[\s\S]*?\*\//, ''));
+
+/* ------------------------------------------------------------------ data */
+const live = readJson(path.join(PREVIEW, 'data/products.live.json')).products;
+const store = readJson(path.join(PREVIEW, 'data/store.json'));
+const metafields = readJson(path.join(PREVIEW, 'data/metafields.json'));
+
+const mediaFiles = new Set(fs.readdirSync(path.join(PREVIEW, 'media/products')));
+const localImage = (src) => {
+  const base = path.basename(src.split('?')[0]).replace(/\.\w+$/, '');
+  return mediaFiles.has(base + '.webp') ? 'media/products/' + base + '.webp' : null; // no local copy: left out of the preview
+};
+const cents = (s) => Math.round(parseFloat(s) * 100);
+const wrapMetafields = (obj = {}) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, { value: v }]));
+
+const products = {};
+for (const p of live) {
+  const mf = metafields[p.handle] || {};
+  let images = p.images.map((i) => ({ src: localImage(i.src), width: i.width, height: i.height, alt: p.title, aspect_ratio: i.width / i.height })).filter((i) => i.src);
+  // Preview only: show the pack-with-contents shot first, as the design does. On the store, reorder the product media instead.
+  if (mf._first_image) images.sort((a, b) => (b.src.includes(mf._first_image) ? 1 : 0) - (a.src.includes(mf._first_image) ? 1 : 0));
+  images = images.filter((i) => !(mf._hide_images || []).some((h) => i.src.includes(h)));
+  const variants = p.variants.map((v) => ({ id: v.id, title: v.title, price: cents(v.price), available: v.available }));
+  const custom = Object.fromEntries(Object.entries(mf).filter(([k]) => !k.startsWith('_')));
+  products[p.handle] = {
+    id: p.id, title: p.title, handle: p.handle, url: '/products/' + p.handle, vendor: p.vendor, type: p.product_type,
+    description: p.body_html, content: p.body_html, tags: p.tags,
+    price: variants[0].price, price_min: variants[0].price, available: variants.some((v) => v.available),
+    featured_image: images[0], images, variants, selected_or_first_available_variant: variants[0],
+    selling_plan_groups: [],
+    metafields: { custom: wrapMetafields(custom), reviews: {} },
+  };
+}
+// Product-reference metafields hold handles in the data file. Swap them for the product objects.
+for (const p of Object.values(products)) {
+  const c = p.metafields.custom;
+  if (c.pack_sibling) c.pack_sibling = { value: products[c.pack_sibling.value] };
+  if (c.related) c.related = { value: c.related.value.map((h) => products[h]).filter(Boolean) };
+}
+const ordered = store.collection_order.map((h) => products[h]);
+const collectionAll = { title: 'Shop all', handle: 'all', url: '/collections/all', description: '', products: ordered, products_count: ordered.length, all_products_count: ordered.length };
+const collections = { all: collectionAll, 'full-selection': collectionAll };
+
+const imageObject = (file) => (file ? { src: 'media/' + file, width: store.media[file]?.[0], height: store.media[file]?.[1], alt: '' } : null);
+const videoObject = (v) => (v ? { sources: [{ url: 'media/' + v.file, mime_type: 'video/mp4', format: 'mp4' }], preview_image: imageObject(v.poster), aspect_ratio: 16 / 9 } : null);
+
+/* Theme settings: defaults from settings_schema.json, values from settings_data.json */
+function themeSettings() {
+  const defs = readJson(path.join(THEME, 'config/settings_schema.json')).flatMap((g) => g.settings || []);
+  const values = readJson(path.join(THEME, 'config/settings_data.json')).current;
+  return resolveSettings(defs, { ...values, ...(store.preview_settings.theme || {}) });
+}
+
+/* -------------------------------------------------------------- routing */
+const pages = [
+  { file: 'index.html', hash: 'home', template: 'index', route: '/', title: 'SiderAL® Iron Canada' },
+  { file: 'collection.html', hash: 'shop-all', template: 'collection', route: '/collections/all', title: 'Shop all', scope: { collection: collectionAll } },
+  ...ordered.map((p) => ({ file: 'product-' + store.product_slugs[p.handle] + '.html', hash: store.product_slugs[p.handle], template: 'product', route: p.url, title: p.title, scope: { product: p } })),
+];
+const routeMap = Object.fromEntries(pages.map((p) => [p.route, p.file]));
+routeMap['/collections/full-selection'] = 'collection.html';
+routeMap['/collections'] = 'collection.html';
+
+/* --------------------------------------------------------------- engine */
+const engine = new Liquid({ root: [path.join(THEME, 'snippets')], partials: [path.join(THEME, 'snippets')], extname: '.liquid', cache: false, strictFilters: true });
+const kw = (args) => Object.fromEntries(args.filter(Array.isArray));
+
+const locale = readJson(path.join(THEME, 'locales/en.default.json'));
+engine.registerFilter('t', (key, ...args) => {
+  let text = String(key).split('.').reduce((o, k) => (o == null ? o : o[k]), locale);
+  if (typeof text !== 'string') throw new Error('Missing translation: ' + key);
+  for (const [k, v] of args.filter(Array.isArray)) text = text.replace(new RegExp('{{\\s*' + k + '\\s*}}', 'g'), v);
+  return text;
+});
+engine.registerFilter('default_errors', () => '');
+engine.registerFilter('preload_tag', (url, ...args) => { const o = kw(args); return `<link rel="preload" href="${url}" as="${o.as || ''}"${o.type ? ` type="${o.type}"` : ''}${o.crossorigin ? ' crossorigin' : ''}>`; });
+engine.registerFilter('default_pagination', () => '');
+engine.registerFilter('asset_url', (v) => 'assets/' + v);
+engine.registerFilter('stylesheet_tag', (v) => `<link rel="stylesheet" href="${v}">`);
+engine.registerFilter('script_tag', (v) => `<script src="${v}"></script>`);
+engine.registerFilter('image_url', (img) => (!img ? '' : typeof img === 'string' ? img : img.src || img.featured_image?.src || ''));
+engine.registerFilter('money', (c) => '$' + (Number(c || 0) / 100).toFixed(2));
+engine.registerFilter('video_tag', (video, ...args) => {
+  if (!video) return '';
+  const o = kw(args);
+  const flags = ['autoplay', 'loop', 'muted', 'controls', 'playsinline'].filter((k) => o[k]).map((k) => (k === 'playsinline' ? 'playsinline' : k)).join(' ');
+  return `<video ${flags} preload="metadata" poster="${video.preview_image?.src || ''}">${video.sources.map((s) => `<source src="${s.url}" type="${s.mime_type}">`).join('')}</video>`;
+});
+
+// {% paginate x by n %} ... {% endpaginate %}: the preview shows everything on one page
+engine.registerTag('paginate', {
+  parse(token, remain) {
+    this.templates = [];
+    const stream = this.liquid.parser.parseStream(remain)
+      .on('tag:endpaginate', () => stream.stop())
+      .on('template', (tpl) => this.templates.push(tpl))
+      .on('end', () => { throw new Error('paginate tag was not closed'); });
+    stream.start();
+  },
+  * render(ctx, emitter) { yield this.liquid.renderer.renderTemplates(this.templates, ctx, emitter); },
+});
+// {% sections 'header-group' %}
+engine.registerTag('sections', {
+  parse(token) { this.group = token.args.replace(/['"\s]/g, ''); },
+  * render(ctx, emitter) { emitter.write(yield renderGroup(this.group)); },
+});
+// {% form 'product', product, class: 'x' %} ... {% endform %}
+engine.registerTag('form', {
+  parse(token, remain) {
+    this.args = token.args;
+    this.templates = [];
+    const stream = this.liquid.parser.parseStream(remain)
+      .on('tag:endform', () => stream.stop())
+      .on('template', (tpl) => this.templates.push(tpl))
+      .on('end', () => { throw new Error('form tag was not closed'); });
+    stream.start();
+  },
+  * render(ctx, emitter) {
+    const type = (this.args.match(/^\s*['"]([\w-]+)['"]/) || [])[1];
+    let attrs = '';
+    for (const m of this.args.matchAll(/([\w-]+):\s*('[^']*'|"[^"]*"|[\w.[\]]+)/g)) {
+      const v = yield new Value(m[2], this.liquid).value(ctx, false);
+      attrs += ` ${m[1]}="${v ?? ''}"`;
+    }
+    const action = { product: '/cart/add', cart: '/cart', customer: '/contact#contact_form', localization: '/localization' }[type] || '/';
+    emitter.write(`<form method="post" action="${action}" accept-charset="UTF-8"${attrs}><input type="hidden" name="form_type" value="${type}">`);
+    yield this.liquid.renderer.renderTemplates(this.templates, ctx, emitter);
+    emitter.write('</form>');
+  },
+});
+
+/* ----------------------------------------------------- section rendering */
+let page = null; // the page being rendered (sections tag and filters read it)
+
+function splitSchema(src) {
+  const m = src.match(/{%-?\s*schema\s*-?%}([\s\S]*?){%-?\s*endschema\s*-?%}/);
+  const body = (m ? src.replace(m[0], '') : src).replace(/{%-?\s*style\s*-?%}/g, '<style>').replace(/{%-?\s*endstyle\s*-?%}/g, '</style>');
+  return { body, schema: m ? JSON.parse(m[1]) : {} };
+}
+function resolveSettings(defs = [], values = {}) {
+  const out = {};
+  for (const d of defs) {
+    if (!d.id) continue;
+    const v = values[d.id] ?? d.default;
+    switch (d.type) {
+      case 'product': out[d.id] = products[v] || null; break;
+      case 'product_list': out[d.id] = (v || []).map((h) => products[h]).filter(Boolean); break;
+      case 'collection': out[d.id] = collections[v] || null; break;
+      case 'link_list': out[d.id] = store.menus[v] || null; break;
+      case 'image_picker': out[d.id] = imageObject(v); break;
+      case 'video': out[d.id] = videoObject(v); break;
+      case 'url': out[d.id] = v || null; break;
+      default: out[d.id] = v ?? '';
+    }
+  }
+  return out;
+}
+async function renderSection(id, cfg, group) {
+  const { body, schema } = splitSchema(read(path.join(THEME, 'sections', cfg.type + '.liquid')));
+  const override = store.preview_settings[cfg.type] || {}; // media that only exists in the preview
+  const settings = resolveSettings(schema.settings, { ...cfg.settings, ...override });
+  const order = cfg.block_order || Object.keys(cfg.blocks || {});
+  const blocks = order.map((bid) => {
+    const b = cfg.blocks[bid];
+    const def = (schema.blocks || []).find((x) => x.type === b.type) || {};
+    return { id: bid, type: b.type, settings: resolveSettings(def.settings, b.settings), shopify_attributes: '' };
+  });
+  const html = await engine.parseAndRender(body, { section: { id, type: cfg.type, settings, blocks } }, { globals: page.globals });
+  const tag = schema.tag || 'div';
+  const cls = ['shopify-section', group ? 'shopify-section-group-' + group : '', schema.class || ''].filter(Boolean).join(' ');
+  return `<${tag} id="shopify-section-${id}" class="${cls}">${html}</${tag}>`;
+}
+async function renderGroup(name) {
+  const g = readJson(path.join(THEME, 'sections', name + '.json'));
+  let html = '';
+  for (const id of g.order) html += await renderSection(`sections--${name}__${id}`, g.sections[id], name);
+  return html;
+}
+async function renderPage(p) {
+  page = p;
+  p.globals = {
+    shop: store.shop, settings: themeSettings(), cart: { item_count: 0, items: [], total_price: 0 },
+    routes: { root_url: '/', cart_url: '/cart', search_url: '/search', account_url: '/account', all_products_collection_url: '/collections/all' },
+    request: { locale: { iso_code: 'en' }, page_type: p.template },
+    template: { name: p.template }, page_title: p.title, page_description: store.shop.description, canonical_url: p.route,
+    collections, all_products: products, linklists: store.menus,
+    content_for_header: '<!-- content_for_header: Shopify adds its scripts here on a real store -->',
+    ...(p.scope || {}),
+  };
+  const tpl = readJson(path.join(THEME, 'templates', p.template + '.json'));
+  let content = '';
+  for (const id of tpl.order) content += await renderSection(`template--preview__${id}`, tpl.sections[id]);
+  const layout = splitSchema(read(path.join(THEME, 'layout/theme.liquid'))).body;
+  let html = await engine.parseAndRender(layout, { content_for_layout: content }, { globals: p.globals });
+  // Point store URLs at the static preview files. Anything not built stays as-is and the preview script explains it.
+  html = html.replace(/href="(\/[^"#?]*)"/g, (m, url) => (routeMap[url] ? `href="${routeMap[url]}"` : m));
+  return html.replace('</body>', `<script>window.__PREVIEW_PAGES__=${JSON.stringify(Object.fromEntries(pages.map((x) => [x.file, x.hash])))}</script><script src="preview.js"></script></body>`);
+}
+
+/* ---------------------------------------------------------------- build */
+fs.rmSync(DIST, { recursive: true, force: true });
+fs.mkdirSync(DIST, { recursive: true });
+fs.cpSync(path.join(THEME, 'assets'), path.join(DIST, 'assets'), { recursive: true });
+fs.cpSync(path.join(PREVIEW, 'media'), path.join(DIST, 'media'), { recursive: true });
+fs.copyFileSync(path.join(PREVIEW, 'shell.js'), path.join(DIST, 'preview.js'));
+
+const rendered = {};
+for (const p of pages) {
+  rendered[p.file] = await renderPage(p);
+  fs.writeFileSync(path.join(DIST, p.file), rendered[p.file]);
+  console.log('built', p.file);
+}
+
+/* One self-contained page for sharing (styles, fonts and scripts inlined; no <html>/<head>/<body> wrapper).
+   The other pages load into it on demand. */
+{
+  const dataUri = (file, mime) => `data:${mime};base64,` + fs.readFileSync(path.join(THEME, 'assets', file)).toString('base64');
+  const html = rendered['index.html'];
+  const css = read(path.join(THEME, 'assets/base.css'));
+  const fontCss = (html.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].replace(/url\("?assets\/([\w.-]+\.woff2)"?\)/g, (m, f) => `url("${dataUri(f, 'font/woff2')}")`);
+  const body = html.slice(html.indexOf('<body'), html.lastIndexOf('</body>')).replace(/^<body[^>]*>/, '').replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, '');
+  const bodyClass = (html.match(/<body class="([^"]*)"/) || [, ''])[1];
+  const share = `<title>SiderAL shop prototype</title>
+<meta name="claude:search" content="Clickable prototype of the SiderAL Iron Canada online shop: home page with a video header, shop-all page and product pages with real products and prices. Built as a Shopify theme. Red and cream brand look.">
+<style>${fontCss}\n${css}</style>
+<div id="preview-root" class="${bodyClass}">${body}</div>
+<script>document.body.className=document.getElementById('preview-root').className;</script>
+<script>${read(path.join(THEME, 'assets/theme.js'))}</script>
+<script>${read(path.join(PREVIEW, 'shell.js'))}</script>`;
+  fs.writeFileSync(path.join(DIST, 'share.html'), share);
+  console.log('built share.html', Math.round(share.length / 1024) + ' KB');
+}

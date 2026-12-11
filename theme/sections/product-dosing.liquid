@@ -1,0 +1,59 @@
+{%- comment -%}
+  Product page: how to take it (dark panel) with a "what is in it" card.
+  Content comes from one product metafield, custom.dosing (type JSON):
+    { "heading": "...", "steps": [{ "title": "...", "text": "..." }],
+      "contents_title": "...", "ingredients": [{ "name": "...", "amount": "..." }], "non_medicinal": "..." }
+  A three-box product with no dosing of its own uses the dosing of its single box (custom.pack_sibling).
+  The warning text is required for iron products in Canada. Confirm the exact wording with the client.
+{%- endcomment -%}
+{%- liquid
+  assign info = product.metafields.custom
+  if info.dosing.value == blank and info.pack_sibling.value
+    assign info = info.pack_sibling.value.metafields.custom
+  endif
+  assign dosing = info.dosing.value
+-%}
+{%- if dosing != blank -%}
+  <section class="section panel-wrap">
+    <div class="panel dosing on-dark">
+      <div class="dosing__copy">
+        {%- if section.settings.label != blank -%}
+          <p class="chip chip--glass">{{ section.settings.label | escape }}</p>
+        {%- endif -%}
+        <h2 class="h1">{{ dosing.heading | escape | newline_to_br }}</h2>
+        <ol class="steps">
+          {%- for step in dosing.steps -%}
+            <li class="step">
+              <span><span class="step__title">{{ step.title | escape }}</span><span class="step__text">{% render 'copy', text: step.text %}</span></span>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </div>
+      <div class="contents">
+        <h3 class="h5">{{ dosing.contents_title | escape }}</h3>
+        <dl>
+          {%- for item in dosing.ingredients -%}
+            <div class="contents__row"><dt>{{ item.name | escape }}</dt><dd class="contents__amount">{{ item.amount | escape }}</dd></div>
+          {%- endfor -%}
+        </dl>
+        {%- if dosing.non_medicinal != blank -%}
+          <p class="small muted contents__other">{% render 'copy', text: dosing.non_medicinal %}</p>
+        {%- endif -%}
+        {%- if section.settings.warning_title != blank -%}
+          <p class="warning"><strong>{{ section.settings.warning_title | escape }}</strong>{{ section.settings.warning_text | escape }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product dosing",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "How to take it" },
+    { "type": "text", "id": "warning_title", "label": "Warning title", "default": "Keep out of reach of children" },
+    { "type": "textarea", "id": "warning_text", "label": "Warning text", "default": "There is enough iron in this package to seriously harm a child. Always read and follow the label." }
+  ]
+}
+{% endschema %}

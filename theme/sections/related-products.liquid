@@ -1,0 +1,38 @@
+{%- comment -%}
+  Product page: other products, plus the quiz card.
+  Pick the products in the section settings. The product being viewed and its other pack size are skipped.
+{%- endcomment -%}
+{%- liquid
+  assign sibling = product.metafields.custom.pack_sibling.value
+  assign shown = 0
+-%}
+<section class="section wrap">
+  <div class="section-head">
+    <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+  </div>
+  <div class="card-grid">
+    {%- for item in section.settings.products -%}
+      {%- if item.handle == product.handle or item.handle == sibling.handle -%}{%- continue -%}{%- endif -%}
+      {%- if shown == 2 -%}{%- break -%}{%- endif -%}
+      {% render 'card-product', product: item %}
+      {%- assign shown = shown | plus: 1 -%}
+    {%- endfor -%}
+    {%- if section.settings.show_quiz_card -%}
+      {% render 'card-quiz', heading: section.settings.quiz_heading, text: section.settings.quiz_text, label: section.settings.quiz_label %}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Other ways to take it." },
+    { "type": "product_list", "id": "products", "label": "Products to choose from", "limit": 6 },
+    { "type": "checkbox", "id": "show_quiz_card", "label": "Show the quiz card", "default": true },
+    { "type": "text", "id": "quiz_heading", "label": "Quiz card heading", "default": "Not sure which one?" },
+    { "type": "text", "id": "quiz_text", "label": "Quiz card text", "default": "Four quick questions and we will point you to the right SiderAL®." },
+    { "type": "text", "id": "quiz_label", "label": "Quiz card button", "default": "Take the quiz" }
+  ]
+}
+{% endschema %}

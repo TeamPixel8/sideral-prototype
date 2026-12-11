@@ -1,0 +1,136 @@
+/* Proposed product metafields (namespace "custom"), with the values the prototype shows.
+   Keys that start with "_" are preview-only helpers and are NOT metafields.
+   Text in [square brackets] is copy that still has to come from the client. */
+{
+  "sideral®-forte-int-full-pack-of-30-capsules": {
+    "_first_image": "SiderAL_Forte_Int_25_ENG-Front.",
+    "_hide_images": ["Screenshot"],
+    "short_title": "Forte INT.",
+    "audience": "adults",
+    "npn": "80134960",
+    "card_description": "One capsule a day. 30 mg of iron with vitamin C.",
+    "facts": ["30 capsules", "Gluten-free", "Vegan"],
+    "intro": "Sucrosomial® iron with vitamin C, in a capsule you take once a day.",
+    "highlights": ["[client-approved claim: absorption]", "[client-approved claim: tolerability]", "Gluten-free, lactose-free and vegan"],
+    "pack_label": "1 box · 30 capsules",
+    "pack_sibling": "sideral®-forte-int-full-pack-of-30-capsules-x-3-pack-free-shipping",
+    "stats": [
+      { "value": "30 mg", "label": "elemental iron per capsule" },
+      { "value": "70 mg", "label": "vitamin C per capsule" },
+      { "value": "1 a day", "label": "adults 18 and over, with a glass of water" },
+      { "value": "30", "label": "capsules per box, a one-month supply" }
+    ],
+    "dosing": {
+      "heading": "One capsule.\nOnce a day.",
+      "steps": [
+        { "title": "Take one capsule", "text": "Adults 18 and over, once a day, or as directed by your doctor." },
+        { "title": "With a glass of water", "text": "Swallow the capsule whole." },
+        { "title": "Keep going", "text": "[How long to take it: guidance from Sigma]" }
+      ],
+      "contents_title": "What is in one capsule",
+      "ingredients": [
+        { "name": "Iron (as Sucrosomial® iron)", "amount": "30 mg" },
+        { "name": "Vitamin C", "amount": "70 mg" }
+      ],
+      "non_medicinal": "[Non-medicinal ingredients: list from the Health Canada licence]"
+    }
+  },
+  "sideral®-forte-int-full-pack-of-30-capsules-x-3-pack-free-shipping": {
+    "_first_image": "SiderAL_Forte_Int_25_ENG-Front.",
+    "short_title": "Forte INT.",
+    "audience": "adults",
+    "npn": "80134960",
+    "card_tag": "3 boxes · save 5%",
+    "card_description": "A three-month supply of Forte INT. capsules.",
+    "facts": ["90 capsules", "Gluten-free", "Vegan"],
+    "intro": "Three boxes of Forte INT. capsules: a three-month supply at 5% off.",
+    "highlights": ["[client-approved claim: absorption]", "[client-approved claim: tolerability]", "Gluten-free, lactose-free and vegan"],
+    "pack_label": "3 boxes · save 5%",
+    "pack_sibling": "sideral®-forte-int-full-pack-of-30-capsules"
+  },
+  "sideral®-folic-full-pack-of-30-sachets": {
+    "_first_image": "SiderAL_Folico_30mg_-_AW_2025_CAN-Front.",
+    "_hide_images": ["Screenshot"],
+    "short_title": "Folic",
+    "audience": "adults",
+    "accent": "folic",
+    "npn": "80134956",
+    "card_description": "One sachet a day, dissolved straight in the mouth.",
+    "facts": ["30 sachets", "With folate", "No water needed"],
+    "intro": "Sucrosomial® iron with folate and vitamins C, D, B6 and B12, in a sachet that dissolves in the mouth.",
+    "highlights": ["[client-approved claim: absorption]", "[client-approved claim: taste]", "No water needed"],
+    "pack_label": "1 box · 30 sachets",
+    "pack_sibling": "sideral®-folic-full-pack-of-30-sachets-3-full-boxes-5-discount",
+    "stats": [
+      { "value": "30 mg", "label": "elemental iron per sachet" },
+      { "value": "400 mcg", "label": "folate (Quatrefolic®) per sachet" },
+      { "value": "1 a day", "label": "[who it is for: guidance from Sigma]" },
+      { "value": "30", "label": "sachets per box, a one-month supply" }
+    ],
+    "dosing": {
+      "heading": "One sachet.\nNo water needed.",
+      "steps": [
+        { "title": "Open one sachet", "text": "Once a day, or as directed by your doctor." },
+        { "title": "Pour it straight in the mouth", "text": "The powder dissolves on its own." },
+        { "title": "Keep going", "text": "[How long to take it: guidance from Sigma]" }
+      ],
+      "contents_title": "What is in one sachet",
+      "ingredients": [
+        { "name": "Iron (as Sucrosomial® iron)", "amount": "30 mg" },
+        { "name": "Folate (Quatrefolic®)", "amount": "400 mcg" },
+        { "name": "Vitamin C", "amount": "70 mg" },
+        { "name": "Vitamin D", "amount": "10 mcg" },
+        { "name": "Vitamin B6", "amount": "1 mg" },
+        { "name": "Vitamin B12", "amount": "1.75 mcg" }
+      ],
+      "non_medicinal": "[Non-medicinal ingredients: list from the Health Canada licence]"
+    }
+  },
+  "sideral®-folic-full-pack-of-30-sachets-3-full-boxes-5-discount": {
+    "_first_image": "SiderAL_Folico_30mg_-_AW_2025_CAN-Front_box",
+    "short_title": "Folic",
+    "audience": "adults",
+    "accent": "folic",
+    "npn": "80134956",
+    "card_tag": "3 boxes · save 5%",
+    "card_description": "A three-month supply of Folic sachets.",
+    "facts": ["90 sachets", "With folate", "No water needed"],
+    "intro": "Three boxes of Folic sachets: a three-month supply at 5% off.",
+    "highlights": ["[client-approved claim: absorption]", "[client-approved claim: taste]", "No water needed"],
+    "pack_label": "3 boxes · save 5%",
+    "pack_sibling": "sideral®-folic-full-pack-of-30-sachets"
+  },
+  "sideral®-gocce-p-pediatric-drop-formulation-4-5g": {
+    "_first_image": "SiderAL_Gocce_P_-_AW_25-_CAN-Front.",
+    "_hide_images": ["Screenshot_2026-03", "Screenshot_2026-04"],
+    "short_title": "Gocce P",
+    "audience": "children",
+    "npn": "80134955",
+    "card_tag": "For children",
+    "card_description": "Drops for children. 1 mL a day.",
+    "facts": ["4.5 g bottle", "7 mg iron per mL"],
+    "price_note": "Price for two packages",
+    "intro": "Sucrosomial® iron drops for children. You mix the powder with water once, then give 1 mL a day.",
+    "highlights": ["[client-approved claim: absorption]", "[client-approved claim: taste]", "Dosing syringe included [to confirm with Sigma]"],
+    "pack_label": "2 packages · 4.5 g each",
+    "stats": [
+      { "value": "7 mg", "label": "iron in each 1 mL, once mixed" },
+      { "value": "1 mL", "label": "a day [age range: guidance from Sigma]" },
+      { "value": "30 mL", "label": "of drops per bottle, once mixed" },
+      { "value": "2", "label": "packages at this price" }
+    ],
+    "dosing": {
+      "heading": "Mix once.\nThen 1 mL a day.",
+      "steps": [
+        { "title": "Add the powder and water", "text": "Pour the powder into the bottle, then add water up to the 30 mL mark." },
+        { "title": "Close, wait, shake", "text": "Let it sit for one minute, then shake well. Shake before each use." },
+        { "title": "Give 1 mL a day", "text": "[Dose by age and how to store it: guidance from Sigma]" }
+      ],
+      "contents_title": "What is in 1 mL",
+      "ingredients": [
+        { "name": "Iron (as Sucrosomial® iron)", "amount": "7 mg" }
+      ],
+      "non_medicinal": "[Non-medicinal ingredients: list from the Health Canada licence]"
+    }
+  }
+}

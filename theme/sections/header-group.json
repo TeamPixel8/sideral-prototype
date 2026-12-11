@@ -1,0 +1,9 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": { "type": "announcement-bar", "settings": { "text": "Licensed natural health product · NPN 80134960", "mobile_only": true } },
+    "header": { "type": "header", "settings": { "menu": "main-menu", "show_audience_switch": true } }
+  },
+  "order": ["announcement", "header"]
+}

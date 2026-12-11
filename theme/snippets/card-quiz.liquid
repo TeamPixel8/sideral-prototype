@@ -1,0 +1,10 @@
+{%- comment -%}
+  Red card that points to the quiz. Fills a spare cell in a product grid.
+  Usage: {% render 'card-quiz', heading: '...', text: '...', label: '...' %}
+{%- endcomment -%}
+<div class="card-quiz">
+  {% render 'halo' %}
+  <h3 class="h4">{{ heading | escape }}</h3>
+  <p>{% render 'copy', text: text %}</p>
+  <a class="btn btn--white" href="{{ settings.quiz_url | default: '#' }}">{{ label | escape }} {% render 'arrow' %}</a>
+</div>

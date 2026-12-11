@@ -1,0 +1,36 @@
+{%- comment -%}
+  Quiz bar under the hero. It only shows the first question as a teaser.
+  The real quiz needs an app (for example Recommenda) or custom work. The button goes to the quiz page.
+{%- endcomment -%}
+{%- assign options = section.settings.options | newline_to_br | split: '<br />' -%}
+<div class="panel-wrap quiz-bar">
+  <div class="quiz-bar__inner">
+    <h2 class="h6">{{ section.settings.heading | escape }}</h2>
+    <div>
+      <div class="quiz-bar__steps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <p class="small muted">{{ section.settings.question | escape }}</p>
+    </div>
+    <div class="quiz-bar__options" data-choice-group role="group" aria-label="{{ section.settings.question | escape }}">
+      {%- for option in options -%}
+        {%- assign label = option | strip -%}
+        {%- if label != blank -%}
+          <button type="button" class="pill" data-choice="{{ label | escape }}" aria-pressed="false">{{ label | escape }}</button>
+        {%- endif -%}
+      {%- endfor -%}
+      <a class="btn btn--primary" href="{{ settings.quiz_url | default: '#' }}">{{ section.settings.button_label | escape }} {% render 'arrow' %}</a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Quiz teaser",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Which SiderAL® is right for you?" },
+    { "type": "text", "id": "question", "label": "First question", "default": "Question 1 of 4 · Who is it for?" },
+    { "type": "textarea", "id": "options", "label": "Answers (one per line)", "default": "Me\nMy child\nSomeone I care for" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Start the quiz" }
+  ],
+  "presets": [{ "name": "Quiz teaser" }]
+}
+{% endschema %}

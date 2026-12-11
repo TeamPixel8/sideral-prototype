@@ -1,0 +1,85 @@
+{%- comment -%} Footer: big sign-off line with two buttons, link columns, legal line. {%- endcomment -%}
+<footer class="footer panel-wrap">
+  <div class="panel footer__panel">
+    {% render 'halo' %}
+    <div class="footer__top">
+      <h2 class="display footer__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>
+      <div class="footer__actions">
+        {%- if section.settings.button_label != blank -%}
+          <a class="btn btn--white" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.button_2_label != blank -%}
+          <a class="btn btn--ghost" href="{{ settings.pharmacy_url | default: '#' }}">{{ section.settings.button_2_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="footer__cols">
+      {%- for block in section.blocks -%}
+        <div class="footer__col" {{ block.shopify_attributes }}>
+          {%- if block.type == 'menu' -%}
+            <h3 class="label footer__col-title">{{ block.settings.title | default: block.settings.menu.title | escape }}</h3>
+            <ul>
+              {%- for link in block.settings.menu.links -%}
+                <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
+            <h3 class="label footer__col-title">{{ block.settings.title | escape }}</h3>
+            {%- assign lines = block.settings.text | newline_to_br | split: '<br />' -%}
+            {%- for line in lines -%}
+              {%- assign item = line | strip -%}
+              {%- if item != blank -%}<p>{{ item | escape }}</p>{%- endif -%}
+            {%- endfor -%}
+            {%- if block.settings.email != blank -%}
+              <a href="mailto:{{ block.settings.email | escape }}">{{ block.settings.email | escape }}</a>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="footer__legal">
+      <p>{{ section.settings.credit | escape }}</p>
+      <p>
+        {%- for link in section.settings.legal_menu.links -%}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>{% unless forloop.last %} · {% endunless %}
+        {%- endfor -%}
+      </p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Start with\nthe right iron." },
+    { "type": "text", "id": "button_label", "label": "Button 1 label", "default": "Shop SiderAL®" },
+    { "type": "url", "id": "button_link", "label": "Button 1 link" },
+    { "type": "text", "id": "button_2_label", "label": "Button 2 label (goes to Where to buy)", "default": "Find a pharmacy" },
+    { "type": "textarea", "id": "credit", "label": "Legal line", "default": "Made in Italy by PharmaNutra. Distributed in Canada by Sigma Life Sciences. Always read and follow the label." },
+    { "type": "link_list", "id": "legal_menu", "label": "Legal links menu" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title (leave empty to use the menu name)" },
+        { "type": "link_list", "id": "menu", "label": "Menu" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Sigma Life Sciences" },
+        { "type": "textarea", "id": "text", "label": "Lines (one per line)" },
+        { "type": "text", "id": "email", "label": "Email address" }
+      ]
+    }
+  ],
+  "max_blocks": 5
+}
+{% endschema %}

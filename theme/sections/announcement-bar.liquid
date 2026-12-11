@@ -1,0 +1,15 @@
+{%- if section.settings.text != blank -%}
+  <p class="announcement{% if section.settings.mobile_only %} announcement--mobile-only{% endif %}">
+    <span class="announcement__dot" aria-hidden="true"></span>{{ section.settings.text | escape }}
+  </p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "Licensed natural health product · NPN 80134960" },
+    { "type": "checkbox", "id": "mobile_only", "label": "Show on phones only", "default": true }
+  ]
+}
+{% endschema %}

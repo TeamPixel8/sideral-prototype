@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "text": "Every SiderAL® product, shipped across Canada.",
+        "show_quiz_card": true,
+        "quiz_heading": "Not sure which one?",
+        "quiz_text": "Four quick questions and we will point you to the right SiderAL®.",
+        "quiz_label": "Take the quiz"
+      }
+    },
+    "newsletter": { "type": "newsletter", "settings": { "heading": "Iron, explained by doctors.", "text": "One short email a month. No spam, unsubscribe any time." } }
+  },
+  "order": ["main", "newsletter"]
+}

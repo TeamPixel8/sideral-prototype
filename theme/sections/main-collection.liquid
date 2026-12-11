@@ -1,0 +1,69 @@
+{%- comment -%}
+  Collection page: red title panel, filter buttons, product grid.
+  The filter buttons work in the browser. They read the "custom.audience" product metafield
+  (adults or children). With a bigger catalogue, replace them with Shopify's own filters
+  (Search & Discovery app).
+{%- endcomment -%}
+<section class="page-hero">
+  <div class="page-hero__panel">
+    {% render 'halo' %}
+    <h1 class="h1">{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="lead">{{ collection.description }}</div>
+    {%- elsif section.settings.text != blank -%}
+      <p class="lead">{% render 'copy', text: section.settings.text %}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- paginate collection.products by 24 -%}
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="filters" data-choice-group data-filter-group role="group" aria-label="{{ 'collections.filter_label' | t }}">
+        <button type="button" class="filter" data-choice="all" aria-pressed="true">{{ 'collections.all' | t }}</button>
+        <button type="button" class="filter" data-choice="adults" aria-pressed="false">{{ 'collections.adults' | t }}</button>
+        <button type="button" class="filter" data-choice="children" aria-pressed="false">{{ 'collections.children' | t }}</button>
+      </div>
+      <p class="small muted" data-product-count aria-live="polite">
+        {%- if collection.products_count == 1 -%}
+          {{ 'collections.count_one' | t: count: collection.products_count }}
+        {%- else -%}
+          {{ 'collections.count_other' | t: count: collection.products_count }}
+        {%- endif -%}
+      </p>
+    </div>
+
+    {%- if collection.products.size > 0 -%}
+      <div class="card-grid">
+        {%- for product in collection.products -%}
+          {% render 'card-product', product: product %}
+        {%- endfor -%}
+        {%- if section.settings.show_quiz_card -%}
+          {% render 'card-quiz', heading: section.settings.quiz_heading, text: section.settings.quiz_text, label: section.settings.quiz_label %}
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <p>{{ 'collections.empty' | t }}</p>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="toolbar" aria-label="Pagination">
+        {%- if paginate.previous -%}<a class="btn btn--outline btn--sm" href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{%- endif -%}
+        {%- if paginate.next -%}<a class="btn btn--outline btn--sm" href="{{ paginate.next.url }}">{{ 'general.next' | t }}</a>{%- endif -%}
+      </nav>
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "Intro text (used when the collection has no description)", "default": "Every SiderAL® product, shipped across Canada." },
+    { "type": "checkbox", "id": "show_quiz_card", "label": "Show the quiz card after the products", "default": true },
+    { "type": "text", "id": "quiz_heading", "label": "Quiz card heading", "default": "Not sure which one?" },
+    { "type": "text", "id": "quiz_text", "label": "Quiz card text", "default": "Four quick questions and we will point you to the right SiderAL®." },
+    { "type": "text", "id": "quiz_label", "label": "Quiz card button", "default": "Take the quiz" }
+  ]
+}
+{% endschema %}

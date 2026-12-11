@@ -1,0 +1,66 @@
+{%- comment -%}
+  Dark band: a quote from the medical author on the left, three articles on the right.
+  The articles are typed in by hand for now because the blog still lives on WordPress.
+  When the blog moves to Shopify, swap the blocks for a "blog" setting and loop over blog.articles.
+{%- endcomment -%}
+<section class="section panel-wrap">
+  <div class="panel band on-dark">
+    <div class="band__grid">
+      <figure>
+        <blockquote class="quote">{% render 'copy', text: section.settings.quote %}</blockquote>
+        <figcaption class="byline">
+          <span class="byline__photo" aria-hidden="true">
+            {%- if section.settings.photo -%}
+              <img src="{{ section.settings.photo | image_url: width: 128 }}" alt="" width="64" height="64" loading="lazy">
+            {%- else -%}
+              {{ section.settings.initials | escape }}
+            {%- endif -%}
+          </span>
+          <span>
+            <span class="byline__name">{{ section.settings.name | escape }}</span>
+            <span class="byline__role">{{ section.settings.role | escape }}</span>
+          </span>
+        </figcaption>
+      </figure>
+      {%- if section.blocks.size > 0 -%}
+        <div class="article-list">
+          {%- for block in section.blocks -%}
+            <a class="article-row" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+              <span>
+                <span class="label muted">{{ block.settings.tag | escape }}</span>
+                <span class="article-row__title">{{ block.settings.title | escape }}</span>
+              </span>
+              <span class="article-row__arrow" aria-hidden="true">{% render 'arrow' %}</span>
+            </a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Author and articles",
+  "settings": [
+    { "type": "textarea", "id": "quote", "label": "Quote" },
+    { "type": "image_picker", "id": "photo", "label": "Author photo" },
+    { "type": "text", "id": "initials", "label": "Initials (shown when there is no photo)", "default": "DR" },
+    { "type": "text", "id": "name", "label": "Name", "default": "Dr Duncan Rozario" },
+    { "type": "text", "id": "role", "label": "Role", "default": "Chief Medical Officer, Sigma Life Sciences" }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Article",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Category", "default": "Guide" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Article title" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Author and articles" }]
+}
+{% endschema %}

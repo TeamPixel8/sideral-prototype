@@ -1,0 +1,40 @@
+{%- comment -%}
+  Newsletter sign-up. Uses Shopify's own customer form, so sign-ups land in Shopify Customers.
+  If the client uses Klaviyo, connect Klaviyo to Shopify (it syncs these sign-ups) or swap in a Klaviyo form.
+{%- endcomment -%}
+<section class="section wrap">
+  <div class="newsletter">
+    <div>
+      <h2 class="h4">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="muted">{% render 'copy', text: section.settings.text %}</p>
+      {%- endif -%}
+    </div>
+    {%- form 'customer' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="strong" role="status">{{ 'newsletter.success' | t }}</p>
+      {%- else -%}
+        <div class="field-pill">
+          <label class="visually-hidden" for="newsletter-email-{{ section.id }}">{{ 'newsletter.email' | t }}</label>
+          <input id="newsletter-email-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" placeholder="{{ 'newsletter.placeholder' | t }}" required>
+          <button type="submit" class="btn btn--primary btn--sm">{{ 'newsletter.button' | t }}</button>
+        </div>
+        {%- if form.errors -%}
+          <p class="small" role="alert" style="margin-top: 8px;">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Iron, explained by doctors." },
+    { "type": "text", "id": "text", "label": "Text", "default": "One short email a month. No spam, unsubscribe any time." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

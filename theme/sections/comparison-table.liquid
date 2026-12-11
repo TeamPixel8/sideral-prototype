@@ -1,0 +1,71 @@
+{%- comment -%}
+  Comparison table: our product against one other option.
+  Every row is a health claim. Do not publish until the client has approved the wording and the sources.
+{%- endcomment -%}
+<section class="section panel-wrap">
+  <div class="panel compare">
+    <div class="compare__grid">
+      <div class="compare__intro">
+        <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="muted">{% render 'copy', text: section.settings.text %}</p>
+        {%- endif -%}
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col" class="is-ours">{{ section.settings.column_ours | escape }}</th>
+            <th scope="col">{{ section.settings.column_other | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.label | escape }}{% if block.settings.footnote != blank %} <sup>{{ block.settings.footnote | escape }}</sup>{% endif %}</th>
+              <td class="is-ours">
+                <span class="dot{% if block.settings.ours %} dot--yes{% endif %}" aria-hidden="true"></span>
+                <span class="visually-hidden">{% if block.settings.ours %}{{ section.settings.yes_label | escape }}{% else %}{{ section.settings.no_label | escape }}{% endif %}</span>
+              </td>
+              <td>
+                <span class="dot{% if block.settings.other %} dot--yes{% endif %}" aria-hidden="true"></span>
+                <span class="visually-hidden">{% if block.settings.other %}{{ section.settings.yes_label | escape }}{% else %}{{ section.settings.no_label | escape }}{% endif %}</span>
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    {%- if section.settings.note != blank -%}
+      <p class="xs muted compare__note">{% render 'copy', text: section.settings.note %}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Comparison table",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Not all iron is built the same." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "column_ours", "label": "Our column", "default": "SiderAL® Sucrosomial® iron" },
+    { "type": "text", "id": "column_other", "label": "Other column", "default": "Conventional iron salts" },
+    { "type": "text", "id": "yes_label", "label": "Screen-reader text for a filled dot", "default": "Yes" },
+    { "type": "text", "id": "no_label", "label": "Screen-reader text for an empty dot", "default": "No" },
+    { "type": "textarea", "id": "note", "label": "Footnote" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Row label" },
+        { "type": "text", "id": "footnote", "label": "Footnote number" },
+        { "type": "checkbox", "id": "ours", "label": "Ours: yes", "default": true },
+        { "type": "checkbox", "id": "other", "label": "Other: yes", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Comparison table" }]
+}
+{% endschema %}

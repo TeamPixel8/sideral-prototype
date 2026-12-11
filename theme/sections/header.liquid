@@ -1,0 +1,94 @@
+{%- comment -%}
+  Header. It floats over the top of the first section on every page.
+  Desktop (1100px and up): logo, menu with drop-downs, audience switch, account, cart.
+  Phones and tablets: logo, cart, Menu button that opens a full-screen menu.
+  Not built yet: search, sticky header on scroll, EN / FR switch.
+{%- endcomment -%}
+{%- capture logo -%}
+  {%- if settings.logo -%}
+    <img src="{{ settings.logo | image_url: width: 400 }}" alt="{{ shop.name | escape }}" width="{{ settings.logo.width }}" height="{{ settings.logo.height }}">
+  {%- else -%}
+    <span class="header__logo-text">{{ settings.logo_text | escape }}</span>
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture audience -%}
+  {%- if section.settings.show_audience_switch -%}
+    <div class="audience" role="group" aria-label="{{ 'general.audience_switch' | t }}">
+      <a href="{{ routes.root_url }}" aria-current="true">{{ 'general.for_you' | t }}</a>
+      <a href="{{ settings.professionals_url | default: '#' }}">{{ 'general.for_professionals' | t }}</a>
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="header-anchor">
+  <div class="header-wrap">
+    <header class="header">
+      <a class="header__logo" href="{{ routes.root_url }}">{{ logo }}</a>
+
+      <nav class="header__nav" aria-label="{{ 'general.main_menu' | t }}">
+        {%- for link in section.settings.menu.links -%}
+          <div class="nav-item">
+            <a href="{{ link.url }}">
+              {{- link.title | escape -}}
+              {%- if link.links.size > 0 -%}<span class="nav-caret" aria-hidden="true"></span>{%- endif -%}
+            </a>
+            {%- if link.links.size > 0 -%}
+              <div class="nav-drop">
+                {%- for child in link.links -%}
+                  <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </nav>
+
+      <div class="header__utility">
+        {{ audience }}
+        <a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a>
+        <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
+      </div>
+
+      <div class="header__mobile">
+        <a class="header__cart" href="{{ routes.cart_url }}">{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
+        <button type="button" class="header__menu-btn" data-menu-open aria-haspopup="dialog">{{ 'general.menu' | t }}</button>
+      </div>
+    </header>
+  </div>
+</div>
+
+<div class="menu" data-menu role="dialog" aria-modal="true" aria-label="{{ 'general.main_menu' | t }}" hidden>
+  <div class="menu__top">
+    <a class="header__logo" href="{{ routes.root_url }}">{{ logo }}</a>
+    <button type="button" class="menu__close" data-menu-close>{{ 'general.close' | t }}</button>
+  </div>
+  {{ audience }}
+  <ul class="menu__links">
+    {%- for link in section.settings.menu.links -%}
+      <li>
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {%- if link.links.size > 0 -%}
+          <div class="menu__sub">
+            {%- for child in link.links -%}
+              <a href="{{ child.url }}">{{ child.title | escape }}</a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="menu__utility">
+    <a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a>
+    <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Second-level links show as a drop-down." },
+    { "type": "checkbox", "id": "show_audience_switch", "label": "Show the For you / For professionals switch", "default": true }
+  ]
+}
+{% endschema %}

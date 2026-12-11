@@ -1,0 +1,70 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "pause_video": "Pause background video",
+    "breadcrumb": "Breadcrumb",
+    "show_image": "Show image {{ number }}"
+  },
+  "general": {
+    "home": "Home",
+    "shop": "Shop",
+    "menu": "Menu",
+    "close": "Close",
+    "main_menu": "Main menu",
+    "account": "Account",
+    "cart": "Cart",
+    "for_you": "For you",
+    "for_professionals": "For professionals",
+    "audience_switch": "Choose who this site is for",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "add_short": "Add",
+    "add_named": "Add {{ title }} to cart",
+    "sold_out": "Sold out",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "how_many": "How many",
+    "how_often": "How often",
+    "one_time": "One-time purchase",
+    "one_time_note": "No commitment.",
+    "rating": "{{ rating }} out of 5, {{ count }} reviews",
+    "npn": "NPN {{ number }}"
+  },
+  "collections": {
+    "filter_label": "Show products for",
+    "all": "All",
+    "adults": "For adults",
+    "children": "For children",
+    "count_one": "{{ count }} product",
+    "count_other": "{{ count }} products",
+    "empty": "There are no products here yet."
+  },
+  "newsletter": {
+    "email": "Email address",
+    "placeholder": "you@example.com",
+    "button": "Sign up",
+    "success": "Thanks. You are on the list."
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "product": "Product",
+    "quantity": "Quantity",
+    "total": "Total",
+    "subtotal": "Subtotal",
+    "remove": "Remove",
+    "update": "Update cart",
+    "checkout": "Check out",
+    "note": "Shipping and taxes are worked out at checkout."
+  },
+  "not_found": {
+    "title": "We could not find that page.",
+    "text": "The link may be old, or the page may have moved.",
+    "button": "Back to the shop"
+  }
+}

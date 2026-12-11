@@ -1,0 +1,74 @@
+{%- comment -%}
+  Two cards side by side.
+  "subscribe" card: red. Subscriptions need the Appstle app. The saving is still to be confirmed.
+  "packs" card: white. Lists the three-box products with their live prices.
+{%- endcomment -%}
+<section class="section wrap">
+  <div class="section-head">
+    <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+  </div>
+  <div class="save-grid">
+    {%- for block in section.blocks -%}
+      <div class="save-card{% if block.type == 'subscribe' %} save-card--red{% endif %}" {{ block.shopify_attributes }}>
+        <h3 class="h4">{% render 'copy', text: block.settings.heading %}</h3>
+        {%- if block.settings.text != blank -%}
+          <p class="save-card__text">{% render 'copy', text: block.settings.text %}</p>
+        {%- endif -%}
+        {%- if block.type == 'packs' -%}
+          <ul class="bullets">
+            {%- for product in block.settings.products -%}
+              <li><a href="{{ product.url }}">3 × {{ product.metafields.custom.short_title.value | default: product.title | escape }}</a>: <span class="strong">{{ product.price | money }}</span></li>
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          {%- assign lines = block.settings.bullets | newline_to_br | split: '<br />' -%}
+          <ul class="bullets">
+            {%- for line in lines -%}
+              {%- assign item = line | strip -%}
+              {%- if item != blank -%}<li>{% render 'copy', text: item %}</li>{%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if block.settings.button_label != blank -%}
+          <a class="btn {% if block.type == 'subscribe' %}btn--white{% else %}btn--outline{% endif %}" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ways to save",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Two ways to save." }
+  ],
+  "blocks": [
+    {
+      "type": "subscribe",
+      "name": "Subscribe card",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Subscribe & Save" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "textarea", "id": "bullets", "label": "Bullet points (one per line)" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Start a subscription" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    },
+    {
+      "type": "packs",
+      "name": "Three-box card",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Three boxes, 5% off." },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "product_list", "id": "products", "label": "Three-box products", "limit": 4 },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop three-packs" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Ways to save", "blocks": [{ "type": "subscribe" }, { "type": "packs" }] }]
+}
+{% endschema %}

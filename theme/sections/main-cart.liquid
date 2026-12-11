@@ -1,0 +1,49 @@
+{%- comment -%}
+  Plain cart page so checkout works. Not designed yet: the cart drawer is still to come.
+{%- endcomment -%}
+<section class="wrap plain">
+  <h1 class="h1">{{ 'cart.title' | t }}</h1>
+  {%- if cart.item_count == 0 -%}
+    <p class="lead" style="margin-top: 16px;">{{ 'cart.empty' | t }}</p>
+    <p style="margin-top: 24px;"><a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      <table class="cart-table">
+        <thead>
+          <tr><th scope="col" colspan="2">{{ 'cart.product' | t }}</th><th scope="col">{{ 'cart.quantity' | t }}</th><th scope="col">{{ 'cart.total' | t }}</th></tr>
+        </thead>
+        <tbody>
+          {%- for item in cart.items -%}
+            <tr>
+              <td>
+                {%- if item.image -%}
+                  <img src="{{ item.image | image_url: width: 144 }}" alt="" width="72" height="72" loading="lazy">
+                {%- endif -%}
+              </td>
+              <td>
+                <a class="strong" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {%- if item.selling_plan_allocation -%}<p class="small muted">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{%- endif -%}
+                <p class="small"><a class="link" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a></p>
+              </td>
+              <td>
+                <label class="visually-hidden" for="cart-quantity-{{ forloop.index }}">{{ 'cart.quantity' | t }}</label>
+                <input id="cart-quantity-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width: 72px; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; text-align: center;">
+              </td>
+              <td class="strong">{{ item.final_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      <div class="cart-foot">
+        <p class="small muted">{{ 'cart.note' | t }}</p>
+        <p class="price">{{ 'cart.subtotal' | t }}: {{ cart.total_price | money }}</p>
+        <button type="submit" name="update" class="btn btn--outline">{{ 'cart.update' | t }}</button>
+        <button type="submit" name="checkout" class="btn btn--primary">{{ 'cart.checkout' | t }}</button>
+      </div>
+    </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{ "name": "Cart" }
+{% endschema %}

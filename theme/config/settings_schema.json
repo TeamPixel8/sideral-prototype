@@ -1,0 +1,25 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "SiderAL",
+    "theme_version": "0.1.0",
+    "theme_author": "Pixel8",
+    "theme_documentation_url": "https://shop.sideraliron.ca",
+    "theme_support_url": "https://shop.sideraliron.ca"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Shown in the header. Use a transparent PNG or SVG." },
+      { "type": "text", "id": "logo_text", "label": "Logo text (used when no logo image is set)", "default": "SiderAL®" }
+    ]
+  },
+  {
+    "name": "Links",
+    "settings": [
+      { "type": "url", "id": "professionals_url", "label": "Healthcare professionals site", "info": "Used by the For you / For professionals switch in the header." },
+      { "type": "url", "id": "quiz_url", "label": "Quiz page" },
+      { "type": "url", "id": "pharmacy_url", "label": "Where to buy page" }
+    ]
+  }
+]

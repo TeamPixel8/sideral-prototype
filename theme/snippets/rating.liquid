@@ -1,0 +1,14 @@
+{%- comment -%}
+  Star rating. Shows only when a reviews app has saved a rating on the product
+  (standard metafields reviews.rating and reviews.rating_count).
+  Usage: {% render 'rating', product: product %}
+{%- endcomment -%}
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- if rating -%}
+  {%- assign count = product.metafields.reviews.rating_count.value | default: 0 -%}
+  {%- assign stars = rating.rating | round -%}
+  <p class="rating">
+    <span class="rating__stars" aria-hidden="true">{%- for i in (1..5) -%}{%- if i <= stars -%}★{%- else -%}☆{%- endif -%}{%- endfor -%}</span>
+    <span>{{ 'products.rating' | t: rating: rating.rating, count: count }}</span>
+  </p>
+{%- endif -%}

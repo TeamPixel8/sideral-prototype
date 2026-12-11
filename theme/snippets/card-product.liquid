@@ -1,0 +1,51 @@
+{%- comment -%}
+  Product card. Used on the home page, the collection page and the product page.
+  Reads these product metafields (namespace "custom"): short_title, audience, accent,
+  card_tag, card_description, facts, price_note. All are optional.
+  Usage: {% render 'card-product', product: product %}
+{%- endcomment -%}
+{%- liquid
+  assign info = product.metafields.custom
+  assign card_title = info.short_title.value | default: product.title
+  assign image = product.featured_image
+-%}
+<article class="card-product{% if info.accent.value == 'folic' %} card-product--folic{% endif %}" data-audience="{{ info.audience.value | default: 'adults' }}">
+  <div class="card-product__media">
+    {% render 'halo' %}
+    {%- if image -%}
+      <img src="{{ image | image_url: width: 900 }}" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy">
+    {%- endif -%}
+    {%- if info.card_tag.value != blank -%}
+      <span class="chip chip--white card-product__tag">{{ info.card_tag.value | escape }}</span>
+    {%- endif -%}
+  </div>
+  <div class="card-product__body">
+    <h3 class="h5 card-product__title"><a href="{{ product.url }}">{{ card_title | escape }}</a></h3>
+    {% render 'rating', product: product %}
+    {%- if info.card_description.value != blank -%}
+      <p class="small muted">{% render 'copy', text: info.card_description.value %}</p>
+    {%- endif -%}
+    {%- if info.facts.value != blank -%}
+      <ul class="chip-list">
+        {%- for fact in info.facts.value -%}
+          <li class="chip chip--cream">{{ fact | escape }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    <div class="card-product__buy">
+      <p>
+        <span class="price">{{ product.price | money }}</span>
+        {%- if info.price_note.value != blank -%}
+          <span class="price-note">{{ info.price_note.value | escape }}</span>
+        {%- endif -%}
+      </p>
+      {%- form 'product', product, data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="btn btn--primary btn--sm" aria-label="{{ 'products.add_named' | t: title: card_title | escape }}"{% unless product.available %} disabled{% endunless %}>
+          {%- if product.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</article>

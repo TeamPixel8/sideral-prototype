@@ -1,0 +1,71 @@
+{%- comment -%}
+  Home page hero: full-width background video (or image) with text on the left.
+  The colour wash behind the text keeps it readable. Pick a wash colour that matches the footage.
+  The pause button is required for accessibility. Do not remove it.
+{%- endcomment -%}
+{%- liquid
+  assign video = section.settings.video
+  assign image = section.settings.image
+  assign price_product = section.settings.price_product
+-%}
+<section class="hero" data-hero>
+  <div class="hero__panel" style="--scrim: {{ section.settings.scrim }};">
+    <div class="hero__media">
+      {%- if video -%}
+        {{ video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, image_size: '1600x' }}
+      {%- elsif image -%}
+        <img src="{{ image | image_url: width: 2000 }}" alt="" width="{{ image.width }}" height="{{ image.height }}" fetchpriority="high">
+      {%- endif -%}
+    </div>
+    <div class="hero__scrim"></div>
+
+    <div class="hero__content">
+      <h1 class="display">{{ section.settings.heading | escape | newline_to_br }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="lead hero__lead">{% render 'copy', text: section.settings.text %}</p>
+      {%- endif -%}
+      <p class="hero__price">
+        {%- if price_product -%}
+          <span class="hero__price-amount">{{ section.settings.price_prefix | escape }} {{ price_product.price | money }}</span>
+        {%- endif -%}
+        {%- if section.settings.price_note != blank -%}
+          <span>{{ section.settings.price_note | escape }}</span>
+        {%- endif -%}
+      </p>
+      <div class="hero__actions">
+        {%- if section.settings.button_label != blank -%}
+          <a class="btn btn--white" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.button_2_label != blank -%}
+          <a class="btn btn--ghost" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if video -%}
+      <button type="button" class="hero__pause" data-video-toggle aria-pressed="false" aria-label="{{ 'accessibility.pause_video' | t }}"></button>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero video",
+  "tag": "div",
+  "settings": [
+    { "type": "video", "id": "video", "label": "Background video", "info": "Short, silent loop. 10 to 15 seconds, 1600 px wide, under 3 MB. Keep the subject on the right." },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Shown when there is no video." },
+    { "type": "color", "id": "scrim", "label": "Colour wash behind the text", "default": "#756748" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Low iron?\nStart here." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Three ways to take SiderAL®, shipped across Canada or picked up at your pharmacy." },
+    { "type": "product", "id": "price_product", "label": "Show the price of this product" },
+    { "type": "text", "id": "price_prefix", "label": "Text before the price", "default": "From" },
+    { "type": "text", "id": "price_note", "label": "Text after the price", "default": "Free shipping over $200" },
+    { "type": "text", "id": "button_label", "label": "Button 1 label", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "Button 1 link" },
+    { "type": "text", "id": "button_2_label", "label": "Button 2 label", "default": "Find a pharmacy" },
+    { "type": "url", "id": "button_2_link", "label": "Button 2 link" }
+  ],
+  "presets": [{ "name": "Hero video" }]
+}
+{% endschema %}
