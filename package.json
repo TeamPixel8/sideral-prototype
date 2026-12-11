@@ -7,11 +7,12 @@
   "scripts": {
     "build": "node preview/build.mjs",
     "serve": "node preview/build.mjs && npx --yes http-server dist -p 4173 -c-1 -s",
-    "check": "shopify theme check --path theme"
+    "check": "npx --yes @shopify/cli@5 theme check --path theme"
   },
   "devDependencies": {
-    "@fontsource/titillium-web": "^5.3.1",
-    "@shopify/cli": "^5.2.3",
     "liquidjs": "^10.31.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

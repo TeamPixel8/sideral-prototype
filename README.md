@@ -19,7 +19,13 @@ npm run serve
 
 Then open http://localhost:4173 in a browser.
 
-`npm run build` only writes the pages to `dist/`. `npm run check` runs Shopify's theme checker.
+`npm run build` only writes the pages to `dist/`. `npm run check` runs Shopify's theme checker (it downloads the Shopify CLI the first time).
+
+## Put it online (Vercel)
+
+The repo is ready for Vercel. `vercel.json` tells Vercel to run `npm run build` and serve the `dist/` folder. No settings are needed in the Vercel dashboard.
+
+The site sends a "noindex" header, so search engines do not list the prototype.
 
 ## What is built
 
