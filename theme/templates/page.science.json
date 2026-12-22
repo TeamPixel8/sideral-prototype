@@ -1,0 +1,355 @@
+{
+  "sections": {
+    "hero": {
+      "type": "science-hero",
+      "blocks": {
+        "l1": {
+          "type": "link",
+          "settings": {
+            "label": "The problem",
+            "anchor": "the-problem"
+          }
+        },
+        "l2": {
+          "type": "link",
+          "settings": {
+            "label": "The sucrosome",
+            "anchor": "the-sucrosome"
+          }
+        },
+        "l3": {
+          "type": "link",
+          "settings": {
+            "label": "The journey",
+            "anchor": "the-journey"
+          }
+        },
+        "l4": {
+          "type": "link",
+          "settings": {
+            "label": "The evidence",
+            "anchor": "the-evidence"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4"
+      ],
+      "settings": {
+        "label": "The science",
+        "heading": "How Sucrosomial® iron works.",
+        "text": "A plain-language tour of the technology inside every SiderAL® product, from PharmaNutra's research in Pisa."
+      }
+    },
+    "problems": {
+      "type": "science-problems",
+      "blocks": {
+        "p1": {
+          "type": "problem",
+          "settings": {
+            "title": "Metallic aftertaste",
+            "text": "[client-approved claim]"
+          }
+        },
+        "p2": {
+          "type": "problem",
+          "settings": {
+            "title": "Stomach irritation",
+            "text": "[client-approved claim]"
+          }
+        },
+        "p3": {
+          "type": "problem",
+          "settings": {
+            "title": "Constipation",
+            "text": "[client-approved claim]"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "anchor": "the-problem",
+        "heading": "Why ordinary iron can be hard to take.",
+        "footnote": "4",
+        "note": "Three things people often report with conventional iron salts. Wording and sources to be approved by Sigma."
+      }
+    },
+    "layers": {
+      "type": "science-layers",
+      "blocks": {
+        "y1": {
+          "type": "layer",
+          "settings": {
+            "title": "Sucrester matrix",
+            "text": "The outer shell, made from sucrose esters."
+          }
+        },
+        "y2": {
+          "type": "layer",
+          "settings": {
+            "title": "Phospholipid matrix",
+            "text": "A ring of heads and tails, the shape you see in our logo."
+          }
+        },
+        "y3": {
+          "type": "layer",
+          "settings": {
+            "title": "Tricalcium phosphate",
+            "text": "Holds the structure together."
+          }
+        },
+        "y4": {
+          "type": "layer",
+          "settings": {
+            "title": "Ferric pyrophosphate",
+            "text": "The iron itself, held in the centre."
+          }
+        }
+      },
+      "block_order": [
+        "y1",
+        "y2",
+        "y3",
+        "y4"
+      ],
+      "settings": {
+        "anchor": "the-sucrosome",
+        "label": "Inside the sucrosome",
+        "heading": "Four layers, one job.",
+        "text": "[client-approved claim: the layers protect the iron until it is absorbed]",
+        "footnote": "2"
+      }
+    },
+    "pathway": {
+      "type": "science-pathway",
+      "blocks": {
+        "r1": {
+          "type": "route",
+          "settings": {
+            "ours": false,
+            "label": "Conventional",
+            "name": "Iron salts",
+            "stop_1_title": "Stomach",
+            "stop_1_text": "[client-approved claim]",
+            "stop_2_title": "Intestine",
+            "stop_2_text": "[client-approved claim]",
+            "stop_3_title": "Bloodstream",
+            "stop_3_text": "[client-approved claim]"
+          }
+        },
+        "r2": {
+          "type": "route",
+          "settings": {
+            "ours": true,
+            "label": "SiderAL®",
+            "name": "Sucrosomial® iron",
+            "stop_1_title": "Stomach",
+            "stop_1_text": "[client-approved claim]",
+            "stop_2_title": "Intestine",
+            "stop_2_text": "[client-approved claim]",
+            "stop_3_title": "Bloodstream",
+            "stop_3_text": "[client-approved claim]"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2"
+      ],
+      "settings": {
+        "anchor": "the-journey",
+        "heading": "Two routes through the body.",
+        "note": "The same three stops, side by side. Each line below needs an approved claim and a source."
+      }
+    },
+    "story": {
+      "type": "scroll-story",
+      "blocks": {
+        "s1": {
+          "type": "stop",
+          "settings": {
+            "tone": "red",
+            "label": "Stomach",
+            "title": "It stays whole.",
+            "text": "[client-approved claim: passes through the stomach]"
+          }
+        },
+        "s2": {
+          "type": "stop",
+          "settings": {
+            "tone": "dark",
+            "label": "Intestine",
+            "title": "It gets absorbed.",
+            "text": "[client-approved claim: absorbed in the intestine]"
+          }
+        },
+        "s3": {
+          "type": "stop",
+          "settings": {
+            "tone": "blush",
+            "label": "Body",
+            "title": "It goes to work.",
+            "text": "[client-approved claim: red blood cells, tiredness and fatigue]"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "heading": "One sucrosome, three stops.",
+        "dark_tone": "wine"
+      }
+    },
+    "timeline": {
+      "type": "timeline-milestones",
+      "blocks": {
+        "m1": {
+          "type": "milestone",
+          "settings": {
+            "year": "2003",
+            "title": "Research begins",
+            "text": "PharmaNutra sets out to solve the problems people have with iron."
+          }
+        },
+        "m2": {
+          "type": "milestone",
+          "settings": {
+            "year": "2005",
+            "title": "SiderAL® launches",
+            "text": "First sold in Italy."
+          }
+        },
+        "m3": {
+          "type": "milestone",
+          "settings": {
+            "year": "2010",
+            "title": "Patent secured",
+            "text": "Sucrosomial® Iron is patented."
+          }
+        },
+        "m4": {
+          "type": "milestone",
+          "settings": {
+            "year": "2016",
+            "title": "Ingredient of the Year",
+            "text": "Voted by readers of NutraIngredients."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "settings": {
+        "heading": "Twenty years of iron research. Now in Canada.",
+        "text": "SiderAL® comes from PharmaNutra's laboratories in Pisa. Here is how it got to your pharmacy."
+      }
+    },
+    "evidence": {
+      "type": "science-evidence",
+      "blocks": {
+        "e1": {
+          "type": "stat",
+          "settings": {
+            "value": "[00]+",
+            "label": "clinical studies\n[number from Sigma]"
+          }
+        },
+        "e2": {
+          "type": "stat",
+          "settings": {
+            "value": "[00]",
+            "label": "patents\n[number from Sigma]"
+          }
+        },
+        "e3": {
+          "type": "stat",
+          "settings": {
+            "value": "2003",
+            "label": "research began\nat PharmaNutra"
+          }
+        },
+        "e4": {
+          "type": "stat",
+          "settings": {
+            "value": "2010",
+            "label": "Sucrosomial® Iron\npatent secured"
+          }
+        }
+      },
+      "block_order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ],
+      "settings": {
+        "anchor": "the-evidence",
+        "heading": "The evidence so far.",
+        "link_label": "For professionals: clinical evidence",
+        "link": "/pages/professionals#clinical-evidence"
+      }
+    },
+    "references": {
+      "type": "references",
+      "blocks": {
+        "f1": {
+          "type": "reference",
+          "settings": {
+            "text": "[Source for the absorption and tolerability claim, from Sigma]"
+          }
+        },
+        "f2": {
+          "type": "reference",
+          "settings": {
+            "text": "[Source for how the sucrosome behaves in the stomach and intestine, from Sigma]"
+          }
+        },
+        "f3": {
+          "type": "reference",
+          "settings": {
+            "text": "[Giordano 2021 and Gómez-Ramírez 2023, cited on the current site: full citations from Sigma]"
+          }
+        },
+        "f4": {
+          "type": "reference",
+          "settings": {
+            "text": "[Source for the common problems with conventional iron salts, from Sigma]"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "heading": "References.",
+        "text": "Every claim on this page carries a number that points here."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "problems",
+    "layers",
+    "pathway",
+    "story",
+    "timeline",
+    "evidence",
+    "references"
+  ]
+}

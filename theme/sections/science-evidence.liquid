@@ -1,0 +1,32 @@
+{%- comment -%} Science page, pink panel: heading, a link to the professional evidence, and up to four number tiles. {%- endcomment -%}
+<section class="section panel-wrap" id="{{ section.settings.anchor | handleize }}">
+  <div class="panel tone-blush evidence">
+    <div class="section-head">
+      <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.link_label != blank -%}
+        <a class="btn btn--outline btn--sm" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label | escape }} {% render 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+    {% render 'stat-tiles', blocks: section.blocks, style: 'white' %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Science: evidence",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for links", "default": "the-evidence" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The evidence so far." },
+    { "type": "text", "id": "link_label", "label": "Button label", "default": "For professionals: clinical evidence" },
+    { "type": "text", "id": "link", "label": "Button link" }
+  ],
+  "blocks": [
+    { "type": "stat", "name": "Number tile", "settings": [
+      { "type": "text", "id": "value", "label": "Number", "default": "[00]+" },
+      { "type": "textarea", "id": "label", "label": "Label", "default": "clinical studies" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Science: evidence" }]
+}
+{% endschema %}

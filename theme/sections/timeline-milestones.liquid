@@ -1,0 +1,39 @@
+{%- comment -%} Heading and short text on the left, up to four dated milestones on the right. Used on Science and Professionals. {%- endcomment -%}
+<section class="section wrap">
+  <div class="timeline">
+    <div class="timeline__intro">
+      <h2 class="h3">{{ section.settings.heading | escape | newline_to_br }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="muted">{% render 'copy', text: section.settings.text %}</p>
+      {%- endif -%}
+    </div>
+    <ol class="milestones">
+      {%- for block in section.blocks -%}
+        <li class="milestone" {{ block.shopify_attributes }}>
+          <span class="milestone__year">{{ block.settings.year | escape }}</span>
+          <span class="strong">{{ block.settings.title | escape }}</span>
+          <span class="small muted">{% render 'copy', text: block.settings.text %}</span>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Timeline",
+  "settings": [
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Twenty years of iron research. Now in Canada." },
+    { "type": "textarea", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    { "type": "milestone", "name": "Milestone", "settings": [
+      { "type": "text", "id": "year", "label": "Year", "default": "2003" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Research begins" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Timeline" }]
+}
+{% endschema %}

@@ -1,0 +1,59 @@
+{
+  "type": "footer",
+  "name": "Professional footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "pro": {
+          "type": "menu",
+          "settings": {
+            "title": "Professionals",
+            "menu": "footer-pro-professionals"
+          }
+        },
+        "patients": {
+          "type": "menu",
+          "settings": {
+            "title": "For patients",
+            "menu": "footer-pro-patients"
+          }
+        },
+        "company": {
+          "type": "menu",
+          "settings": {
+            "title": "Company",
+            "menu": "footer-pro-company"
+          }
+        },
+        "sigma": {
+          "type": "text",
+          "settings": {
+            "title": "Sigma Life Sciences",
+            "text": "1009 Burns St. E\nWhitby, ON L1N 6A6\n(905) 430-8440\nMon to Fri, 9 to 5",
+            "email": "contact@sigma-lifesciences.com"
+          }
+        }
+      },
+      "block_order": [
+        "pro",
+        "patients",
+        "company",
+        "sigma"
+      ],
+      "settings": {
+        "tone": "ink",
+        "heading": "The evidence,\nin one place.",
+        "button_label": "Clinical evidence",
+        "button_link": "/pages/professionals#clinical-evidence",
+        "button_2_label": "Contact us",
+        "button_2_link": "/pages/contact",
+        "credit": "Made in Italy by PharmaNutra. Distributed in Canada by Sigma Life Sciences. Always read and follow the label. NPN 80134960, 80134956, 80134955.",
+        "legal_menu": "footer-legal"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

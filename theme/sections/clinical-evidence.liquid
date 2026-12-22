@@ -1,0 +1,47 @@
+{%- comment -%} Professionals page, light panel: heading with a link, number tiles, then a list of studies. Each tile and each study is one block. {%- endcomment -%}
+<section class="section panel-wrap" id="{{ section.settings.anchor | handleize }}">
+  <div class="panel tone-bone evidence">
+    <div class="section-head">
+      <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.link_label != blank -%}
+        <a class="btn btn--outline btn--sm" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label | escape }} {% render 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+    {% render 'stat-tiles', blocks: section.blocks, style: 'white' %}
+    <ul class="study-list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'study' -%}
+          <li class="study" {{ block.shopify_attributes }}>
+            <span class="strong">{% render 'copy', text: block.settings.author %}</span>
+            <span class="muted">{% render 'copy', text: block.settings.title %}</span>
+            <a class="link" href="{{ block.settings.link | default: '#' }}"{% if block.settings.link != blank %} target="_blank" rel="noopener"{% endif %}>{{ 'professionals.read_paper' | t }}<span class="visually-hidden">: {{ block.settings.author | escape }}</span> {% render 'arrow' %}</a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Professionals: evidence",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for links", "default": "clinical-evidence" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Clinical evidence." },
+    { "type": "text", "id": "link_label", "label": "Button label", "default": "Browse all studies" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "blocks": [
+    { "type": "stat", "name": "Number tile", "limit": 4, "settings": [
+      { "type": "text", "id": "value", "label": "Number", "default": "[00]+" },
+      { "type": "textarea", "id": "label", "label": "Label", "default": "clinical studies" }
+    ] },
+    { "type": "study", "name": "Study", "settings": [
+      { "type": "text", "id": "author", "label": "Author and year", "default": "[Author, year]" },
+      { "type": "text", "id": "title", "label": "Title and journal", "default": "[Study title and journal, from Sigma]" },
+      { "type": "url", "id": "link", "label": "Link to the paper" }
+    ] }
+  ],
+  "presets": [{ "name": "Professionals: evidence" }]
+}
+{% endschema %}

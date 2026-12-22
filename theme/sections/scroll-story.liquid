@@ -1,0 +1,53 @@
+{%- comment -%}
+  Three picture cards that tell the journey of one sucrosome: stomach, intestine, body.
+  Used on the Science page and the Professionals page.
+  Later idea (not built): pin the section and move through the cards as the visitor scrolls.
+{%- endcomment -%}
+{%- assign image = section.settings.image -%}
+<section class="section wrap">
+  <div class="section-head"><h2 class="h2">{{ section.settings.heading | escape }}</h2></div>
+  <ol class="story-grid">
+    {%- for block in section.blocks -%}
+      {%- assign tone = block.settings.tone -%}
+      {%- if tone == 'dark' -%}{%- assign tone = section.settings.dark_tone -%}{%- endif -%}
+      <li class="story-card tone-{{ tone }}{% unless tone == 'blush' %} on-dark{% endunless %}" {{ block.shopify_attributes }}>
+        {% render 'halo' %}
+        <p class="story-card__top"><span class="story-card__num">{{ forloop.index | prepend: '0' }}</span><span class="label">{{ block.settings.label | escape }}</span></p>
+        <div class="story-card__art">
+          {%- if image -%}
+            <img src="{{ image | image_url: width: 700 }}" alt="" width="{{ image.width }}" height="{{ image.height }}" loading="lazy">
+          {%- endif -%}
+        </div>
+        <div class="story-card__copy">
+          <h3 class="h4">{{ block.settings.title | escape }}</h3>
+          <p>{% render 'copy', text: block.settings.text %}</p>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ol>
+</section>
+
+{% schema %}
+{
+  "name": "Journey in three cards",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One sucrosome, three stops." },
+    { "type": "image_picker", "id": "image", "label": "Sucrosome picture", "info": "Transparent background. The same picture is used on all three cards." },
+    { "type": "select", "id": "dark_tone", "label": "Colour of the dark card", "default": "wine", "options": [
+      { "value": "wine", "label": "Dark wine (shop pages)" }, { "value": "ink", "label": "Black (professional pages)" }
+    ] }
+  ],
+  "blocks": [
+    { "type": "stop", "name": "Card", "settings": [
+      { "type": "select", "id": "tone", "label": "Colour", "default": "red", "options": [
+        { "value": "red", "label": "Red" }, { "value": "dark", "label": "Dark" }, { "value": "blush", "label": "Light pink" }
+      ] },
+      { "type": "text", "id": "label", "label": "Small label", "default": "Stomach" },
+      { "type": "text", "id": "title", "label": "Title", "default": "It stays whole." },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "[client-approved claim]" }
+    ] }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "Journey in three cards" }]
+}
+{% endschema %}

@@ -17,7 +17,8 @@
     "for_professionals": "For professionals",
     "audience_switch": "Choose who this site is for",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "pro": "Pro"
   },
   "products": {
     "add_to_cart": "Add to cart",
@@ -66,5 +67,42 @@
     "title": "We could not find that page.",
     "text": "The link may be old, or the page may have moved.",
     "button": "Back to the shop"
+  },
+  "locator": {
+    "search_label": "City or postal code",
+    "search": "Search",
+    "stocks": "Stocks",
+    "all_products": "All products",
+    "use_location": "Use my location",
+    "directions": "Directions",
+    "map_label": "Map of pharmacies near you",
+    "map_note": "Map placeholder · store locator app"
+  },
+  "professionals": {
+    "read_paper": "Read paper",
+    "product": "Product",
+    "form": "Form",
+    "per_serving": "Per serving",
+    "directions": "Directions",
+    "npn": "NPN"
+  },
+  "blog": {
+    "categories": "Article categories",
+    "all": "All",
+    "count_one": "{{ count }} article",
+    "count_other": "{{ count }} articles",
+    "pagination": "Pages",
+    "in_this_article": "In this article",
+    "share": "Share",
+    "copy_link": "Copy link",
+    "link_copied": "Link copied.",
+    "email": "Email",
+    "print": "Print",
+    "reviewed": "Medically reviewed",
+    "updated": "Updated",
+    "mentioned": "Mentioned in this article",
+    "shop_product": "Shop {{ title }}",
+    "references": "References",
+    "about_author": "About the author"
   }
 }

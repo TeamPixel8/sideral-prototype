@@ -1,0 +1,130 @@
+{%- comment -%}
+  Article page.
+  Top: breadcrumb, category, title, summary, author line, picture.
+  Middle: "In this article" list (built by theme.js from the article's headings), the article text, share links.
+  Bottom: product card, references, disclaimer, about the author.
+
+  Article metafields (namespace "custom"), all optional:
+    product      Product reference        Product card shown after the text
+    references   List of single line text Numbered sources
+    reviewed     True or false            Shows "Medically reviewed"
+  In the article editor: use Heading 2 for section headings, Quote for a pull quote.
+  For a "Key points" box, switch to HTML view and wrap the list in <div class="key-points"> ... </div>.
+{%- endcomment -%}
+{%- liquid
+  assign info = article.metafields.custom
+  assign callout = info.product.value
+  assign callout_title = callout.metafields.custom.short_title.value | default: callout.title
+  assign is_doctor = false
+  if article.author == section.settings.author_name
+    assign is_doctor = true
+  endif
+  assign updated = article.updated_at | default: article.published_at | date: '%B %-d, %Y'
+-%}
+<div class="panel-wrap header-band-wrap"><div class="header-band"></div></div>
+
+<article class="article">
+  <header class="article-head">
+    <nav class="small muted breadcrumb" aria-label="{{ 'accessibility.breadcrumb' | t }}">
+      <a href="{{ blog.url }}">{{ blog.title | escape }}</a>
+      {%- if article.tags.size > 0 %} / <a href="{{ blog.url }}/tagged/{{ article.tags.first | handleize }}">{{ article.tags.first | escape }}</a>{% endif -%}
+    </nav>
+    {%- if article.tags.size > 0 -%}
+      <p class="chip chip--blush"><span class="chip__dot" aria-hidden="true"></span>{{ article.tags.first | escape }}</p>
+    {%- endif -%}
+    <h1 class="h2">{{ article.title | escape }}</h1>
+    {%- if article.excerpt != blank -%}
+      <p class="lead muted">{% render 'copy', text: article.excerpt %}</p>
+    {%- endif -%}
+    <div class="article-meta">
+      <p class="byline byline--tight">
+        <span class="byline__photo" aria-hidden="true">{% if is_doctor %}{{ section.settings.author_initials | escape }}{% endif %}</span>
+        <span>
+          <span class="byline__name">{% render 'copy', text: article.author %}</span>
+          {%- if is_doctor -%}<span class="byline__role muted">{{ section.settings.author_role | escape }}</span>{%- endif -%}
+        </span>
+      </p>
+      <p class="small muted">
+        {%- if info.reviewed.value -%}{{ 'blog.reviewed' | t }} · {% endif -%}
+        {{ 'blog.updated' | t }} {% render 'copy', text: updated %}
+      </p>
+    </div>
+  </header>
+
+  <div class="article-hero-media">{% render 'article-media', article: article, index: 0, sizes: 2000 %}</div>
+
+  <div class="article-layout">
+    <nav class="article-aside" aria-label="{{ 'blog.in_this_article' | t }}" data-toc hidden>
+      <h2 class="label muted">{{ 'blog.in_this_article' | t }}</h2>
+      <ul data-toc-list></ul>
+    </nav>
+
+    <div class="article-body">
+      <div class="rte rte--article" data-toc-source>{{ article.content }}</div>
+
+      {%- if callout -%}
+        <aside class="product-callout">
+          <span class="product-callout__media">
+            {%- if callout.featured_image -%}
+              <img src="{{ callout.featured_image | image_url: width: 600 }}" alt="" width="{{ callout.featured_image.width }}" height="{{ callout.featured_image.height }}" loading="lazy">
+            {%- endif -%}
+          </span>
+          <div class="product-callout__copy">
+            <p class="label muted">{{ 'blog.mentioned' | t }}</p>
+            <h2 class="h5">{{ callout_title | escape }}</h2>
+            <p class="muted">{% if callout.metafields.custom.pack_label.value != blank %}{{ callout.metafields.custom.pack_label.value | split: ' · ' | last | escape }} · {% endif %}{{ callout.price | money }}</p>
+            <a class="btn btn--primary btn--sm" href="{{ callout.url }}">{{ 'blog.shop_product' | t: title: callout_title }}</a>
+          </div>
+        </aside>
+      {%- endif -%}
+
+      {%- if info.references.value != blank -%}
+        <section class="article-refs" id="references">
+          <h2>{{ 'blog.references' | t }}</h2>
+          <ol>
+            {%- for item in info.references.value -%}<li>{% render 'copy', text: item %}</li>{%- endfor -%}
+          </ol>
+        </section>
+      {%- endif -%}
+
+      {%- if section.settings.disclaimer != blank -%}
+        <p class="disclaimer">{{ section.settings.disclaimer | escape }}</p>
+      {%- endif -%}
+
+      {%- if is_doctor -%}
+        <aside class="author-box">
+          <span class="byline__photo byline__photo--lg" aria-hidden="true">{{ section.settings.author_initials | escape }}</span>
+          <div>
+            <p class="label muted">{{ 'blog.about_author' | t }}</p>
+            <h2 class="h6">{{ article.author | escape }}</h2>
+            <p class="small muted">{{ section.settings.author_role | escape }}</p>
+            <p class="author-box__bio">{% render 'copy', text: section.settings.author_bio %}</p>
+          </div>
+        </aside>
+      {%- endif -%}
+    </div>
+
+    <div class="article-aside article-aside--share">
+      <h2 class="label muted">{{ 'blog.share' | t }}</h2>
+      <ul>
+        <li><button type="button" class="link" data-copy-link>{{ 'blog.copy_link' | t }}</button></li>
+        <li><a class="link" href="mailto:?subject={{ article.title | url_encode }}&body={{ shop.url | append: article.url | url_encode }}">{{ 'blog.email' | t }}</a></li>
+        <li><button type="button" class="link" data-print>{{ 'blog.print' | t }}</button></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    { "type": "header", "content": "Medical author", "info": "The role and the About the author box show on articles written by this author." },
+    { "type": "text", "id": "author_name", "label": "Name, exactly as on the articles", "default": "Dr Duncan Rozario" },
+    { "type": "text", "id": "author_initials", "label": "Initials", "default": "DR" },
+    { "type": "text", "id": "author_role", "label": "Role", "default": "Chief Medical Officer, Sigma Life Sciences" },
+    { "type": "textarea", "id": "author_bio", "label": "Short bio", "default": "[Short bio, two sentences, from Sigma.]" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer", "default": "This article is for general information. It does not replace advice from your doctor or pharmacist." }
+  ]
+}
+{% endschema %}

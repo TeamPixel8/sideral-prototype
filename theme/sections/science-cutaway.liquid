@@ -1,0 +1,64 @@
+{%- comment -%}
+  Professionals page, black panel: big heading, text, up to two number tiles and a link on the left;
+  the sucrosome drawing with a key of its four layers on the right.
+{%- endcomment -%}
+<section class="section panel-wrap" id="{{ section.settings.anchor | handleize }}">
+  <div class="panel tone-ink on-dark cutaway">
+    <div class="cutaway__copy">
+      <h2 class="h1">{{ section.settings.heading | escape | newline_to_br }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="lead">{% render 'copy', text: section.settings.text %}</p>
+      {%- endif -%}
+      {%- if section.settings.claim != blank -%}
+        <p>{% render 'copy', text: section.settings.claim %}{% if section.settings.footnote != blank %} <sup>{{ section.settings.footnote | escape }}</sup>{% endif %}</p>
+      {%- endif -%}
+      {% render 'stat-tiles', blocks: section.blocks, style: 'glass' %}
+      {%- if section.settings.link_label != blank -%}
+        <a class="btn btn--white btn--sm" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label | escape }} {% render 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+    <div class="cutaway__art">
+      {% render 'sucrosome-diagram' %}
+      <ul class="legend">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'layer' -%}
+            <li class="legend__item" {{ block.shopify_attributes }}>
+              <span class="legend__key legend__key--{{ block.settings.key }}" aria-hidden="true"></span>
+              <span class="label">{{ block.settings.title | escape }}</span>
+              <span class="small legend__text">{% render 'copy', text: block.settings.text %}</span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Professionals: sucrosome",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for links", "default": "technology" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "The iron is on the inside." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "claim", "label": "Claim line" },
+    { "type": "text", "id": "footnote", "label": "Reference number" },
+    { "type": "text", "id": "link_label", "label": "Button label", "default": "Read the science" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "blocks": [
+    { "type": "stat", "name": "Number tile", "limit": 2, "settings": [
+      { "type": "text", "id": "value", "label": "Number", "default": "30 mg" },
+      { "type": "textarea", "id": "label", "label": "Label", "default": "elemental iron\nper Forte INT. capsule" }
+    ] },
+    { "type": "layer", "name": "Layer in the key", "limit": 4, "settings": [
+      { "type": "select", "id": "key", "label": "Dot colour", "default": "ring", "options": [
+        { "value": "ring", "label": "Amber ring" }, { "value": "white", "label": "White" }, { "value": "amber", "label": "Amber" }, { "value": "red", "label": "Red" }
+      ] },
+      { "type": "text", "id": "title", "label": "Name", "default": "Sucrester matrix" },
+      { "type": "text", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [{ "name": "Professionals: sucrosome" }]
+}
+{% endschema %}

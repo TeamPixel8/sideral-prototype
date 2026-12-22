@@ -1,0 +1,17 @@
+{
+  "type": "header",
+  "name": "Professional header group",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "pro-menu",
+        "show_audience_switch": true,
+        "professional": true
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

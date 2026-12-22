@@ -1,6 +1,6 @@
 {%- comment -%} Footer: big sign-off line with two buttons, link columns, legal line. {%- endcomment -%}
 <footer class="footer panel-wrap">
-  <div class="panel footer__panel">
+  <div class="panel footer__panel tone-{{ section.settings.tone }}">
     {% render 'halo' %}
     <div class="footer__top">
       <h2 class="display footer__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>
@@ -9,7 +9,7 @@
           <a class="btn btn--white" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
         {%- endif -%}
         {%- if section.settings.button_2_label != blank -%}
-          <a class="btn btn--ghost" href="{{ settings.pharmacy_url | default: '#' }}">{{ section.settings.button_2_label | escape }}</a>
+          <a class="btn btn--ghost" href="{{ section.settings.button_2_link | default: settings.pharmacy_url | default: '#' }}">{{ section.settings.button_2_label | escape }}</a>
         {%- endif -%}
       </div>
     </div>
@@ -54,10 +54,14 @@
 {
   "name": "Footer",
   "settings": [
+    { "type": "select", "id": "tone", "label": "Colour", "default": "red", "options": [
+      { "value": "red", "label": "Red (shop pages)" }, { "value": "ink", "label": "Black (professional pages)" }
+    ] },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Start with\nthe right iron." },
     { "type": "text", "id": "button_label", "label": "Button 1 label", "default": "Shop SiderAL®" },
     { "type": "url", "id": "button_link", "label": "Button 1 link" },
-    { "type": "text", "id": "button_2_label", "label": "Button 2 label (goes to Where to buy)", "default": "Find a pharmacy" },
+    { "type": "text", "id": "button_2_label", "label": "Button 2 label", "default": "Find a pharmacy" },
+    { "type": "url", "id": "button_2_link", "label": "Button 2 link", "info": "Leave empty to use the Where to buy page from Theme settings." },
     { "type": "textarea", "id": "credit", "label": "Legal line", "default": "Made in Italy by PharmaNutra. Distributed in Canada by Sigma Life Sciences. Always read and follow the label." },
     { "type": "link_list", "id": "legal_menu", "label": "Legal links menu" }
   ],

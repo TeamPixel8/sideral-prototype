@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "author_name": "Dr Duncan Rozario",
+        "author_initials": "DR",
+        "author_role": "Chief Medical Officer, Sigma Life Sciences",
+        "author_bio": "[Short bio, two sentences, from Sigma.]",
+        "disclaimer": "This article is for general information. It does not replace advice from your doctor or pharmacist."
+      }
+    },
+    "related": {
+      "type": "related-articles",
+      "settings": {
+        "heading": "Keep reading."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

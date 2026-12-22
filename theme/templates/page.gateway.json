@@ -1,0 +1,27 @@
+{
+  "layout": "theme.bare",
+  "sections": {
+    "main": {
+      "type": "gateway",
+      "settings": {
+        "heading": "Welcome to SiderAL®.",
+        "text": "Where would you like to start?",
+        "product": "sideral®-forte-int-full-pack-of-30-capsules",
+        "shop_label": "For you",
+        "shop_heading": "I want to buy\nSiderAL®.",
+        "shop_text": "Shop the range, subscribe, or find a pharmacy near you.",
+        "shop_button": "Shop SiderAL®",
+        "pro_label": "For healthcare professionals",
+        "pro_heading": "I’m a healthcare\nprofessional.",
+        "pro_text": "Clinical evidence, dosing and ordering information.",
+        "pro_button": "Enter the professional site",
+        "remember": "Remember my choice on this device",
+        "redirect": false,
+        "legal": "Made in Italy by PharmaNutra · Distributed in Canada by Sigma Life Sciences · Always read and follow the label."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

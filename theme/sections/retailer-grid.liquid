@@ -1,0 +1,54 @@
+{%- comment -%} Where to buy: heading, a note, and a row of online retailers. Each retailer is one block. {%- endcomment -%}
+<section class="section wrap" id="{{ section.settings.anchor | handleize }}">
+  <div class="section-head">
+    <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.note != blank -%}
+      <p class="section-head__note">{% render 'copy', text: section.settings.note %}</p>
+    {%- endif -%}
+  </div>
+  <ul class="retailers retailers--4">
+    {%- for block in section.blocks -%}
+      <li class="retailer retailer--line" {{ block.shopify_attributes }}>
+        <span class="retailer__logo xs">
+          {%- if block.settings.logo -%}
+            <img src="{{ block.settings.logo | image_url: width: 320 }}" alt="" width="{{ block.settings.logo.width }}" height="{{ block.settings.logo.height }}" loading="lazy">
+          {%- else -%}
+            <mark class="todo">[Retailer logo]</mark>
+          {%- endif -%}
+        </span>
+        <h3 class="h6">{% render 'copy', text: block.settings.name %}</h3>
+        <p class="small muted">{% render 'copy', text: block.settings.text %}</p>
+        {%- if block.settings.link_label != blank -%}
+          <a class="link" href="{{ block.settings.link | default: '#' }}"{% if block.settings.new_tab %} target="_blank" rel="noopener"{% endif %}>{{ block.settings.link_label | escape }}<span class="visually-hidden">: {{ block.settings.name | escape }}</span> {% render 'arrow' %}</a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+  {%- if section.settings.footnote != blank -%}
+    <p class="xs muted" style="margin-top: 24px;">{% render 'copy', text: section.settings.footnote %}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Online retailers",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for links", "default": "buy-online" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Buy online." },
+    { "type": "textarea", "id": "note", "label": "Note beside the heading" },
+    { "type": "text", "id": "footnote", "label": "Small note under the row" }
+  ],
+  "blocks": [
+    { "type": "retailer", "name": "Retailer", "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "text", "id": "name", "label": "Name", "default": "[Online retailer]" },
+      { "type": "text", "id": "text", "label": "Short note", "default": "[Note from Sigma]" },
+      { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop now" },
+      { "type": "url", "id": "link", "label": "Link" },
+      { "type": "checkbox", "id": "new_tab", "label": "Open in a new tab", "default": true }
+    ] }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Online retailers" }]
+}
+{% endschema %}

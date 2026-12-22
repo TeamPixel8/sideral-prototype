@@ -69,11 +69,23 @@ function themeSettings() {
   return resolveSettings(defs, { ...values, ...(store.preview_settings.theme || {}) });
 }
 
+/* Blog and articles: sample data from store.json. The article text is the same placeholder for every article. */
+const blog = { id: 1, title: store.blog.title, handle: store.blog.handle, url: '/blogs/' + store.blog.handle, all_tags: store.blog.all_tags, articles_count: store.blog.articles_count, articles: [] };
+blog.articles = store.blog.articles.map((a, i) => ({
+  id: i + 1, handle: a.handle, title: a.title, url: blog.url + '/' + a.handle, tags: a.tags, author: a.author, image: null,
+  published_at: a.published_at, updated_at: a.published_at, excerpt: a.excerpt, content: store.blog.sample_body,
+  metafields: { custom: wrapMetafields({ ...a.metafields, product: products[a.metafields.product] }) },
+}));
+
 /* -------------------------------------------------------------- routing */
+/* template: the file name in theme/templates without ".json" (for example "page.science") */
 const pages = [
   { file: 'index.html', hash: 'home', template: 'index', route: '/', title: 'SiderAL® Iron Canada' },
   { file: 'collection.html', hash: 'shop-all', template: 'collection', route: '/collections/all', title: 'Shop all', scope: { collection: collectionAll } },
   ...ordered.map((p) => ({ file: 'product-' + store.product_slugs[p.handle] + '.html', hash: store.product_slugs[p.handle], template: 'product', route: p.url, title: p.title, scope: { product: p } })),
+  ...store.pages.map((p) => ({ file: p.file, hash: p.hash, template: 'page.' + p.suffix, route: '/pages/' + p.handle, title: p.title, scope: { page: { title: p.title, handle: p.handle, url: '/pages/' + p.handle, content: '' } } })),
+  { file: 'blog.html', hash: 'blog', template: 'blog', route: blog.url, title: blog.title, scope: { blog } },
+  ...blog.articles.map((a) => ({ file: 'article-' + a.handle + '.html', hash: 'article-' + a.handle, template: 'article', route: a.url, title: a.title, scope: { blog, article: a } })),
 ];
 const routeMap = Object.fromEntries(pages.map((p) => [p.route, p.file]));
 routeMap['/collections/full-selection'] = 'collection.html';
@@ -91,6 +103,9 @@ engine.registerFilter('t', (key, ...args) => {
   return text;
 });
 engine.registerFilter('default_errors', () => '');
+const handleize = (v) => String(v ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+engine.registerFilter('handleize', handleize);
+engine.registerFilter('handle', handleize);
 engine.registerFilter('preload_tag', (url, ...args) => { const o = kw(args); return `<link rel="preload" href="${url}" as="${o.as || ''}"${o.type ? ` type="${o.type}"` : ''}${o.crossorigin ? ' crossorigin' : ''}>`; });
 engine.registerFilter('default_pagination', () => '');
 engine.registerFilter('asset_url', (v) => 'assets/' + v);
@@ -108,6 +123,7 @@ engine.registerFilter('video_tag', (video, ...args) => {
 // {% paginate x by n %} ... {% endpaginate %}: the preview shows everything on one page
 engine.registerTag('paginate', {
   parse(token, remain) {
+    [this.expr, , this.by] = token.args.trim().split(/\s+/);
     this.templates = [];
     const stream = this.liquid.parser.parseStream(remain)
       .on('tag:endpaginate', () => stream.stop())
@@ -115,7 +131,16 @@ engine.registerTag('paginate', {
       .on('end', () => { throw new Error('paginate tag was not closed'); });
     stream.start();
   },
-  * render(ctx, emitter) { yield this.liquid.renderer.renderTemplates(this.templates, ctx, emitter); },
+  * render(ctx, emitter) {
+    // Gives the theme a "paginate" object. The page count comes from the real total where the data has one (blog.articles_count).
+    const list = (yield new Value(this.expr, this.liquid).value(ctx, false)) || [];
+    const total = this.expr === 'blog.articles' ? blog.articles_count : list.length;
+    const count = Math.max(1, Math.ceil(total / Number(this.by)));
+    const parts = Array.from({ length: count }, (_, i) => ({ title: i + 1, url: '?page=' + (i + 1), is_link: i > 0 }));
+    ctx.push({ paginate: { pages: count, current_page: 1, items: total, page_size: Number(this.by), parts, previous: null, next: count > 1 ? { title: 'Next', url: '?page=2', is_link: true } : null } });
+    yield this.liquid.renderer.renderTemplates(this.templates, ctx, emitter);
+    ctx.pop();
+  },
 });
 // {% sections 'header-group' %}
 engine.registerTag('sections', {
@@ -168,6 +193,7 @@ function resolveSettings(defs = [], values = {}) {
       case 'image_picker': out[d.id] = imageObject(v); break;
       case 'video': out[d.id] = videoObject(v); break;
       case 'url': out[d.id] = v || null; break;
+      case 'article': out[d.id] = blog.articles.find((a) => a.handle === v) || null; break;
       default: out[d.id] = v ?? '';
     }
   }
@@ -181,7 +207,7 @@ async function renderSection(id, cfg, group) {
   const blocks = order.map((bid) => {
     const b = cfg.blocks[bid];
     const def = (schema.blocks || []).find((x) => x.type === b.type) || {};
-    return { id: bid, type: b.type, settings: resolveSettings(def.settings, b.settings), shopify_attributes: '' };
+    return { id: bid, type: b.type, settings: resolveSettings(def.settings, { ...b.settings, ...(override._blocks?.[bid] || {}) }), shopify_attributes: '' };
   });
   const html = await engine.parseAndRender(body, { section: { id, type: cfg.type, settings, blocks } }, { globals: page.globals });
   const tag = schema.tag || 'div';
@@ -199,8 +225,8 @@ async function renderPage(p) {
   p.globals = {
     shop: store.shop, settings: themeSettings(), cart: { item_count: 0, items: [], total_price: 0 },
     routes: { root_url: '/', cart_url: '/cart', search_url: '/search', account_url: '/account', all_products_collection_url: '/collections/all' },
-    request: { locale: { iso_code: 'en' }, page_type: p.template },
-    template: { name: p.template }, page_title: p.title, page_description: store.shop.description, canonical_url: p.route,
+    request: { locale: { iso_code: 'en' }, page_type: p.template.split('.')[0], design_mode: false },
+    template: { name: p.template.split('.')[0], suffix: p.template.split('.')[1] || '' }, page_title: p.title, current_tags: null, page_description: store.shop.description, canonical_url: p.route,
     collections, all_products: products, linklists: store.menus,
     content_for_header: '<!-- content_for_header: Shopify adds its scripts here on a real store -->',
     ...(p.scope || {}),
@@ -208,10 +234,10 @@ async function renderPage(p) {
   const tpl = readJson(path.join(THEME, 'templates', p.template + '.json'));
   let content = '';
   for (const id of tpl.order) content += await renderSection(`template--preview__${id}`, tpl.sections[id]);
-  const layout = splitSchema(read(path.join(THEME, 'layout/theme.liquid'))).body;
+  const layout = splitSchema(read(path.join(THEME, 'layout', (tpl.layout || 'theme') + '.liquid'))).body; // a template can name its own layout
   let html = await engine.parseAndRender(layout, { content_for_layout: content }, { globals: p.globals });
   // Point store URLs at the static preview files. Anything not built stays as-is and the preview script explains it.
-  html = html.replace(/href="(\/[^"#?]*)"/g, (m, url) => (routeMap[url] ? `href="${routeMap[url]}"` : m));
+  html = html.replace(/href="(\/[^"#?]*)(#[^"]*)?"/g, (m, url, anchor) => (routeMap[url] ? `href="${routeMap[url]}${anchor || ''}"` : m));
   return html.replace('</body>', `<script>window.__PREVIEW_PAGES__=${JSON.stringify(Object.fromEntries(pages.map((x) => [x.file, x.hash])))};window.__PREVIEW_CURRENT__=${JSON.stringify(p.file)}</script><script src="preview.js"></script></body>`);
 }
 
@@ -238,8 +264,8 @@ for (const p of pages) {
   const fontCss = (html.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].replace(/url\("?assets\/([\w.-]+\.woff2)"?\)/g, (m, f) => `url("${dataUri(f, 'font/woff2')}")`);
   const body = html.slice(html.indexOf('<body'), html.lastIndexOf('</body>')).replace(/^<body[^>]*>/, '').replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, '');
   const bodyClass = (html.match(/<body class="([^"]*)"/) || [, ''])[1];
-  const share = `<title>SiderAL shop prototype</title>
-<meta name="claude:search" content="Clickable prototype of the SiderAL Iron Canada online shop: home page with a video header, shop-all page and product pages with real products and prices. Built as a Shopify theme. Red and cream brand look.">
+  const share = `<title>SiderAL site prototype</title>
+<meta name="claude:search" content="Clickable prototype of the SiderAL Iron Canada website: home with a video header, shop, product pages, science, where to buy, professionals, welcome page, blog and article. Real products and prices. Built as a Shopify theme. Red and cream brand look.">
 <style>${fontCss}\n${css}</style>
 <div id="preview-root" class="${bodyClass}">${body}</div>
 <script>document.body.className=document.getElementById('preview-root').className;</script>

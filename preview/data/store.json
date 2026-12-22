@@ -20,56 +20,516 @@
     "sideral®-folic-full-pack-of-30-sachets-3-full-boxes-5-discount": "folic-3-boxes"
   },
   "media": {
-    "logo.png": [700, 300],
-    "hero-poster.jpg": [1600, 900],
-    "hero-photo.jpg": [1416, 720],
-    "sucrosome.webp": [654, 619]
+    "logo.png": [
+      700,
+      300
+    ],
+    "hero-poster.jpg": [
+      1600,
+      900
+    ],
+    "hero-photo.jpg": [
+      1416,
+      720
+    ],
+    "sucrosome.webp": [
+      654,
+      619
+    ]
   },
   "preview_settings": {
-    "theme": { "logo": "logo.png" },
-    "hero-video": { "video": { "file": "hero.mp4", "poster": "hero-poster.jpg" }, "image": "hero-poster.jpg" },
-    "science-teaser": { "image": "sucrosome.webp" }
+    "theme": {
+      "logo": "logo.png"
+    },
+    "hero-video": {
+      "video": {
+        "file": "hero.mp4",
+        "poster": "hero-poster.jpg"
+      },
+      "image": "hero-poster.jpg"
+    },
+    "science-teaser": {
+      "image": "sucrosome.webp"
+    },
+    "science-hero": {
+      "image": "sucrosome.webp"
+    },
+    "scroll-story": {
+      "image": "sucrosome.webp"
+    },
+    "pro-hero": {
+      "image": "sucrosome.webp"
+    },
+    "gateway": {
+      "pro_image": "sucrosome.webp"
+    },
+    "science-pathway": {
+      "_blocks": {
+        "r2": {
+          "image": "sucrosome.webp"
+        }
+      }
+    }
   },
   "menus": {
-    "main-menu": { "title": "Main menu", "links": [
-      { "title": "Shop", "url": "/collections/all", "links": [
-        { "title": "Forte INT. capsules", "url": "/products/sideral®-forte-int-full-pack-of-30-capsules", "links": [] },
-        { "title": "Folic sachets", "url": "/products/sideral®-folic-full-pack-of-30-sachets", "links": [] },
-        { "title": "Gocce P drops for children", "url": "/products/sideral®-gocce-p-pediatric-drop-formulation-4-5g", "links": [] },
-        { "title": "Shop all", "url": "/collections/all", "links": [] }
-      ] },
-      { "title": "Science", "url": "/pages/science", "links": [] },
-      { "title": "Learn", "url": "/blogs/learn", "links": [] },
-      { "title": "Where to buy", "url": "/pages/where-to-buy", "links": [] }
-    ] },
-    "footer-shop": { "title": "Shop", "links": [
-      { "title": "Forte INT.", "url": "/products/sideral®-forte-int-full-pack-of-30-capsules", "links": [] },
-      { "title": "Folic", "url": "/products/sideral®-folic-full-pack-of-30-sachets", "links": [] },
-      { "title": "Gocce P (Kids)", "url": "/products/sideral®-gocce-p-pediatric-drop-formulation-4-5g", "links": [] },
-      { "title": "Subscribe & Save", "url": "/pages/subscribe-and-save", "links": [] }
-    ] },
-    "footer-learn": { "title": "Learn", "links": [
-      { "title": "Iron deficiency 101", "url": "/pages/iron-deficiency-101", "links": [] },
-      { "title": "Blog", "url": "/blogs/learn", "links": [] },
-      { "title": "Iron quiz", "url": "/pages/quiz", "links": [] },
-      { "title": "FAQ", "url": "/pages/faq", "links": [] }
-    ] },
-    "footer-support": { "title": "Support", "links": [
-      { "title": "Where to buy", "url": "/pages/where-to-buy", "links": [] },
-      { "title": "Contact", "url": "/pages/contact", "links": [] },
-      { "title": "Shipping & returns", "url": "/policies/shipping-policy", "links": [] },
-      { "title": "Track order", "url": "/account", "links": [] }
-    ] },
-    "footer-professionals": { "title": "Professionals", "links": [
-      { "title": "Professionals hub", "url": "/pages/professionals", "links": [] },
-      { "title": "Clinical studies", "url": "/pages/clinical-evidence", "links": [] },
-      { "title": "Pharmacy ordering", "url": "/pages/pharmacy-ordering", "links": [] },
-      { "title": "Wholesale", "url": "/pages/wholesale", "links": [] }
-    ] },
-    "footer-legal": { "title": "Legal", "links": [
-      { "title": "Privacy", "url": "/policies/privacy-policy", "links": [] },
-      { "title": "Terms", "url": "/policies/terms-of-service", "links": [] },
-      { "title": "Shipping", "url": "/policies/shipping-policy", "links": [] }
-    ] }
+    "main-menu": {
+      "title": "Main menu",
+      "links": [
+        {
+          "title": "Shop",
+          "url": "/collections/all",
+          "links": [
+            {
+              "title": "Forte INT. capsules",
+              "url": "/products/sideral®-forte-int-full-pack-of-30-capsules",
+              "links": []
+            },
+            {
+              "title": "Folic sachets",
+              "url": "/products/sideral®-folic-full-pack-of-30-sachets",
+              "links": []
+            },
+            {
+              "title": "Gocce P drops for children",
+              "url": "/products/sideral®-gocce-p-pediatric-drop-formulation-4-5g",
+              "links": []
+            },
+            {
+              "title": "Shop all",
+              "url": "/collections/all",
+              "links": []
+            }
+          ]
+        },
+        {
+          "title": "Science",
+          "url": "/pages/science",
+          "links": []
+        },
+        {
+          "title": "Learn",
+          "url": "/blogs/learn",
+          "links": []
+        },
+        {
+          "title": "Where to buy",
+          "url": "/pages/where-to-buy",
+          "links": []
+        }
+      ]
+    },
+    "footer-shop": {
+      "title": "Shop",
+      "links": [
+        {
+          "title": "Forte INT.",
+          "url": "/products/sideral®-forte-int-full-pack-of-30-capsules",
+          "links": []
+        },
+        {
+          "title": "Folic",
+          "url": "/products/sideral®-folic-full-pack-of-30-sachets",
+          "links": []
+        },
+        {
+          "title": "Gocce P (Kids)",
+          "url": "/products/sideral®-gocce-p-pediatric-drop-formulation-4-5g",
+          "links": []
+        },
+        {
+          "title": "Subscribe & Save",
+          "url": "/pages/subscribe-and-save",
+          "links": []
+        }
+      ]
+    },
+    "footer-learn": {
+      "title": "Learn",
+      "links": [
+        {
+          "title": "Science",
+          "url": "/pages/science",
+          "links": []
+        },
+        {
+          "title": "Iron deficiency 101",
+          "url": "/pages/iron-deficiency-101",
+          "links": []
+        },
+        {
+          "title": "Blog",
+          "url": "/blogs/learn",
+          "links": []
+        },
+        {
+          "title": "Iron quiz",
+          "url": "/pages/quiz",
+          "links": []
+        },
+        {
+          "title": "FAQ",
+          "url": "/pages/faq",
+          "links": []
+        }
+      ]
+    },
+    "footer-support": {
+      "title": "Support",
+      "links": [
+        {
+          "title": "Where to buy",
+          "url": "/pages/where-to-buy",
+          "links": []
+        },
+        {
+          "title": "Contact",
+          "url": "/pages/contact",
+          "links": []
+        },
+        {
+          "title": "Shipping & returns",
+          "url": "/policies/shipping-policy",
+          "links": []
+        },
+        {
+          "title": "Track order",
+          "url": "/account",
+          "links": []
+        }
+      ]
+    },
+    "footer-professionals": {
+      "title": "Professionals",
+      "links": [
+        {
+          "title": "Professionals hub",
+          "url": "/pages/professionals",
+          "links": []
+        },
+        {
+          "title": "Clinical studies",
+          "url": "/pages/clinical-evidence",
+          "links": []
+        },
+        {
+          "title": "Pharmacy ordering",
+          "url": "/pages/pharmacy-ordering",
+          "links": []
+        },
+        {
+          "title": "Wholesale",
+          "url": "/pages/wholesale",
+          "links": []
+        }
+      ]
+    },
+    "footer-legal": {
+      "title": "Legal",
+      "links": [
+        {
+          "title": "Privacy",
+          "url": "/policies/privacy-policy",
+          "links": []
+        },
+        {
+          "title": "Terms",
+          "url": "/policies/terms-of-service",
+          "links": []
+        },
+        {
+          "title": "Shipping",
+          "url": "/policies/shipping-policy",
+          "links": []
+        }
+      ]
+    },
+    "pro-menu": {
+      "title": "Professional menu",
+      "links": [
+        {
+          "title": "Overview",
+          "url": "/pages/professionals",
+          "links": []
+        },
+        {
+          "title": "Technology",
+          "url": "/pages/professionals#technology",
+          "links": []
+        },
+        {
+          "title": "Clinical evidence",
+          "url": "/pages/professionals#clinical-evidence",
+          "links": []
+        },
+        {
+          "title": "Use cases",
+          "url": "/pages/use-cases",
+          "links": []
+        },
+        {
+          "title": "Products & dosing",
+          "url": "/pages/professionals#products-dosing",
+          "links": []
+        },
+        {
+          "title": "Case studies",
+          "url": "/pages/case-studies",
+          "links": []
+        },
+        {
+          "title": "Resources",
+          "url": "/pages/professionals#resources",
+          "links": []
+        }
+      ]
+    },
+    "footer-pro-professionals": {
+      "title": "Professionals",
+      "links": [
+        {
+          "title": "Overview",
+          "url": "/pages/professionals",
+          "links": []
+        },
+        {
+          "title": "Clinical evidence",
+          "url": "/pages/professionals#clinical-evidence",
+          "links": []
+        },
+        {
+          "title": "Products & dosing",
+          "url": "/pages/professionals#products-dosing",
+          "links": []
+        },
+        {
+          "title": "Resources",
+          "url": "/pages/professionals#resources",
+          "links": []
+        }
+      ]
+    },
+    "footer-pro-patients": {
+      "title": "For patients",
+      "links": [
+        {
+          "title": "Shop",
+          "url": "/collections/all",
+          "links": []
+        },
+        {
+          "title": "Where to buy",
+          "url": "/pages/where-to-buy",
+          "links": []
+        },
+        {
+          "title": "The science",
+          "url": "/pages/science",
+          "links": []
+        },
+        {
+          "title": "Blog",
+          "url": "/blogs/learn",
+          "links": []
+        }
+      ]
+    },
+    "footer-pro-company": {
+      "title": "Company",
+      "links": [
+        {
+          "title": "About Sigma Life Sciences",
+          "url": "/pages/about-sigma",
+          "links": []
+        },
+        {
+          "title": "About PharmaNutra",
+          "url": "/pages/about-pharmanutra",
+          "links": []
+        },
+        {
+          "title": "Contact",
+          "url": "/pages/contact",
+          "links": []
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "file": "science.html",
+      "hash": "science",
+      "handle": "science",
+      "suffix": "science",
+      "title": "The science"
+    },
+    {
+      "file": "where-to-buy.html",
+      "hash": "where-to-buy",
+      "handle": "where-to-buy",
+      "suffix": "where-to-buy",
+      "title": "Where to buy"
+    },
+    {
+      "file": "professionals.html",
+      "hash": "professionals",
+      "handle": "professionals",
+      "suffix": "professionals",
+      "title": "For healthcare professionals"
+    },
+    {
+      "file": "welcome.html",
+      "hash": "welcome",
+      "handle": "welcome",
+      "suffix": "gateway",
+      "title": "Welcome"
+    }
+  ],
+  "blog": {
+    "title": "Blog",
+    "handle": "learn",
+    "articles_count": 17,
+    "all_tags": [
+      "Guides",
+      "Iron science & research",
+      "Patient stories",
+      "News",
+      "Doctor & pharmacist resources"
+    ],
+    "sample_body": "<p>[Article text from the current post goes here, migrated from sideraliron.ca. Body text is 19 px on a 760 px column, which gives about 75 characters a line.]</p>\n<p>[Second paragraph. Keep paragraphs short, three or four sentences.]</p>\n<h2>[Section heading from the article]</h2>\n<p>[Article text from the current post goes here, migrated from sideraliron.ca.]</p>\n<div class=\"key-points\"><h3>Key points</h3><ul><li>[Key point from the article]</li><li>[Key point from the article]</li><li>[Key point from the article]</li></ul></div>\n<h2>[Second section heading from the article]</h2>\n<p>[Article text from the current post goes here, migrated from sideraliron.ca.]</p>\n<blockquote>“[A short quote from the article, pulled out for emphasis.]”</blockquote>\n<p>[Article text from the current post goes here, migrated from sideraliron.ca.]</p>",
+    "articles": [
+      {
+        "handle": "what-is-iron-deficiency",
+        "title": "What is iron deficiency? Causes, symptoms and treatment",
+        "tags": [
+          "Guides"
+        ],
+        "author": "Dr Duncan Rozario",
+        "published_at": "[date]",
+        "excerpt": "[Short summary from the article, one or two sentences.]",
+        "metafields": {
+          "reviewed": true,
+          "product": "sideral®-forte-int-full-pack-of-30-capsules",
+          "references": [
+            "[Full citation from the article]",
+            "[Full citation from the article]",
+            "[Full citation from the article]"
+          ]
+        }
+      },
+      {
+        "handle": "oral-iron-vs-iv-iron",
+        "title": "Oral iron vs IV iron: what patients need to know",
+        "tags": [
+          "Iron science & research"
+        ],
+        "author": "Dr Duncan Rozario",
+        "published_at": "[date]",
+        "excerpt": "[Short summary from the article, one or two sentences.]",
+        "metafields": {
+          "reviewed": true,
+          "product": "sideral®-forte-int-full-pack-of-30-capsules",
+          "references": [
+            "[Full citation from the article]",
+            "[Full citation from the article]",
+            "[Full citation from the article]"
+          ]
+        }
+      },
+      {
+        "handle": "iron-deficiency-symptoms-in-women",
+        "title": "Iron deficiency symptoms in women: what’s often missed",
+        "tags": [
+          "Guides"
+        ],
+        "author": "Dr Duncan Rozario",
+        "published_at": "[date]",
+        "excerpt": "[Short summary from the article, one or two sentences.]",
+        "metafields": {
+          "reviewed": true,
+          "product": "sideral®-forte-int-full-pack-of-30-capsules",
+          "references": [
+            "[Full citation from the article]",
+            "[Full citation from the article]",
+            "[Full citation from the article]"
+          ]
+        }
+      },
+      {
+        "handle": "saras-story",
+        "title": "Sara’s story: iron deficiency in teen athletes",
+        "tags": [
+          "Patient stories"
+        ],
+        "author": "[Author]",
+        "published_at": "[date]",
+        "excerpt": "[Short summary from the article, one or two sentences.]",
+        "metafields": {
+          "reviewed": false,
+          "product": "sideral®-forte-int-full-pack-of-30-capsules",
+          "references": [
+            "[Full citation from the article]",
+            "[Full citation from the article]",
+            "[Full citation from the article]"
+          ]
+        }
+      },
+      {
+        "handle": "jennifers-story",
+        "title": "Jennifer’s story: finally feeling like myself again",
+        "tags": [
+          "Patient stories"
+        ],
+        "author": "[Author]",
+        "published_at": "[date]",
+        "excerpt": "[Short summary from the article, one or two sentences.]",
+        "metafields": {
+          "reviewed": false,
+          "product": "sideral®-forte-int-full-pack-of-30-capsules",
+          "references": [
+            "[Full citation from the article]",
+            "[Full citation from the article]",
+            "[Full citation from the article]"
+          ]
+        }
+      },
+      {
+        "handle": "ash-guidelines",
+        "title": "A landmark shift: new ASH guidelines redefine how we diagnose iron deficiency",
+        "tags": [
+          "Iron science & research"
+        ],
+        "author": "Dr Duncan Rozario",
+        "published_at": "[date]",
+        "excerpt": "[Short summary from the article, one or two sentences.]",
+        "metafields": {
+          "reviewed": true,
+          "product": "sideral®-forte-int-full-pack-of-30-capsules",
+          "references": [
+            "[Full citation from the article]",
+            "[Full citation from the article]",
+            "[Full citation from the article]"
+          ]
+        }
+      },
+      {
+        "handle": "why-most-iron-supplements-dont-work",
+        "title": "Why most iron supplements don’t work, and what actually gets absorbed",
+        "tags": [
+          "Guides"
+        ],
+        "author": "Dr Duncan Rozario",
+        "published_at": "[date]",
+        "excerpt": "[Short summary from the article, one or two sentences.]",
+        "metafields": {
+          "reviewed": true,
+          "product": "sideral®-forte-int-full-pack-of-30-capsules",
+          "references": [
+            "[Full citation from the article]",
+            "[Full citation from the article]",
+            "[Full citation from the article]"
+          ]
+        }
+      }
+    ]
   }
 }

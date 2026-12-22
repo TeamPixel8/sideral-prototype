@@ -34,17 +34,50 @@ The site sends a "noindex" header, so search engines do not list the prototype.
 | Home | `templates/index.json` | Built, desktop and mobile |
 | Shop all | `templates/collection.json` | Built, desktop and mobile |
 | Product | `templates/product.json` | Built, desktop and mobile. One template for all five products |
+| Science | `templates/page.science.json` | Built, desktop and mobile |
+| Where to buy | `templates/page.where-to-buy.json` | Built. The pharmacy finder is a sample layout, it needs an app (see Apps) |
+| Professionals | `templates/page.professionals.json` | Built. Uses its own header and footer |
+| Welcome (choose shop or professional) | `templates/page.gateway.json` | Built. No header or footer |
+| Blog | `templates/blog.json` | Built. Category buttons are the blog's tags |
+| Article | `templates/article.json` | Built. One template for every article |
 | Cart, plain page, 404 | `cart.json`, `page.json`, `404.json` | Basic and working, not designed yet |
 
 Products, prices, pack shots and the logo are copied from the live shop (shop.sideraliron.ca).
 
+The blog in the preview is a sample: seven real article titles, placeholder text, no pictures. It says "17 articles" because that is the count on the current site.
+
+### Page layouts
+
+| Layout file | Used by | What is different |
+| --- | --- | --- |
+| `layout/theme.liquid` | All shop pages | Shop header and red footer |
+| `layout/theme.professionals.liquid` | Professionals page | Professional menu, "Pro" label, no cart, black footer. Set in `sections/header-pro-group.json` and `footer-pro-group.json` |
+| `layout/theme.bare.liquid` | Welcome page | No header, no footer |
+
+A template picks its layout with `"layout": "theme.professionals"` at the top of its JSON file.
+
+### Pages to create in Shopify admin
+
+Create these pages (Online Store > Pages) and pick the template for each.
+
+| Page handle | Template |
+| --- | --- |
+| `science` | `page.science` |
+| `where-to-buy` | `page.where-to-buy` |
+| `professionals` | `page.professionals` |
+| `welcome` | `page.gateway` |
+
+Create one blog with the handle `learn`.
+
 ## What is not built yet
 
-- Pages: Science, Where to Buy, Professionals, Blog, Blog article, Gateway. The designs are in Figma.
+- Professional pages past the home page: Clinical evidence, Use cases, Case studies, Pharmacy ordering.
+- Other pages the menus point to: Iron deficiency 101, Quiz, FAQ, Contact, Subscribe & Save.
+- Scroll animation on "One sucrosome, three stops". It is three still cards for now.
 - Cart drawer. Add to cart shows a short message and updates the cart count.
 - Reviews section on the product page.
 - Search, sticky header, sticky buy bar on phones, French.
-- Templates Shopify also expects before launch: blog, article, search, list-collections, password, gift card.
+- Templates Shopify also expects before launch: search, list-collections, password, gift card.
 
 ## Copy that is still missing
 
@@ -63,6 +96,10 @@ Create these menus in Shopify admin (Content > Menus). The handles must match.
 | `main-menu` | Header. Second-level links show as a drop-down |
 | `footer-shop`, `footer-learn`, `footer-support`, `footer-professionals` | Footer columns |
 | `footer-legal` | Footer legal links |
+| `pro-menu` | Header on the professional pages |
+| `footer-pro-professionals`, `footer-pro-patients`, `footer-pro-company` | Footer columns on the professional pages |
+
+A menu link can jump to a section of a page: add `#` and the section name, for example `/pages/professionals#clinical-evidence`. Each section has a "Section name for links" setting.
 
 ### 2. Product metafields
 
@@ -102,24 +139,43 @@ One box and three boxes are separate products on the live shop. Link each pair w
 }
 ```
 
-### 3. Product pictures
+### 3. Article metafields
+
+Create these in Settings > Custom data > Blog posts. Namespace is `custom`. All are optional.
+
+| Key | Type | Where it shows |
+| --- | --- | --- |
+| `product` | Product reference | "Mentioned in this article" card after the text |
+| `references` | List of single line text | Numbered references after the text |
+| `reviewed` | True or false | "Medically reviewed" beside the date |
+
+Writing an article: use Heading 2 for section headings (the "In this article" list is built from them) and Quote for a pull quote. For a "Key points" box, switch the editor to HTML and wrap the list like this:
+
+```html
+<div class="key-points"><h3>Key points</h3><ul><li>First point</li></ul></div>
+```
+
+The category of an article is its first tag. The author's role and the "About the author" box show when the article's author name matches the name in the Article section settings.
+
+### 4. Product pictures
 
 The card and the product page use the first picture of each product. Put a pack shot with a transparent background first.
 
-### 4. Theme settings
+### 5. Theme settings
 
 In the theme editor, under Theme settings: upload the logo, and set the links for the quiz page, the Where to buy page and the professionals site.
 
 In the Hero video section on the home page: upload the video. Keep it short and silent (10 to 15 seconds, 1600 px wide, under 3 MB), with the person on the right so the text stays readable.
 
-### 5. Apps and custom work
+### 6. Apps and custom work
 
 | Feature | Needs | Notes |
 | --- | --- | --- |
 | Subscribe and save | Appstle Subscriptions | The product page reads Shopify selling plans. Until a plan exists it shows a sample row (switch it off in the Product section settings). Test the price display with Appstle before launch |
 | Quiz | An app such as Recommenda, or custom work | The home page only shows the first question as a teaser |
 | Reviews | A reviews app | Star ratings appear by themselves when the app saves the standard `reviews.rating` metafield |
-| Pharmacy finder | A store-locator app | Not built |
+| Pharmacy finder | A store-locator app | The Where to buy page shows a sample layout (search box, list, map). Add the app's block to the "Pharmacy finder" section and the sample disappears |
+| Welcome page as the first page visitors see | Custom work | The page is built. Sending first-time visitors to it is not. "Remember my choice" saves in the browser only |
 | Newsletter | Klaviyo (optional) | The form saves to Shopify Customers. Klaviyo can sync from there |
 | Professional content behind a login | Custom work or an app | Not built |
 
@@ -131,6 +187,11 @@ In the Hero video section on the home page: upload the video. Keep it short and 
 - Gocce P: the live shop sells it only as two packages for $49.98. The live description also talks about Forte INT. by mistake.
 - Folic: the single box lists vitamin D, the three-box listing does not. Confirm which is right.
 - All health claims, the non-medicinal ingredient lists, and the child warning wording.
+- Science and Professionals pages: every claim, the study and patent numbers, the references, the milestone dates.
+- Professionals dosing table: check each line against the product licence.
+- Where to buy: retailer names and logos, the pharmacy list, McKesson order numbers.
+- Blog: article pictures, summaries, dates, and a short bio for Dr Rozario.
+- "Request samples", "Book a meeting" and "Contact a rep" are marked Phase 2. They are labels, not links.
 
 ## How the preview works (short version)
 

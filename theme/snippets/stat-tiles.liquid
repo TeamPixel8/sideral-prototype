@@ -1,0 +1,14 @@
+{%- comment -%}
+  Row of number tiles from a section's "stat" blocks.
+  Usage: {% render 'stat-tiles', blocks: section.blocks, style: 'white' %}   (style: white or glass)
+{%- endcomment -%}
+<dl class="stats stats--flush">
+  {%- for block in blocks -%}
+    {%- if block.type == 'stat' -%}
+      <div class="stat stat--{{ style | default: 'white' }}" {{ block.shopify_attributes }}>
+        <dt class="xs stat__label">{% render 'copy', text: block.settings.label %}</dt>
+        <dd class="stat__value">{% render 'copy', text: block.settings.value %}</dd>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</dl>

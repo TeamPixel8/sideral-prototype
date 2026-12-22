@@ -1,0 +1,82 @@
+{%- comment -%}
+  Blog page: category buttons, one featured article, then a grid of the rest.
+  Categories are the blog's tags. Add a tag to an article and it shows up here.
+  The featured article is the newest one, unless you pick another in the section settings.
+{%- endcomment -%}
+{%- paginate blog.articles by 9 -%}
+  {%- liquid
+    assign featured = section.settings.featured | default: blog.articles.first
+    assign tagged_url = blog.url | append: '/tagged/'
+  -%}
+  <div class="wrap">
+    <div class="toolbar">
+      <nav class="filters" aria-label="{{ 'blog.categories' | t }}">
+        <a class="filter" href="{{ blog.url }}"{% unless current_tags %} aria-current="page"{% endunless %}>{{ 'blog.all' | t }}</a>
+        {%- for tag in blog.all_tags -%}
+          <a class="filter" href="{{ tagged_url }}{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="page"{% endif %}>{{ tag | escape }}</a>
+        {%- endfor -%}
+      </nav>
+      <p class="small muted">
+        {%- if blog.articles_count == 1 -%}{{ 'blog.count_one' | t: count: blog.articles_count }}{%- else -%}{{ 'blog.count_other' | t: count: blog.articles_count }}{%- endif -%}
+      </p>
+    </div>
+
+    {%- if featured and paginate.current_page == 1 -%}
+      <article class="blog-featured" data-tags="{% for tag in featured.tags %}{{ tag | handleize }} {% endfor %}">
+        {% render 'article-media', article: featured, index: 0, sizes: 1400 %}
+        <div class="blog-featured__copy">
+          {%- if featured.tags.size > 0 -%}
+            <p class="chip chip--blush"><span class="chip__dot" aria-hidden="true"></span>{{ featured.tags.first | escape }}</p>
+          {%- endif -%}
+          <h2 class="h4"><a href="{{ featured.url }}">{{ featured.title | escape }}</a></h2>
+          <p class="muted">{% render 'copy', text: featured.excerpt %}</p>
+          <p class="byline byline--tight">
+            <span class="byline__photo byline__photo--sm" aria-hidden="true">{{ section.settings.author_initials | escape }}</span>
+            <span>
+              <span class="byline__name">{% render 'copy', text: featured.author %}</span>
+              {%- if featured.author == section.settings.author_name -%}<span class="byline__role muted">{{ section.settings.author_role | escape }}</span>{%- endif -%}
+            </span>
+          </p>
+          <a class="link link--lg" href="{{ featured.url }}">{{ section.settings.featured_label | escape }}<span class="visually-hidden">: {{ featured.title | escape }}</span> {% render 'arrow' %}</a>
+        </div>
+      </article>
+    {%- endif -%}
+
+    <div class="article-grid">
+      {%- for article in blog.articles -%}
+        {%- if article.id == featured.id and paginate.current_page == 1 -%}{%- continue -%}{%- endif -%}
+        {% render 'article-card', article: article, index: forloop.index %}
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="pagination" aria-label="{{ 'blog.pagination' | t }}">
+        {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{{ 'general.previous' | t }}</a>{%- endif -%}
+        {%- for part in paginate.parts -%}
+          {%- if part.is_link -%}
+            <a href="{{ part.url }}">{{ part.title }}</a>
+          {%- elsif part.title == paginate.current_page -%}
+            <span aria-current="page">{{ part.title }}</span>
+          {%- else -%}
+            <span>{{ part.title }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{{ 'general.next' | t }} {% render 'arrow' %}</a>{%- endif -%}
+      </nav>
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": [
+    { "type": "article", "id": "featured", "label": "Featured article", "info": "Leave empty to feature the newest article." },
+    { "type": "text", "id": "featured_label", "label": "Featured article link label", "default": "Read the guide" },
+    { "type": "header", "content": "Medical author", "info": "The role shows under this author's name." },
+    { "type": "text", "id": "author_name", "label": "Name, exactly as on the articles", "default": "Dr Duncan Rozario" },
+    { "type": "text", "id": "author_initials", "label": "Initials", "default": "DR" },
+    { "type": "text", "id": "author_role", "label": "Role", "default": "Chief Medical Officer, Sigma Life Sciences" }
+  ]
+}
+{% endschema %}

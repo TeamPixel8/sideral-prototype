@@ -1,0 +1,62 @@
+{%- comment -%}
+  Professionals page: resource cards, then a black "Talk to us" band.
+  The buttons in the band are placeholders for Phase 2 (samples, meetings, rep contact). They are not links yet.
+{%- endcomment -%}
+<section class="section wrap" id="{{ section.settings.anchor | handleize }}">
+  <div class="section-head"><h2 class="h2">{{ section.settings.heading | escape }}</h2></div>
+  <ul class="tile-grid tile-grid--3">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'resource' -%}
+        <li class="tile tile--bone" {{ block.shopify_attributes }}>
+          <h3 class="h6">{{ block.settings.title | escape }}</h3>
+          <p class="muted">{% render 'copy', text: block.settings.text %}</p>
+          {%- if block.settings.link_label != blank -%}
+            <a class="link" href="{{ block.settings.link | default: '#' }}">{{ block.settings.link_label | escape }}<span class="visually-hidden">: {{ block.settings.title | escape }}</span> {% render 'arrow' %}</a>
+          {%- endif -%}
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+
+  {%- if section.settings.talk_heading != blank -%}
+    <div class="talk tone-ink on-dark">
+      <div class="talk__copy">
+        {%- if section.settings.talk_tag != blank -%}<p class="chip chip--line chip--tiny">{{ section.settings.talk_tag | escape }}</p>{%- endif -%}
+        <h3 class="h4">{{ section.settings.talk_heading | escape }}</h3>
+        <p>{% render 'copy', text: section.settings.talk_text %}</p>
+      </div>
+      <ul class="talk__actions">
+        {%- assign labels = section.settings.talk_actions | newline_to_br | split: '<br />' -%}
+        {%- for label in labels -%}
+          {%- assign item = label | strip -%}
+          {%- if item != blank -%}<li class="btn btn--ghost">{{ item | escape }}</li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Professionals: resources",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for links", "default": "resources" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Resources." },
+    { "type": "header", "content": "Talk to us band" },
+    { "type": "text", "id": "talk_tag", "label": "Tag", "default": "Phase 2" },
+    { "type": "text", "id": "talk_heading", "label": "Heading", "default": "Talk to us." },
+    { "type": "textarea", "id": "talk_text", "label": "Text" },
+    { "type": "textarea", "id": "talk_actions", "label": "Actions (one per line)", "default": "Request samples\nBook a meeting\nContact a rep" }
+  ],
+  "blocks": [
+    { "type": "resource", "name": "Resource card", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Pharmacy ordering" },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "text", "id": "link_label", "label": "Link label", "default": "Download" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Professionals: resources" }]
+}
+{% endschema %}

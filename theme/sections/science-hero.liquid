@@ -1,0 +1,53 @@
+{%- comment -%}
+  Science page, top panel: label, heading, short text and jump links on the left, sucrosome picture on the right.
+  Each jump link goes to a section lower on the page. The "Jump to" value must match that section's "Section name for links".
+{%- endcomment -%}
+{%- assign image = section.settings.image -%}
+<section class="page-hero">
+  <div class="page-hero__panel tone-wine on-dark">
+    <div class="hero-split">
+      <div class="hero-split__copy">
+        {%- if section.settings.label != blank -%}
+          <p class="chip chip--glass"><span class="chip__dot" aria-hidden="true"></span>{{ section.settings.label | escape }}</p>
+        {%- endif -%}
+        <h1 class="h1">{{ section.settings.heading | escape | newline_to_br }}</h1>
+        {%- if section.settings.text != blank -%}
+          <p class="lead">{% render 'copy', text: section.settings.text %}</p>
+        {%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <ul class="chip-list">
+            {%- for block in section.blocks -%}
+              <li {{ block.shopify_attributes }}><a class="chip chip--line" href="#{{ block.settings.anchor | handleize }}">{{ block.settings.label | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+      <div class="hero-split__art">
+        {% render 'halo' %}
+        {%- if image -%}
+          <img src="{{ image | image_url: width: 900 }}" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" fetchpriority="high">
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Science: top panel",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "The science" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "How Sucrosomial® iron works." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Picture", "info": "Sucrosome picture with a transparent background." }
+  ],
+  "blocks": [
+    { "type": "link", "name": "Jump link", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "The problem" },
+      { "type": "text", "id": "anchor", "label": "Jump to", "default": "the-problem" }
+    ] }
+  ],
+  "max_blocks": 5,
+  "presets": [{ "name": "Science: top panel" }]
+}
+{% endschema %}

@@ -1,0 +1,83 @@
+{%- comment -%}
+  Professionals page, top panel (black): label, heading, text and two buttons on the left,
+  sucrosome picture with two pointers on the right.
+  The small row of actions marked "Phase 2" is a placeholder for features that come after launch. They are not links yet.
+{%- endcomment -%}
+{%- assign image = section.settings.image -%}
+<section class="page-hero" id="overview">
+  <div class="page-hero__panel tone-ink on-dark">
+    <div class="hero-split">
+      <div class="hero-split__copy">
+        {%- if section.settings.label != blank -%}
+          <p class="chip chip--glass"><span class="chip__dot" aria-hidden="true"></span>{{ section.settings.label | escape }}</p>
+        {%- endif -%}
+        <h1 class="h1">{{ section.settings.heading | escape | newline_to_br }}</h1>
+        {%- if section.settings.text != blank -%}
+          <p class="lead">{% render 'copy', text: section.settings.text %}</p>
+        {%- endif -%}
+        {%- if section.settings.claim != blank -%}
+          <p>{% render 'copy', text: section.settings.claim %}{% if section.settings.footnote != blank %} <sup>{{ section.settings.footnote | escape }}</sup>{% endif %}</p>
+        {%- endif -%}
+        <div class="page-hero__actions">
+          {%- if section.settings.button_label != blank -%}
+            <a class="btn btn--white" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label | escape }}</a>
+          {%- endif -%}
+          {%- if section.settings.button_2_label != blank -%}
+            <a class="btn btn--ghost" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="hero-split__art">
+        {% render 'halo' %}
+        {%- if image -%}
+          <img src="{{ image | image_url: width: 900 }}" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" fetchpriority="high">
+        {%- endif -%}
+        <ul class="callouts">
+          {%- if section.settings.pointer_1_title != blank -%}
+            <li class="callout"><span class="strong">{{ section.settings.pointer_1_title | escape }}</span><span class="xs">{{ section.settings.pointer_1_text | escape }}</span></li>
+          {%- endif -%}
+          {%- if section.settings.pointer_2_title != blank -%}
+            <li class="callout"><span class="strong">{{ section.settings.pointer_2_title | escape }}</span><span class="xs">{{ section.settings.pointer_2_text | escape }}</span></li>
+          {%- endif -%}
+        </ul>
+      </div>
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <ul class="pro-actions">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>{{ block.settings.label | escape }} <span class="chip chip--line chip--tiny">{{ block.settings.tag | escape }}</span></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Professionals: top panel",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Small label", "default": "For healthcare professionals in Canada" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Sucrosomial® iron, explained." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "claim", "label": "Claim line", "default": "[client-approved claim for professionals]" },
+    { "type": "text", "id": "footnote", "label": "Reference number" },
+    { "type": "text", "id": "button_label", "label": "Button 1 label", "default": "Clinical evidence" },
+    { "type": "text", "id": "button_link", "label": "Button 1 link", "default": "#clinical-evidence" },
+    { "type": "text", "id": "button_2_label", "label": "Button 2 label", "default": "Products & dosing" },
+    { "type": "text", "id": "button_2_link", "label": "Button 2 link", "default": "#products-dosing" },
+    { "type": "image_picker", "id": "image", "label": "Picture", "info": "Sucrosome picture with a transparent background." },
+    { "type": "text", "id": "pointer_1_title", "label": "Pointer 1 title", "default": "Iron core" },
+    { "type": "text", "id": "pointer_1_text", "label": "Pointer 1 text", "default": "Ferric pyrophosphate" },
+    { "type": "text", "id": "pointer_2_title", "label": "Pointer 2 title", "default": "Protective matrix" },
+    { "type": "text", "id": "pointer_2_text", "label": "Pointer 2 text", "default": "Phospholipids and sucrose esters" }
+  ],
+  "blocks": [
+    { "type": "action", "name": "Later action", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Request samples" },
+      { "type": "text", "id": "tag", "label": "Tag", "default": "Phase 2" }
+    ] }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "Professionals: top panel" }]
+}
+{% endschema %}

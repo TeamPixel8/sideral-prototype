@@ -1,0 +1,13 @@
+{%- comment -%}
+  Article card for the blog page and "Keep reading".
+  Usage: {% render 'article-card', article: article, index: forloop.index %}
+{%- endcomment -%}
+<article class="article-card" data-tags="{% for tag in article.tags %}{{ tag | handleize }} {% endfor %}">
+  {% render 'article-media', article: article, index: index, sizes: 800 %}
+  {%- if article.tags.size > 0 -%}
+    <p class="label article-card__tag">{{ article.tags.first | escape }}</p>
+  {%- endif -%}
+  <h3 class="article-card__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+  {%- assign published = article.published_at | date: '%B %-d, %Y' -%}
+  <p class="small muted">{% render 'copy', text: article.author %} · {% render 'copy', text: published %}</p>
+</article>

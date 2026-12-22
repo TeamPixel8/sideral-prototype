@@ -78,6 +78,25 @@
       return;
     }
 
+    /* Article: copy link and print */
+    if (target.closest('[data-copy-link]')) {
+      var done = function () { toast('Link copied.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(window.location.href).then(done, function () { toast(window.location.href); });
+      else toast(window.location.href);
+      return;
+    }
+    if (target.closest('[data-print]')) { window.print(); return; }
+
+    /* Welcome page: remember the choice if the box is ticked */
+    var gatewayChoice = target.closest('[data-gateway-choice]');
+    if (gatewayChoice) {
+      var remember = document.querySelector('[data-gateway-remember]');
+      try {
+        if (remember && remember.checked) localStorage.setItem('sideral-audience', gatewayChoice.getAttribute('href'));
+        else localStorage.removeItem('sideral-audience');
+      } catch (e) { /* storage is blocked: carry on without remembering */ }
+    }
+
     /* Quantity stepper */
     var step = target.closest('[data-step]');
     if (step) {
@@ -100,6 +119,42 @@
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && document.body.classList.contains('menu-open')) openMenu(false);
   });
+
+  /* ---- Article: build the "In this article" list from the headings in the text ---- */
+  function buildToc() {
+    var nav = document.querySelector('[data-toc]');
+    var source = document.querySelector('[data-toc-source]');
+    if (!nav || !source) return;
+    var list = nav.querySelector('[data-toc-list]');
+    var headings = Array.prototype.slice.call(source.querySelectorAll('h2'));
+    var extra = document.querySelector('.article-refs');
+    if (extra) headings.push(extra.querySelector('h2'));
+    list.textContent = '';
+    headings.forEach(function (heading, i) {
+      var holder = heading.closest('.article-refs') || heading;
+      if (!holder.id) holder.id = 'section-' + (i + 1);
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + holder.id;
+      a.textContent = heading.textContent;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    nav.hidden = headings.length < 2;
+  }
+  buildToc();
+  document.addEventListener('shopify:section:load', buildToc);
+  document.addEventListener('preview:page', buildToc);
+
+  /* ---- Welcome page: returning visitors (only when switched on in the section settings) ---- */
+  (function () {
+    var gateway = document.querySelector('[data-gateway][data-gateway-redirect]');
+    if (!gateway) return;
+    try {
+      var saved = localStorage.getItem('sideral-audience');
+      if (saved && saved.charAt(0) === '/') window.location.replace(saved);
+    } catch (e) { /* storage is blocked: show the page */ }
+  })();
 
   /* ---- Collection filters (client side, by audience) ---- */
   function filterProducts(value) {

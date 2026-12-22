@@ -1,0 +1,164 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "tone": "red",
+        "heading": "Where to buy SiderAL®.",
+        "text": "Order online and we ship across Canada, or pick it up at a pharmacy near you.",
+        "button_label": "Buy online",
+        "button_link": "#buy-online",
+        "button_2_label": "Find a pharmacy",
+        "button_2_link": "#find-a-pharmacy"
+      }
+    },
+    "retailers": {
+      "type": "retailer-grid",
+      "blocks": {
+        "r1": {
+          "type": "retailer",
+          "settings": {
+            "name": "SiderAL® online shop",
+            "text": "Ships across Canada. Free over $200.",
+            "link_label": "Shop now",
+            "link": "/collections/all",
+            "new_tab": false
+          }
+        },
+        "r2": {
+          "type": "retailer",
+          "settings": {
+            "name": "[Online retailer]",
+            "text": "[Note from Sigma]",
+            "link_label": "Shop now",
+            "new_tab": true
+          }
+        },
+        "r3": {
+          "type": "retailer",
+          "settings": {
+            "name": "[Online retailer]",
+            "text": "[Note from Sigma]",
+            "link_label": "Shop now",
+            "new_tab": true
+          }
+        },
+        "r4": {
+          "type": "retailer",
+          "settings": {
+            "name": "[Online retailer]",
+            "text": "[Note from Sigma]",
+            "link_label": "Shop now",
+            "new_tab": true
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
+      "settings": {
+        "anchor": "buy-online",
+        "heading": "Buy online.",
+        "note": "Choose a retailer to shop now. Retailer names and logos to come from Sigma.",
+        "footnote": "Retailer links open in a new tab. Prices and stock on other sites may differ."
+      }
+    },
+    "locator": {
+      "type": "store-locator",
+      "blocks": {
+        "p1": {
+          "type": "pharmacy",
+          "settings": {
+            "name": "Origins Pharmacy",
+            "address": "[Street address], [City], ON",
+            "phone": "[Phone number]",
+            "stocks": "Forte INT., Folic",
+            "distance": "2.4 km"
+          }
+        },
+        "p2": {
+          "type": "pharmacy",
+          "settings": {
+            "name": "Shoppers Drug Mart",
+            "address": "[Street address], [City], ON",
+            "phone": "[Phone number]",
+            "stocks": "Forte INT., Folic",
+            "distance": "3.1 km"
+          }
+        },
+        "p3": {
+          "type": "pharmacy",
+          "settings": {
+            "name": "[Pharmacy name]",
+            "address": "[Street address], [City], ON",
+            "phone": "[Phone number]",
+            "stocks": "Forte INT., Folic",
+            "distance": "5.8 km"
+          }
+        },
+        "p4": {
+          "type": "pharmacy",
+          "settings": {
+            "name": "[Pharmacy name]",
+            "address": "[Street address], [City], ON",
+            "phone": "[Phone number]",
+            "stocks": "Forte INT., Folic",
+            "distance": "7.2 km"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "anchor": "find-a-pharmacy",
+        "heading": "Find a pharmacy.",
+        "products": "Forte INT.\nFolic\nGocce P",
+        "results_line": "4 pharmacies near “Whitby, ON”"
+      }
+    },
+    "ordering": {
+      "type": "pharmacy-ordering",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "tone": "wine",
+            "label": "For pharmacists",
+            "heading": "Stock SiderAL® in your pharmacy.",
+            "text": "Order through McKesson. [Order numbers for each product, from Sigma]",
+            "button_label": "Pharmacy ordering",
+            "button_link": "/pages/pharmacy-ordering"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "tone": "blush",
+            "label": "Not near you?",
+            "heading": "We ship across Canada.",
+            "text": "$9.99 in the GTA, $14.99 elsewhere. Free on orders over $200.",
+            "button_label": "Shop SiderAL®",
+            "button_link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "retailers",
+    "locator",
+    "ordering"
+  ]
+}

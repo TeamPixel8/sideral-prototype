@@ -1,0 +1,64 @@
+{%- comment -%}
+  Science page: two rows that compare the route through the body, stop by stop.
+  Row 1 is conventional iron, row 2 is SiderAL. Each row is one block, with up to three stops.
+{%- endcomment -%}
+<section class="section wrap" id="{{ section.settings.anchor | handleize }}">
+  <div class="section-head">
+    <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.note != blank -%}
+      <p class="section-head__note">{% render 'copy', text: section.settings.note %}</p>
+    {%- endif -%}
+  </div>
+  <div class="routes">
+    {%- for block in section.blocks -%}
+      <div class="route{% if block.settings.ours %} route--ours on-dark{% endif %}" {{ block.shopify_attributes }}>
+        <div class="route__name">
+          <span class="route__icon" aria-hidden="true">
+            {%- if block.settings.image -%}
+              <img src="{{ block.settings.image | image_url: width: 120 }}" alt="" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" loading="lazy">
+            {%- endif -%}
+          </span>
+          <h3><span class="label route__label">{{ block.settings.label | escape }}</span><span class="h6">{{ block.settings.name | escape | newline_to_br }}</span></h3>
+        </div>
+        <ol class="route__stops">
+          {%- for n in (1..3) -%}
+            {%- liquid
+              assign title_key = 'stop_' | append: n | append: '_title'
+              assign text_key = 'stop_' | append: n | append: '_text'
+            -%}
+            {%- if block.settings[title_key] != blank -%}
+              <li class="stop"><span class="strong">{{ block.settings[title_key] | escape }}</span><span class="small">{% render 'copy', text: block.settings[text_key] %}</span></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ol>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Science: two routes",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for links", "default": "the-journey" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Two routes through the body." },
+    { "type": "textarea", "id": "note", "label": "Note beside the heading" }
+  ],
+  "blocks": [
+    { "type": "route", "name": "Route", "settings": [
+      { "type": "checkbox", "id": "ours", "label": "This is the SiderAL route (red row)", "default": false },
+      { "type": "image_picker", "id": "image", "label": "Small picture" },
+      { "type": "text", "id": "label", "label": "Small label", "default": "Conventional" },
+      { "type": "textarea", "id": "name", "label": "Name", "default": "Iron salts" },
+      { "type": "text", "id": "stop_1_title", "label": "Stop 1", "default": "Stomach" },
+      { "type": "text", "id": "stop_1_text", "label": "Stop 1 text", "default": "[client-approved claim]" },
+      { "type": "text", "id": "stop_2_title", "label": "Stop 2", "default": "Intestine" },
+      { "type": "text", "id": "stop_2_text", "label": "Stop 2 text", "default": "[client-approved claim]" },
+      { "type": "text", "id": "stop_3_title", "label": "Stop 3", "default": "Bloodstream" },
+      { "type": "text", "id": "stop_3_text", "label": "Stop 3 text", "default": "[client-approved claim]" }
+    ] }
+  ],
+  "max_blocks": 2,
+  "presets": [{ "name": "Science: two routes" }]
+}
+{% endschema %}

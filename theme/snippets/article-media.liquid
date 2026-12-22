@@ -1,0 +1,17 @@
+{%- comment -%}
+  Picture for an article. With no picture it shows a plain tile with the ring pattern,
+  and a note so the missing picture is easy to spot.
+  Usage: {% render 'article-media', article: article, index: forloop.index, sizes: 800 %}
+{%- endcomment -%}
+{%- liquid
+  assign step = index | default: 0 | modulo: 3
+  assign tone = 'a,b,c' | split: ',' 
+-%}
+<span class="article-media article-media--{{ tone[step] }}">
+  {%- if article.image -%}
+    <img src="{{ article.image | image_url: width: sizes }}" alt="{{ article.image.alt | escape }}" width="{{ article.image.width }}" height="{{ article.image.height }}" loading="lazy">
+  {%- else -%}
+    {% render 'halo' %}
+    <span class="chip chip--white article-media__tag xs"><mark class="todo">[Article image]</mark></span>
+  {%- endif -%}
+</span>

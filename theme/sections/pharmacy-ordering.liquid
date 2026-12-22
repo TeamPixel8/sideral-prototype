@@ -1,0 +1,39 @@
+{%- comment -%} Two cards side by side, each with a label, heading, text and one button. On Where to buy: pharmacists on the left, shipping on the right. {%- endcomment -%}
+<section class="section wrap">
+  <div class="cta-pair">
+    {%- for block in section.blocks -%}
+      {%- assign dark = false -%}
+      {%- if block.settings.tone == 'wine' or block.settings.tone == 'ink' or block.settings.tone == 'red' -%}{%- assign dark = true -%}{%- endif -%}
+      <div class="cta-card tone-{{ block.settings.tone }}{% if dark %} on-dark{% endif %}" {{ block.shopify_attributes }}>
+        {%- if block.settings.label != blank -%}
+          <p class="chip {% if dark %}chip--glass{% else %}chip--white{% endif %}"><span class="chip__dot" aria-hidden="true"></span>{{ block.settings.label | escape }}</p>
+        {%- endif -%}
+        <h2 class="h4">{{ block.settings.heading | escape }}</h2>
+        <p>{% render 'copy', text: block.settings.text %}</p>
+        {%- if block.settings.button_label != blank -%}
+          <a class="btn {% if dark %}btn--white{% else %}btn--primary{% endif %}" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label | escape }}{% if dark %} {% render 'arrow' %}{% endif %}</a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Two cards with buttons",
+  "blocks": [
+    { "type": "card", "name": "Card", "settings": [
+      { "type": "select", "id": "tone", "label": "Colour", "default": "wine", "options": [
+        { "value": "wine", "label": "Dark wine" }, { "value": "blush", "label": "Light pink" }, { "value": "red", "label": "Red" }, { "value": "ink", "label": "Black" }
+      ] },
+      { "type": "text", "id": "label", "label": "Small label" },
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Stock SiderAL® in your pharmacy." },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "text", "id": "button_label", "label": "Button label" },
+      { "type": "url", "id": "button_link", "label": "Button link" }
+    ] }
+  ],
+  "max_blocks": 2,
+  "presets": [{ "name": "Two cards with buttons" }]
+}
+{% endschema %}

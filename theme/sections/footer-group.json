@@ -5,22 +5,62 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "shop": { "type": "menu", "settings": { "title": "Shop", "menu": "footer-shop" } },
-        "learn": { "type": "menu", "settings": { "title": "Learn", "menu": "footer-learn" } },
-        "support": { "type": "menu", "settings": { "title": "Support", "menu": "footer-support" } },
-        "professionals": { "type": "menu", "settings": { "title": "Professionals", "menu": "footer-professionals" } },
-        "company": { "type": "text", "settings": { "title": "Sigma Life Sciences", "text": "1009 Burns St. E\nWhitby, ON L1N 6A6\n(905) 430-8440\nMon to Fri, 9 to 5", "email": "contact@sigma-lifesciences.com" } }
+        "shop": {
+          "type": "menu",
+          "settings": {
+            "title": "Shop",
+            "menu": "footer-shop"
+          }
+        },
+        "learn": {
+          "type": "menu",
+          "settings": {
+            "title": "Learn",
+            "menu": "footer-learn"
+          }
+        },
+        "support": {
+          "type": "menu",
+          "settings": {
+            "title": "Support",
+            "menu": "footer-support"
+          }
+        },
+        "professionals": {
+          "type": "menu",
+          "settings": {
+            "title": "Professionals",
+            "menu": "footer-professionals"
+          }
+        },
+        "company": {
+          "type": "text",
+          "settings": {
+            "title": "Sigma Life Sciences",
+            "text": "1009 Burns St. E\nWhitby, ON L1N 6A6\n(905) 430-8440\nMon to Fri, 9 to 5",
+            "email": "contact@sigma-lifesciences.com"
+          }
+        }
       },
-      "block_order": ["shop", "learn", "support", "professionals", "company"],
+      "block_order": [
+        "shop",
+        "learn",
+        "support",
+        "professionals",
+        "company"
+      ],
       "settings": {
         "heading": "Start with\nthe right iron.",
         "button_label": "Shop SiderAL®",
         "button_link": "/collections/all",
         "button_2_label": "Find a pharmacy",
         "credit": "Made in Italy by PharmaNutra. Distributed in Canada by Sigma Life Sciences. Always read and follow the label. NPN 80134960, 80134956, 80134955.",
-        "legal_menu": "footer-legal"
+        "legal_menu": "footer-legal",
+        "tone": "red"
       }
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }

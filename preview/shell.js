@@ -26,8 +26,11 @@
 
   /* 1. page swaps */
   /* The page you opened is kept in memory, so going back to it needs no download. */
+  function groups(doc, group) {
+    return Array.prototype.map.call(doc.querySelectorAll('[class*="shopify-section-group-' + group + '"]'), function (el) { return el.outerHTML; }).join('');
+  }
   var loaded = {};
-  loaded[window.__PREVIEW_CURRENT__] = { main: document.querySelector('#main').innerHTML, bodyClass: document.body.className };
+  loaded[window.__PREVIEW_CURRENT__] = { main: document.querySelector('#main').innerHTML, bodyClass: document.body.className, before: groups(document, 'header'), after: groups(document, 'footer') };
 
   function load(file) {
     if (loaded[file]) return Promise.resolve(loaded[file]);
@@ -35,15 +38,27 @@
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var main = doc.querySelector('#main');
       if (!main) throw new Error('no content');
-      loaded[file] = { main: main.innerHTML, bodyClass: doc.body.className };
+      loaded[file] = { main: main.innerHTML, bodyClass: doc.body.className, before: groups(doc, 'header'), after: groups(doc, 'footer') };
       return loaded[file];
     });
   }
-  function show(file, fromHash) {
+  var current = window.__PREVIEW_CURRENT__;
+  /* The header and footer differ between the shop pages, the professional pages and the welcome page, so they are swapped too. */
+  function show(file, fromHash, anchor) {
     load(file).then(function (page) {
-      document.querySelector('#main').innerHTML = page.main;
-      document.body.className = page.bodyClass;
-      window.scrollTo(0, 0);
+      if (file !== current || !anchor) document.querySelector('#main').innerHTML = page.main;
+      if (file !== current) {
+        ['header', 'footer'].forEach(function (group) {
+          document.querySelectorAll('[class*="shopify-section-group-' + group + '"]').forEach(function (el) { el.remove(); });
+        });
+        var main = document.querySelector('#main');
+        main.insertAdjacentHTML('beforebegin', page.before);
+        main.insertAdjacentHTML('afterend', page.after);
+        document.body.className = page.bodyClass;
+        current = file;
+      }
+      var target = anchor && document.getElementById(anchor);
+      if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
       document.querySelectorAll('#main video[autoplay]').forEach(function (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
       document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = cart.item_count; });
       document.dispatchEvent(new CustomEvent('preview:page'));
@@ -56,7 +71,17 @@
     var a = event.target.closest('a');
     if (!a) return;
     var href = a.getAttribute('href') || '';
-    if (PAGES[href]) { event.preventDefault(); show(href); return; }
+    var parts = href.split('#');
+    if (PAGES[parts[0]]) { event.preventDefault(); show(parts[0], false, parts[1]); return; }
+    /* Blog category links: on a store these load a filtered page. Here the cards are filtered in place. */
+    var tagged = href.match(/\/tagged\/([\w-]+)$/);
+    if (tagged && document.querySelector('.article-grid')) {
+      event.preventDefault();
+      document.querySelectorAll('.filters a.filter').forEach(function (f) { if (f === a) f.setAttribute('aria-current', 'page'); else f.removeAttribute('aria-current'); });
+      document.querySelectorAll('[data-tags]').forEach(function (card) { card.hidden = (' ' + card.getAttribute('data-tags')).indexOf(' ' + tagged[1] + ' ') === -1; });
+      return;
+    }
+    if (href.charAt(0) === '#' && href.length > 1) return; /* jump link inside the page */
     /* 3. store URLs with no built page */
     if (href.charAt(0) === '/' || href === '#') {
       event.preventDefault();
@@ -65,10 +90,15 @@
     }
   }, true);
 
+  document.addEventListener('click', function (event) {
+    if (event.target.closest('[data-sample-action]')) note('The pharmacy finder is a sample. It needs a store-locator app.');
+  });
+
   document.addEventListener('submit', function (event) {
     var form = event.target;
     if (form.matches('form[data-type="add-to-cart-form"]')) return; // the theme handles it
     event.preventDefault();
+    if (form.hasAttribute('data-sample-form')) { note('The pharmacy finder is a sample. It needs a store-locator app.'); return; }
     note(form.querySelector('input[type="email"]') ? 'Thanks. Sign-up is switched off in this prototype.' : 'This form is switched off in the prototype.');
   }, true);
 

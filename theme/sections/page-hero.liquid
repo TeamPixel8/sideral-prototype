@@ -1,0 +1,41 @@
+{%- comment -%}
+  Title panel for the top of a page: heading, short text, up to two buttons.
+  Used on Where to buy and on the blog. The header floats over it.
+{%- endcomment -%}
+<section class="page-hero">
+  <div class="page-hero__panel tone-{{ section.settings.tone }}">
+    {% render 'halo' %}
+    <h1 class="h1">{{ section.settings.heading | default: page.title | default: blog.title | escape | newline_to_br }}</h1>
+    {%- if section.settings.text != blank -%}
+      <p class="lead">{% render 'copy', text: section.settings.text %}</p>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank or section.settings.button_2_label != blank -%}
+      <div class="page-hero__actions">
+        {%- if section.settings.button_label != blank -%}
+          <a class="btn btn--white" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.button_2_label != blank -%}
+          <a class="btn btn--ghost" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page title panel",
+  "settings": [
+    { "type": "select", "id": "tone", "label": "Colour", "default": "red", "options": [
+      { "value": "red", "label": "Red" }, { "value": "blush", "label": "Light pink" }, { "value": "wine", "label": "Dark wine" }
+    ] },
+    { "type": "textarea", "id": "heading", "label": "Heading", "info": "Leave empty to use the page title." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button 1 label" },
+    { "type": "text", "id": "button_link", "label": "Button 1 link", "info": "A page address, or # and a section name to jump down the page, for example #buy-online" },
+    { "type": "text", "id": "button_2_label", "label": "Button 2 label" },
+    { "type": "text", "id": "button_2_link", "label": "Button 2 link" }
+  ],
+  "presets": [{ "name": "Page title panel" }]
+}
+{% endschema %}

@@ -1,0 +1,82 @@
+{%- comment -%}
+  Welcome page that asks who the visitor is: shopper or healthcare professional.
+  It uses its own page layout with no header and no footer (layout/theme.bare.liquid).
+  "Remember my choice" saves the choice in the browser. Turn on "Send returning visitors
+  straight to their choice" to skip this page on later visits.
+{%- endcomment -%}
+{%- liquid
+  assign product = section.settings.product
+  assign pro_image = section.settings.pro_image
+-%}
+<section class="gateway" data-gateway{% if section.settings.redirect %} data-gateway-redirect{% endif %}>
+  <div class="gateway__top">
+    <a class="header__logo" href="{{ routes.root_url }}">
+      {%- if settings.logo -%}
+        <img src="{{ settings.logo | image_url: width: 400 }}" alt="{{ shop.name | escape }}" width="{{ settings.logo.width }}" height="{{ settings.logo.height }}">
+      {%- else -%}
+        <span class="header__logo-text">{{ settings.logo_text | escape }}</span>
+      {%- endif -%}
+    </a>
+  </div>
+
+  <div class="gateway__head">
+    <h1 class="h2">{{ section.settings.heading | escape }}</h1>
+    <p class="lead muted">{{ section.settings.text | escape }}</p>
+  </div>
+
+  <div class="gateway__cards">
+    <div class="gateway-card tone-red on-dark">
+      {% render 'halo' %}
+      {%- if product.featured_image -%}
+        <img class="gateway-card__art gateway-card__art--pack" src="{{ product.featured_image | image_url: width: 900 }}" alt="" width="{{ product.featured_image.width }}" height="{{ product.featured_image.height }}">
+      {%- endif -%}
+      <p class="chip chip--glass"><span class="chip__dot" aria-hidden="true"></span>{{ section.settings.shop_label | escape }}</p>
+      <h2 class="h3">{{ section.settings.shop_heading | escape | newline_to_br }}</h2>
+      <div class="gateway-card__foot">
+        <p>{{ section.settings.shop_text | escape }}</p>
+        <a class="btn btn--white" href="{{ routes.root_url }}" data-gateway-choice="shop">{{ section.settings.shop_button | escape }} {% render 'arrow' %}</a>
+      </div>
+    </div>
+    <div class="gateway-card tone-ink on-dark">
+      {% render 'halo' %}
+      {%- if pro_image -%}
+        <img class="gateway-card__art" src="{{ pro_image | image_url: width: 900 }}" alt="" width="{{ pro_image.width }}" height="{{ pro_image.height }}">
+      {%- endif -%}
+      <p class="chip chip--glass"><span class="chip__dot" aria-hidden="true"></span>{{ section.settings.pro_label | escape }}</p>
+      <h2 class="h3">{{ section.settings.pro_heading | escape | newline_to_br }}</h2>
+      <div class="gateway-card__foot">
+        <p>{{ section.settings.pro_text | escape }}</p>
+        <a class="btn btn--white" href="{{ settings.professionals_url | default: '#' }}" data-gateway-choice="professional">{{ section.settings.pro_button | escape }} {% render 'arrow' %}</a>
+      </div>
+    </div>
+  </div>
+
+  <label class="check"><input type="checkbox" data-gateway-remember> {{ section.settings.remember | escape }}</label>
+  <p class="xs muted gateway__legal">{{ section.settings.legal | escape }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "Welcome: choose your site",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Welcome to SiderAL®." },
+    { "type": "text", "id": "text", "label": "Text", "default": "Where would you like to start?" },
+    { "type": "header", "content": "Card 1: shoppers" },
+    { "type": "product", "id": "product", "label": "Product whose picture shows on the card" },
+    { "type": "text", "id": "shop_label", "label": "Small label", "default": "For you" },
+    { "type": "textarea", "id": "shop_heading", "label": "Heading", "default": "I want to buy\nSiderAL®." },
+    { "type": "text", "id": "shop_text", "label": "Text", "default": "Shop the range, subscribe, or find a pharmacy near you." },
+    { "type": "text", "id": "shop_button", "label": "Button label", "default": "Shop SiderAL®" },
+    { "type": "header", "content": "Card 2: healthcare professionals" },
+    { "type": "image_picker", "id": "pro_image", "label": "Picture" },
+    { "type": "text", "id": "pro_label", "label": "Small label", "default": "For healthcare professionals" },
+    { "type": "textarea", "id": "pro_heading", "label": "Heading", "default": "I’m a healthcare\nprofessional." },
+    { "type": "text", "id": "pro_text", "label": "Text", "default": "Clinical evidence, dosing and ordering information." },
+    { "type": "text", "id": "pro_button", "label": "Button label", "default": "Enter the professional site" },
+    { "type": "header", "content": "Below the cards" },
+    { "type": "text", "id": "remember", "label": "Checkbox label", "default": "Remember my choice on this device" },
+    { "type": "checkbox", "id": "redirect", "label": "Send returning visitors straight to their choice", "default": false },
+    { "type": "text", "id": "legal", "label": "Legal line", "default": "Made in Italy by PharmaNutra · Distributed in Canada by Sigma Life Sciences · Always read and follow the label." }
+  ]
+}
+{% endschema %}

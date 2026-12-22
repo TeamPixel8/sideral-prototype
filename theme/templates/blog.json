@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "tone": "blush",
+        "heading": "Iron, explained\nby doctors.",
+        "text": "Guides, research and patient stories from the SiderAL® blog."
+      }
+    },
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "featured_label": "Read the guide",
+        "author_name": "Dr Duncan Rozario",
+        "author_initials": "DR",
+        "author_role": "Chief Medical Officer, Sigma Life Sciences"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Get new articles by email.",
+        "text": "One short email a month. No spam, unsubscribe any time."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "main",
+    "newsletter"
+  ]
+}
