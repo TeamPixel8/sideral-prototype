@@ -264,7 +264,7 @@ for (const p of pages) {
   const fontCss = (html.match(/<style>([\s\S]*?)<\/style>/) || [, ''])[1].replace(/url\("?assets\/([\w.-]+\.woff2)"?\)/g, (m, f) => `url("${dataUri(f, 'font/woff2')}")`);
   const body = html.slice(html.indexOf('<body'), html.lastIndexOf('</body>')).replace(/^<body[^>]*>/, '').replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, '');
   const bodyClass = (html.match(/<body class="([^"]*)"/) || [, ''])[1];
-  const share = `<title>SiderAL site prototype</title>
+  const share = `<title>SiderAL shop prototype</title>
 <meta name="claude:search" content="Clickable prototype of the SiderAL Iron Canada website: home with a video header, shop, product pages, science, where to buy, professionals, welcome page, blog and article. Real products and prices. Built as a Shopify theme. Red and cream brand look.">
 <style>${fontCss}\n${css}</style>
 <div id="preview-root" class="${bodyClass}">${body}</div>
