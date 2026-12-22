@@ -193,6 +193,26 @@ In the Hero video section on the home page: upload the video. Keep it short and 
 - Blog: article pictures, summaries, dates, and a short bio for Dr Rozario.
 - "Request samples", "Book a meeting" and "Contact a rep" are marked Phase 2. They are labels, not links.
 
+## Figma and the theme (one-to-one)
+
+The Figma file has two pages that mirror this theme: **Website 1:1 – Desktop** (1440 wide) and **Website 1:1 – Mobile** (390 wide). Design changes are made there, then copied into the theme.
+
+How to find the code for a Figma layer:
+
+| In Figma | In the theme |
+| --- | --- |
+| Frame name, e.g. `Science · page.science.json` | The template in `theme/templates/` |
+| First level of layers, e.g. `science-hero`, `footer` | The section file in `theme/sections/` with the same name |
+| Layers inside a section, e.g. `card`, `hero__panel` | The CSS class with the same name in `theme/assets/base.css` |
+| Layers named `link · …`, `text · …`, `group · …` | Plain HTML inside that section. The text after the dot is what the layer says |
+
+Notes:
+
+- Colours in Figma use the same hex values as `base.css`.
+- Headings use Albert Sans SemiBold in Figma. On the site they use Insignia LT. Sizes and line breaks match.
+- The home hero shows the video's still image.
+- Layers are plain frames and text. No auto layout, styles, variables or components.
+
 ## How the preview works (short version)
 
 `preview/build.mjs` renders the Liquid files with LiquidJS and writes plain HTML to `dist/`. It fakes the few Shopify-only things the theme uses (sections, forms, image and money filters, menus, products). Product data comes from `preview/data/`. `preview/shell.js` makes links and Add to cart work in the static pages. If the theme starts using a new Shopify tag or filter, the preview may need a matching stand-in in `build.mjs`.

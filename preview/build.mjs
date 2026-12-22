@@ -212,7 +212,7 @@ async function renderSection(id, cfg, group) {
   const html = await engine.parseAndRender(body, { section: { id, type: cfg.type, settings, blocks } }, { globals: page.globals });
   const tag = schema.tag || 'div';
   const cls = ['shopify-section', group ? 'shopify-section-group-' + group : '', schema.class || ''].filter(Boolean).join(' ');
-  return `<${tag} id="shopify-section-${id}" class="${cls}">${html}</${tag}>`;
+  return `<${tag} id="shopify-section-${id}" class="${cls}" data-section-file="${cfg.type}">${html}</${tag}>`; // data-section-file is preview only: it names the layers in Figma
 }
 async function renderGroup(name) {
   const g = readJson(path.join(THEME, 'sections', name + '.json'));

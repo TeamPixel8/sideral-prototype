@@ -790,3 +790,5 @@ a.filter { display: inline-flex; align-items: center; }
   .dose-table td:nth-child(4) { width: 26%; }
 }
 @media (min-width: 1100px) { .callout:nth-child(2) { left: -72px; } }
+.on-dark .contents .muted { color: var(--muted); }
+.on-dark .contents .todo { background: rgba(242, 161, 46, .26); }
