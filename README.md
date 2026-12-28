@@ -259,7 +259,10 @@ Notes:
 - Headings use Albert Sans SemiBold in Figma. On the site they use Insignia LT. Sizes and line breaks match.
 - The home hero shows the video's still image.
 - Layers are plain frames and text. No auto layout, styles, variables or components.
-- The nine first pages are in Figma (Home, Shop all, Product, Science, Where to buy, Professionals, Welcome, Blog, Article). FIGMA_STATUS
+- 26 page types are in Figma, each at 1440 and 390 wide. The first nine: Home, Shop all, Product, Science, Where to buy, Professionals, Welcome, Blog, Article. Added after: FAQ, Contact, Quiz, Subscribe & Save, Iron deficiency 101, Clinical evidence, Use cases, Case studies, Pharmacy ordering, Wholesale, About, Cart, Search, Page not found, Collections list, Password, Policy.
+- One frame stands for each template. "About" covers both About pages and "Policy" covers all the policy pages. The gift card page is not in Figma.
+- The first nine frames were made before the footer details and the Where to buy pharmacy list changed. In those nine, the footer address, email and legal links, and the pharmacy list, are older than the site. The theme is correct.
+- Long text pages can be a few pixels taller in Figma than in the browser, because Figma rounds line heights to whole pixels.
 
 ## How the preview works (short version)
 
