@@ -77,19 +77,37 @@ blog.articles = store.blog.articles.map((a, i) => ({
   metafields: { custom: wrapMetafields({ ...a.metafields, product: products[a.metafields.product] }) },
 }));
 
+/* Page text, sample cart and sample search results (preview only) */
+function pageText(file) { return file ? read(path.join(PREVIEW, 'data/pages', file)) : ''; }
+const cartItem = (p, quantity) => ({ product: p, title: p.title, url: p.url, image: p.featured_image, quantity, final_price: p.price, final_line_price: p.price * quantity, url_to_remove: '/cart/change?line=1&quantity=0', selling_plan_allocation: null });
+const sampleCart = { items: [cartItem(ordered[0], 2), cartItem(ordered[1], 1)] };
+sampleCart.item_count = sampleCart.items.reduce((n, i) => n + i.quantity, 0);
+sampleCart.total_price = sampleCart.items.reduce((n, i) => n + i.final_line_price, 0);
+const folic = ordered.filter((p) => /folic/i.test(p.title)).map((p) => ({ ...p, object_type: 'product' }));
+const sampleSearch = { performed: true, terms: 'folic', results: [...folic, { object_type: 'page', title: 'FAQ', url: '/pages/faq' }, { object_type: 'article', title: blog.articles[0].title, url: blog.articles[0].url }] };
+sampleSearch.results_count = sampleSearch.results.length;
+
 /* -------------------------------------------------------------- routing */
 /* template: the file name in theme/templates without ".json" (for example "page.science") */
 const pages = [
   { file: 'index.html', hash: 'home', template: 'index', route: '/', title: 'SiderAL® Iron Canada' },
   { file: 'collection.html', hash: 'shop-all', template: 'collection', route: '/collections/all', title: 'Shop all', scope: { collection: collectionAll } },
   ...ordered.map((p) => ({ file: 'product-' + store.product_slugs[p.handle] + '.html', hash: store.product_slugs[p.handle], template: 'product', route: p.url, title: p.title, scope: { product: p } })),
-  ...store.pages.map((p) => ({ file: p.file, hash: p.hash, template: 'page.' + p.suffix, route: '/pages/' + p.handle, title: p.title, scope: { page: { title: p.title, handle: p.handle, url: '/pages/' + p.handle, content: '' } } })),
+  // Page text (what is typed in Shopify admin > Pages) comes from /preview/data/pages when the page has a "content" file.
+  ...store.pages.map((p) => ({ file: p.file, hash: p.hash, template: 'page.' + p.suffix, route: '/pages/' + p.handle, title: p.title, scope: { page: { title: p.title, handle: p.handle, url: '/pages/' + p.handle, content: pageText(p.content) } } })),
   { file: 'blog.html', hash: 'blog', template: 'blog', route: blog.url, title: blog.title, scope: { blog } },
   ...blog.articles.map((a) => ({ file: 'article-' + a.handle + '.html', hash: 'article-' + a.handle, template: 'article', route: a.url, title: a.title, scope: { blog, article: a } })),
+  // Policies: Shopify builds these pages itself from Settings > Policies, inside the theme layout. The text is copied from the live shop.
+  ...store.policies.map((p) => ({ file: 'policy-' + p.handle + '.html', hash: 'policy-' + p.handle, template: 'policy', route: '/policies/' + p.handle, title: p.title,
+    html: `<div class="shopify-policy__container"><div class="shopify-policy__title"><h1>${p.title}</h1></div><div class="shopify-policy__body"><div class="rte">${pageText('policy-' + p.handle + '.html')}</div></div></div>` })),
+  { file: 'cart.html', hash: 'cart', template: 'cart', route: '/cart', title: 'Your cart', scope: { cart: sampleCart } },
+  { file: 'search.html', hash: 'search', template: 'search', route: '/search', title: 'Search', scope: { search: sampleSearch } },
+  { file: 'collections.html', hash: 'collections', template: 'list-collections', route: '/collections', title: 'Collections', scope: { collections: Object.assign([collectionAll], collections) } },
+  { file: '404.html', hash: 'not-found', template: '404', route: '/404', title: 'Page not found' },
+  { file: 'password.html', hash: 'password', template: 'password', route: '/password', title: 'Opening soon' },
 ];
 const routeMap = Object.fromEntries(pages.map((p) => [p.route, p.file]));
 routeMap['/collections/full-selection'] = 'collection.html';
-routeMap['/collections'] = 'collection.html';
 
 /* --------------------------------------------------------------- engine */
 const engine = new Liquid({ root: [path.join(THEME, 'snippets')], partials: [path.join(THEME, 'snippets')], extname: '.liquid', cache: false, strictFilters: true });
@@ -108,6 +126,7 @@ engine.registerFilter('handleize', handleize);
 engine.registerFilter('handle', handleize);
 engine.registerFilter('preload_tag', (url, ...args) => { const o = kw(args); return `<link rel="preload" href="${url}" as="${o.as || ''}"${o.type ? ` type="${o.type}"` : ''}${o.crossorigin ? ' crossorigin' : ''}>`; });
 engine.registerFilter('default_pagination', () => '');
+engine.registerFilter('format_code', (v) => String(v ?? '').replace(/(.{4})(?=.)/g, '$1 '));
 engine.registerFilter('asset_url', (v) => 'assets/' + v);
 engine.registerFilter('stylesheet_tag', (v) => `<link rel="stylesheet" href="${v}">`);
 engine.registerFilter('script_tag', (v) => `<script src="${v}"></script>`);
@@ -165,7 +184,7 @@ engine.registerTag('form', {
       const v = yield new Value(m[2], this.liquid).value(ctx, false);
       attrs += ` ${m[1]}="${v ?? ''}"`;
     }
-    const action = { product: '/cart/add', cart: '/cart', customer: '/contact#contact_form', localization: '/localization' }[type] || '/';
+    const action = { product: '/cart/add', cart: '/cart', customer: '/contact#contact_form', contact: '/contact#contact_form', storefront_password: '/password', localization: '/localization' }[type] || '/';
     emitter.write(`<form method="post" action="${action}" accept-charset="UTF-8"${attrs}><input type="hidden" name="form_type" value="${type}">`);
     yield this.liquid.renderer.renderTemplates(this.templates, ctx, emitter);
     emitter.write('</form>');
@@ -231,8 +250,9 @@ async function renderPage(p) {
     content_for_header: '<!-- content_for_header: Shopify adds its scripts here on a real store -->',
     ...(p.scope || {}),
   };
-  const tpl = readJson(path.join(THEME, 'templates', p.template + '.json'));
-  let content = '';
+  // A page with ready-made HTML (policies) has no template file: Shopify puts the text straight into the layout.
+  const tpl = p.html ? { order: [] } : readJson(path.join(THEME, 'templates', p.template + '.json'));
+  let content = p.html || '';
   for (const id of tpl.order) content += await renderSection(`template--preview__${id}`, tpl.sections[id]);
   const layout = splitSchema(read(path.join(THEME, 'layout', (tpl.layout || 'theme') + '.liquid'))).body; // a template can name its own layout
   let html = await engine.parseAndRender(layout, { content_for_layout: content }, { globals: p.globals });
@@ -265,7 +285,7 @@ for (const p of pages) {
   const body = html.slice(html.indexOf('<body'), html.lastIndexOf('</body>')).replace(/^<body[^>]*>/, '').replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, '');
   const bodyClass = (html.match(/<body class="([^"]*)"/) || [, ''])[1];
   const share = `<title>SiderAL shop prototype</title>
-<meta name="claude:search" content="Clickable prototype of the SiderAL Iron Canada website: home with a video header, shop, product pages, science, where to buy, professionals, welcome page, blog and article. Real products and prices. Built as a Shopify theme. Red and cream brand look.">
+<meta name="claude:search" content="Clickable prototype of the SiderAL Iron Canada website: home with a video header, shop, product pages, cart, science, iron deficiency 101, quiz, FAQ, contact, subscribe and save, where to buy, professional pages, welcome page, blog, article and policies. Real products and prices. Built as a Shopify theme. Red and cream brand look.">
 <style>${fontCss}\n${css}</style>
 <div id="preview-root" class="${bodyClass}">${body}</div>
 <script>document.body.className=document.getElementById('preview-root').className;</script>

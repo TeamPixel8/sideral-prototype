@@ -1,0 +1,241 @@
+{
+  "layout": "theme.professionals",
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "tone": "ink",
+        "heading": "Pharmacy ordering.",
+        "text": "SiderAL® is available to all pharmacies through McKesson, and to many through LPG Logistics and the Shoppers Drug Mart distribution centres.",
+        "button_label": "Order numbers",
+        "button_link": "#order-numbers",
+        "button_2_label": "Pharmacies stocking SiderAL®",
+        "button_2_link": "#pharmacies"
+      }
+    },
+    "numbers": {
+      "type": "data-table",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "cells": "Forte INT.\n203597\n041314\n21734938"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "cells": "Folic\n203595\n041315\n21734935"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "cells": "Gocce P\n203598\n041316\n[Not listed on the current site]"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {
+        "anchor": "order-numbers",
+        "heading": "Order numbers.",
+        "note": "Copied from sideraliron.ca. Sigma to confirm before launch.",
+        "columns": "Product\nMcKesson #\nLPG Logistics #\nShoppers Drug Mart article #"
+      }
+    },
+    "pharmacies": {
+      "type": "data-table",
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "cells": "Origins Pharmacy at Oakville Trafalgar Memorial Hospital\n3001 Hospital Gate #7, Oakville, ON L6M 0L8\n(905) 847-3223 ext. 1"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "cells": "Origins Pharmacy at North Oakville Medical Centre\n3075 Hospital Gate #108, Oakville, ON L6M 1M1\n(905) 847-9696"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "cells": "Origins Pharmacy at Milton District Hospital\n725 Bronte St. South #2&3, Milton, ON L9T 9K1\n(905) 636-9996"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "cells": "Walmart Oakville\n234 Hays Blvd, Oakville, ON L6H 6M4\n(905) 257-5740"
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "cells": "Medione Specialty Pharmacy\n1541 Hurontario Street, Mississauga, ON L5G 3H7\n(905) 279-1773"
+          }
+        },
+        "r6": {
+          "type": "row",
+          "settings": {
+            "cells": "Citrus Pharmacy\n605 Royal York Rd., Etobicoke, ON M8Y 4G5\n(647) 345-5115"
+          }
+        },
+        "r7": {
+          "type": "row",
+          "settings": {
+            "cells": "Young’s Pharmacy and Homecare\n47 Main Street South, Georgetown, ON L7G 3G2\n[Phone number]"
+          }
+        },
+        "r8": {
+          "type": "row",
+          "settings": {
+            "cells": "Dundalk Pharmacy and Homecare\n55 Proton Street North, Dundalk, ON N0C 1B0\n[Phone number]"
+          }
+        },
+        "r9": {
+          "type": "row",
+          "settings": {
+            "cells": "Caledon East Pharmacy\n1-15771 Airport Road, Caledon East, ON L7C 1K2\n[Phone number]"
+          }
+        },
+        "r10": {
+          "type": "row",
+          "settings": {
+            "cells": "Shoppers Drug Mart\n2501 Third Line Building B, Oakville, ON L6M 5A9\n(905) 465-3000"
+          }
+        },
+        "r11": {
+          "type": "row",
+          "settings": {
+            "cells": "Shoppers Drug Mart, Olde Oakville Marketplace\n351 Cornwall Rd, Oakville, ON L6J 7Z5\n(905) 842-2327"
+          }
+        },
+        "r12": {
+          "type": "row",
+          "settings": {
+            "cells": "Shoppers Drug Mart\n1011 Upper Middle Rd E Unit D5, Oakville, ON L6H 4L3\n(905) 842-3934"
+          }
+        },
+        "r13": {
+          "type": "row",
+          "settings": {
+            "cells": "Shoppers Drug Mart\n1001 The Queensway, Etobicoke, ON M8Z 6C7\n(416) 251-1226"
+          }
+        },
+        "r14": {
+          "type": "row",
+          "settings": {
+            "cells": "Shoppers Drug Mart\n550 Eglinton Ave. W, Toronto, ON M5N 1B6\n(416) 485-3093"
+          }
+        },
+        "r15": {
+          "type": "row",
+          "settings": {
+            "cells": "Shoppers Drug Mart\n390 Queens Quay W Unit 110, Toronto, ON M5V 3A6\n(416) 260-2766"
+          }
+        },
+        "r16": {
+          "type": "row",
+          "settings": {
+            "cells": "Shoppers Drug Mart\n465 Yonge St, Toronto, ON M4Y 1X4\n(416) 408-4000"
+          }
+        },
+        "r17": {
+          "type": "row",
+          "settings": {
+            "cells": "Shoppers Drug Mart\n1601 Bayview Ave E, Toronto, ON M4G 3B5\n(416) 489-1873"
+          }
+        },
+        "r18": {
+          "type": "row",
+          "settings": {
+            "cells": "Shoppers Drug Mart\n255 Morningside Ave, Scarborough, ON M1E 2P1\n(416) 282-1129"
+          }
+        },
+        "r19": {
+          "type": "row",
+          "settings": {
+            "cells": "Shoppers Drug Mart\n8962 152 St., Surrey, BC V3R 4E4\n(604) 581-4544"
+          }
+        },
+        "r20": {
+          "type": "row",
+          "settings": {
+            "cells": "Shoppers Drug Mart\n12830 96 Ave Unit #6, Surrey, BC V3V 6A8\n(604) 588-3488"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8",
+        "r9",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14",
+        "r15",
+        "r16",
+        "r17",
+        "r18",
+        "r19",
+        "r20"
+      ],
+      "settings": {
+        "anchor": "pharmacies",
+        "heading": "Pharmacies stocking SiderAL®.",
+        "note": "SiderAL® is at all Shoppers Drug Marts in the Greater Toronto Area and Greater Vancouver Area. The ones listed are examples.",
+        "columns": "Pharmacy\nAddress\nPhone"
+      }
+    },
+    "next": {
+      "type": "pharmacy-ordering",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "tone": "ink",
+            "label": "Wholesale",
+            "heading": "Buying for a clinic or a chain?",
+            "text": "[One line on wholesale terms, from Sigma]",
+            "button_label": "Wholesale enquiry",
+            "button_link": "/pages/wholesale"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "tone": "bone",
+            "label": "For your patients",
+            "heading": "Send patients to the pharmacy finder.",
+            "text": "Patients can search for a pharmacy near them.",
+            "button_label": "Where to buy",
+            "button_link": "/pages/where-to-buy"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "numbers",
+    "pharmacies",
+    "next"
+  ]
+}

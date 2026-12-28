@@ -1,7 +1,9 @@
-{%- comment -%} Plain text page (policies, contact and so on). {%- endcomment -%}
+{%- comment -%} Default page: the title and the page's own text in one readable column. For pages with no special template. {%- endcomment -%}
 <section class="wrap plain">
-  <h1 class="h1">{{ page.title | escape }}</h1>
-  <div class="rte">{{ page.content }}</div>
+  <div class="page-body">
+    <h1 class="h2">{{ page.title | escape }}</h1>
+    <div class="rte rte--article">{{ page.content }}</div>
+  </div>
 </section>
 
 {% schema %}

@@ -1,0 +1,172 @@
+{
+  "layout": "theme.professionals",
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "tone": "ink",
+        "heading": "Clinical evidence.",
+        "text": "[One or two lines on the evidence base for Sucrosomial® iron, from Sigma]",
+        "button_label": "Studies",
+        "button_link": "#clinical-evidence",
+        "button_2_label": "References",
+        "button_2_link": "#references"
+      }
+    },
+    "evidence": {
+      "type": "clinical-evidence",
+      "blocks": {
+        "e1": {
+          "type": "stat",
+          "settings": {
+            "value": "[00]+",
+            "label": "clinical studies\n[number from Sigma]"
+          }
+        },
+        "e2": {
+          "type": "stat",
+          "settings": {
+            "value": "[00]",
+            "label": "patents\n[number from Sigma]"
+          }
+        },
+        "e3": {
+          "type": "stat",
+          "settings": {
+            "value": "2003",
+            "label": "research began\nat PharmaNutra"
+          }
+        },
+        "e4": {
+          "type": "stat",
+          "settings": {
+            "value": "2010",
+            "label": "Sucrosomial® Iron\npatent secured"
+          }
+        },
+        "d1": {
+          "type": "study",
+          "settings": {
+            "author": "Giordano et al., 2021",
+            "title": "[Study title and journal, from Sigma]"
+          }
+        },
+        "d2": {
+          "type": "study",
+          "settings": {
+            "author": "Gómez-Ramírez et al., 2023",
+            "title": "[Study title and journal, from Sigma]"
+          }
+        },
+        "d3": {
+          "type": "study",
+          "settings": {
+            "author": "[Author, year]",
+            "title": "[Study title and journal, from Sigma]"
+          }
+        }
+      },
+      "block_order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "settings": {
+        "anchor": "clinical-evidence",
+        "heading": "The numbers.",
+        "link_label": "",
+        "link": ""
+      }
+    },
+    "areas": {
+      "type": "info-cards",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "label": "Area",
+            "title": "[Area of use]",
+            "text": "[Short summary of the studies in this area, from Sigma]",
+            "link_label": "See studies",
+            "link": "#clinical-evidence"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "label": "Area",
+            "title": "[Area of use]",
+            "text": "[Short summary of the studies in this area, from Sigma]",
+            "link_label": "See studies",
+            "link": "#clinical-evidence"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "label": "Area",
+            "title": "[Area of use]",
+            "text": "[Short summary of the studies in this area, from Sigma]",
+            "link_label": "See studies",
+            "link": "#clinical-evidence"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "anchor": "",
+        "heading": "By area of use.",
+        "note": "",
+        "columns": "3",
+        "style": "bone",
+        "numbered": false
+      }
+    },
+    "references": {
+      "type": "references",
+      "blocks": {
+        "r1": {
+          "type": "reference",
+          "settings": {
+            "text": "Gómez-Ramírez S, Brilli E, Tarantino G, Girelli D, Muñoz M. Sucrosomial® Iron: An Updated Review of Its Clinical Efficacy for the Treatment of Iron Deficiency. Pharmaceuticals (Basel). 2023 Jun 6;16(6):847. doi: 10.3390/ph16060847. PMID: 37375794."
+          }
+        },
+        "r2": {
+          "type": "reference",
+          "settings": {
+            "text": "[Reference, from Sigma]"
+          }
+        },
+        "r3": {
+          "type": "reference",
+          "settings": {
+            "text": "[Reference, from Sigma]"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {
+        "heading": "References.",
+        "text": "The first reference is the one cited on sideraliron.ca today."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "evidence",
+    "areas",
+    "references"
+  ]
+}

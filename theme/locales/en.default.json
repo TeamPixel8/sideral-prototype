@@ -42,7 +42,9 @@
     "children": "For children",
     "count_one": "{{ count }} product",
     "count_other": "{{ count }} products",
-    "empty": "There are no products here yet."
+    "empty": "There are no products here yet.",
+    "all_title": "Collections",
+    "view": "View products"
   },
   "newsletter": {
     "email": "Email address",
@@ -61,12 +63,18 @@
     "remove": "Remove",
     "update": "Update cart",
     "checkout": "Check out",
-    "note": "Shipping and taxes are worked out at checkout."
+    "note": "Shipping and taxes are worked out at checkout.",
+    "each": "each",
+    "summary": "Order summary",
+    "free_shipping_reached": "This order ships free.",
+    "free_shipping_left": "Add {{ amount }} more for free shipping."
   },
   "not_found": {
     "title": "We could not find that page.",
     "text": "The link may be old, or the page may have moved.",
-    "button": "Back to the shop"
+    "button": "Back to the shop",
+    "label": "Page not found",
+    "home": "Go to the home page"
   },
   "locator": {
     "search_label": "City or postal code",
@@ -104,5 +112,43 @@
     "shop_product": "Shop {{ title }}",
     "references": "References",
     "about_author": "About the author"
+  },
+  "pages": {
+    "empty": "[This page has no text yet. Add it in Shopify admin, under Online Store, Pages.]"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone number",
+    "message": "Message",
+    "send": "Send",
+    "required_note": "* Required",
+    "success": "Thanks. We have your message and will reply soon."
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search the site",
+    "placeholder": "Search products and articles",
+    "button": "Search",
+    "none": "Nothing found for “{{ terms }}”.",
+    "count_one": "{{ count }} result for “{{ terms }}”",
+    "count_other": "{{ count }} results for “{{ terms }}”",
+    "article": "Article",
+    "page": "Page"
+  },
+  "password": {
+    "notify": "Notify me",
+    "staff": "Enter with a password",
+    "label": "Password",
+    "enter": "Enter"
+  },
+  "gift_card": {
+    "title": "Your {{ shop }} gift card",
+    "label": "Gift card balance",
+    "initial": "Starting value",
+    "expired": "This gift card has expired.",
+    "expires": "Expires",
+    "how": "Enter this code at checkout.",
+    "shop": "Start shopping"
   }
 }

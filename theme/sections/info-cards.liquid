@@ -1,0 +1,61 @@
+{%- comment -%}
+  A heading and a row of cards. Each card has an optional small label, a title, text and a link.
+  Turn on "Number the cards" for steps (01, 02, 03).
+  Used on FAQ, Subscribe & Save, Iron deficiency 101 and the professional pages.
+{%- endcomment -%}
+<section class="section wrap"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  {%- if section.settings.heading != blank -%}
+    <div class="section-head">
+      <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.note != blank -%}
+        <p class="section-head__note">{% render 'copy', text: section.settings.note %}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <ul class="tile-grid tile-grid--{{ section.settings.columns }}">
+    {%- for block in section.blocks -%}
+      <li class="tile{% if section.settings.style == 'bone' %} tile--bone{% endif %}" {{ block.shopify_attributes }}>
+        {%- if section.settings.numbered -%}
+          <span class="label tile__num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+        {%- elsif block.settings.label != blank -%}
+          <span class="label tile__num">{% render 'copy', text: block.settings.label %}</span>
+        {%- endif -%}
+        <h3 class="h5">{% render 'copy', text: block.settings.title %}</h3>
+        {%- if block.settings.text != blank -%}
+          <p class="muted">{% render 'copy', text: block.settings.text %}</p>
+        {%- endif -%}
+        {%- if block.settings.link_label != blank -%}
+          <a class="link" href="{{ block.settings.link | default: '#' }}">{{ block.settings.link_label | escape }}<span class="visually-hidden">: {{ block.settings.title | escape }}</span> {% render 'arrow' %}</a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Info cards",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for jump links", "info": "Lower case, no spaces, for example how-it-works" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "note", "label": "Short note beside the heading" },
+    { "type": "select", "id": "columns", "label": "Cards per row on desktop", "default": "3", "options": [
+      { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" }
+    ] },
+    { "type": "select", "id": "style", "label": "Card colour", "default": "white", "options": [
+      { "value": "white", "label": "White" }, { "value": "bone", "label": "Light grey" }
+    ] },
+    { "type": "checkbox", "id": "numbered", "label": "Number the cards", "default": false }
+  ],
+  "blocks": [
+    { "type": "card", "name": "Card", "settings": [
+      { "type": "text", "id": "label", "label": "Small label" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Card title" },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "text", "id": "link_label", "label": "Link label" },
+      { "type": "text", "id": "link", "label": "Link", "info": "A page address, or # and a section name to jump down the page" }
+    ] }
+  ],
+  "presets": [{ "name": "Info cards", "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}

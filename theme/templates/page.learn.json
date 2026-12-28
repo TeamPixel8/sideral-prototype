@@ -1,0 +1,114 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "tone": "wine",
+        "heading": "Iron deficiency 101.",
+        "text": "What low iron is, why it happens and what the blood test numbers mean."
+      }
+    },
+    "topics": {
+      "type": "info-cards",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "label": "Topic",
+            "title": "Iron deficiency",
+            "text": "Iron deficiency usually manifests itself as a general feeling of tiredness, fatigue, and difficulty concentrating. It can occur as a result of a poor dietary intake of iron, in cases of specific physiological conditions, such as heavy menstrual cycles or pregnancy, as well as in cases of certain diseases that decrease the absorption of iron.",
+            "link_label": "Read more",
+            "link": "#iron-deficiency"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "label": "Topic",
+            "title": "Low serum iron",
+            "text": "Low serum iron indicates that iron levels in the blood are below physiological levels. This may be due to: low iron intake through diet or increased demand (pregnancy, growth in children), bleeding or pathological conditions that reduce iron absorption.",
+            "link_label": "Read more",
+            "link": "#low-serum-iron"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "label": "Topic",
+            "title": "Iron absorption",
+            "text": "The absorption of iron occurs mainly in the intestine, specifically in the duodenum. Certain acute or chronic pathological conditions can lead to malabsorption of iron introduced through diet.",
+            "link_label": "Read more",
+            "link": "#iron-absorption"
+          }
+        },
+        "c4": {
+          "type": "card",
+          "settings": {
+            "label": "Topic",
+            "title": "Low hemoglobin",
+            "text": "Hemoglobin is a protein that plays a very important role in our body: it facilitates the transport of oxygen in the blood. Low hemoglobin occurs when blood levels of this protein are below physiological levels. Among many causes, low hemoglobin may be due to an insufficient iron intake through diet or physiological conditions (pregnancy, menstruation).",
+            "link_label": "Read more",
+            "link": "#low-hemoglobin"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "anchor": "",
+        "heading": "Four things to know.",
+        "note": "",
+        "columns": "4",
+        "style": "white",
+        "numbered": false
+      }
+    },
+    "content": {
+      "type": "page-content",
+      "settings": {
+        "disclaimer": "This page is general information, not medical advice. Talk to your healthcare provider about your own iron levels."
+      }
+    },
+    "next": {
+      "type": "pharmacy-ordering",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "tone": "red",
+            "label": "Not sure which one?",
+            "heading": "Take the iron quiz.",
+            "text": "Four quick questions and we will point you to the right SiderAL®.",
+            "button_label": "Start the quiz",
+            "button_link": "/pages/quiz"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "tone": "blush",
+            "label": "Keep reading",
+            "heading": "Guides and patient stories.",
+            "text": "Articles on iron, written and reviewed for Canadian readers.",
+            "button_label": "Go to the blog",
+            "button_link": "/blogs/learn"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "topics",
+    "content",
+    "next"
+  ]
+}

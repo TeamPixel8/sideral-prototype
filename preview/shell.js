@@ -99,7 +99,8 @@
     if (form.matches('form[data-type="add-to-cart-form"]')) return; // the theme handles it
     event.preventDefault();
     if (form.hasAttribute('data-sample-form')) { note('The pharmacy finder is a sample. It needs a store-locator app.'); return; }
-    note(form.querySelector('input[type="email"]') ? 'Thanks. Sign-up is switched off in this prototype.' : 'This form is switched off in the prototype.');
+    var kind = form.querySelector('input[name="form_type"]');
+    note(kind && kind.value === 'customer' ? 'Thanks. Sign-up is switched off in this prototype.' : 'This form is switched off in the prototype.');
   }, true);
 
   function fromHash() {

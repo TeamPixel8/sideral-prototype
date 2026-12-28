@@ -1,0 +1,97 @@
+{
+  "layout": "theme.professionals",
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "tone": "ink",
+        "heading": "Case studies.",
+        "text": "[One or two lines introducing the case studies, from Sigma]"
+      }
+    },
+    "cases": {
+      "type": "info-cards",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "label": "Case study",
+            "title": "[Case study title]",
+            "text": "[Patient profile, what was given and the result, from Sigma]",
+            "link_label": "Read the case",
+            "link": ""
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "label": "Case study",
+            "title": "[Case study title]",
+            "text": "[Patient profile, what was given and the result, from Sigma]",
+            "link_label": "Read the case",
+            "link": ""
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "label": "Case study",
+            "title": "[Case study title]",
+            "text": "[Patient profile, what was given and the result, from Sigma]",
+            "link_label": "Read the case",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "anchor": "",
+        "heading": "From practice.",
+        "note": "Each card is one case study. Cases need patient consent and Sigma sign-off before they go live.",
+        "columns": "3",
+        "style": "bone",
+        "numbered": false
+      }
+    },
+    "next": {
+      "type": "pharmacy-ordering",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "tone": "ink",
+            "label": "Evidence",
+            "heading": "See the clinical studies.",
+            "text": "[One line, from Sigma]",
+            "button_label": "Clinical evidence",
+            "button_link": "/pages/clinical-evidence"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "tone": "bone",
+            "label": "Share a case",
+            "heading": "Have a case to share?",
+            "text": "Write to the medical team.",
+            "button_label": "Contact us",
+            "button_link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "cases",
+    "next"
+  ]
+}

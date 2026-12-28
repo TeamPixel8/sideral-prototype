@@ -1,0 +1,88 @@
+{
+  "layout": "theme.professionals",
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "tone": "ink",
+        "heading": "Wholesale.",
+        "text": "[Who can open a wholesale account and the minimum order, from Sigma]"
+      }
+    },
+    "how": {
+      "type": "info-cards",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Send an enquiry",
+            "text": "Tell us about your pharmacy, clinic or store."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "[Step two]",
+            "text": "[Account set-up and terms, from Sigma]"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "[Step three]",
+            "text": "[Ordering and delivery, from Sigma]"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "anchor": "",
+        "heading": "How it works.",
+        "note": "",
+        "columns": "3",
+        "style": "bone",
+        "numbered": true
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "blocks": {
+        "d1": {
+          "type": "detail",
+          "settings": {
+            "title": "Customer service and orders",
+            "text": "Monday to Friday, 9:00 AM to 5:00 PM EST",
+            "email": "customerservice@sigma-lifesciences.com",
+            "phone": "(905) 430-8440"
+          }
+        },
+        "d2": {
+          "type": "detail",
+          "settings": {
+            "title": "Medical and scientific questions",
+            "text": "For healthcare professionals and clinical inquiries.",
+            "email": "medical@sigma-lifesciences.com"
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2"
+      ],
+      "settings": {
+        "heading": "Wholesale enquiry.",
+        "text": "Pharmacies can also order through their wholesaler. See Pharmacy ordering.",
+        "topic": "Wholesale enquiry"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "how",
+    "form"
+  ]
+}

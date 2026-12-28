@@ -1,0 +1,50 @@
+{%- comment -%}
+  Quiz page. The quiz itself comes from the quiz app (the store uses Recommenda Quiz Builder).
+  In the theme editor: Add block > Apps > Recommenda inline quiz, and pick the quiz.
+  Until an app block is added, the page shows a short note and a link to the shop, so it is never empty.
+{%- endcomment -%}
+{%- assign has_app = false -%}
+{%- for block in section.blocks -%}{%- if block.type == '@app' -%}{%- assign has_app = true -%}{%- endif -%}{%- endfor -%}
+<section class="section panel-wrap">
+  <div class="panel tone-white quiz-page">
+    {%- if has_app -%}
+      {%- for block in section.blocks -%}{%- if block.type == '@app' -%}{% render block %}{%- endif -%}{%- endfor -%}
+    {%- else -%}
+      <div class="quiz-page__sample">
+        <div class="quiz-bar__steps" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p class="label muted">{{ section.settings.sample_step | escape }}</p>
+        <h2 class="h3">{{ section.settings.sample_question | escape }}</h2>
+        <div class="quiz-page__options" data-choice-group role="group" aria-label="{{ section.settings.sample_question | escape }}">
+          {%- assign options = section.settings.sample_options | newline_to_br | split: '<br />' -%}
+          {%- for option in options -%}
+            {%- assign label = option | strip -%}
+            {%- if label != blank -%}
+              <button type="button" class="pill" data-choice="{{ label | escape }}" aria-pressed="false">{{ label | escape }}</button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <p class="small muted quiz-page__note">{% render 'copy', text: section.settings.sample_note %}</p>
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if section.settings.disclaimer != blank -%}
+    <p class="small muted quiz-page__disclaimer">{% render 'copy', text: section.settings.disclaimer %}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Quiz",
+  "settings": [
+    { "type": "header", "content": "Shown until the quiz app block is added" },
+    { "type": "text", "id": "sample_step", "label": "Step line", "default": "Question 1 of 4" },
+    { "type": "text", "id": "sample_question", "label": "Question", "default": "Who is it for?" },
+    { "type": "textarea", "id": "sample_options", "label": "Answers (one per line)", "default": "Me\nMy child\nSomeone I care for" },
+    { "type": "textarea", "id": "sample_note", "label": "Note", "default": "Sample only. The live quiz comes from the Recommenda quiz app: add its block to this section in the theme editor." },
+    { "type": "header", "content": "Always shown" },
+    { "type": "textarea", "id": "disclaimer", "label": "Small print under the quiz", "default": "The quiz is a guide, not medical advice. Talk to your healthcare provider about what is right for you." }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Quiz" }]
+}
+{% endschema %}

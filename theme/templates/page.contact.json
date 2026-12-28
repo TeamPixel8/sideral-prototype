@@ -1,0 +1,86 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "tone": "blush",
+        "heading": "Contact us.",
+        "text": "Questions about an order, a product or where to find SiderAL®? We are here Monday to Friday."
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "blocks": {
+        "d1": {
+          "type": "detail",
+          "settings": {
+            "title": "Customer service and orders",
+            "text": "Monday to Friday, 9:00 AM to 5:00 PM EST",
+            "email": "customerservice@sigma-lifesciences.com",
+            "phone": "(905) 430-8440"
+          }
+        },
+        "d2": {
+          "type": "detail",
+          "settings": {
+            "title": "Medical and scientific questions",
+            "text": "For healthcare professionals and clinical inquiries.",
+            "email": "medical@sigma-lifesciences.com"
+          }
+        },
+        "d3": {
+          "type": "detail",
+          "settings": {
+            "title": "Sigma Life Sciences Inc.",
+            "text": "1009 Burns St E\nWhitby, Ontario [postal code: L1N 1Y6 on the shop, L1N 6A6 on sideraliron.ca. Sigma to confirm]\nCanada"
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2",
+        "d3"
+      ],
+      "settings": {
+        "heading": "Send us a message.",
+        "text": "We reply within [number] business days."
+      }
+    },
+    "help": {
+      "type": "pharmacy-ordering",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "tone": "blush",
+            "label": "Quick answers",
+            "heading": "Shipping, returns and how to take it.",
+            "text": "Most questions are answered on the FAQ page.",
+            "button_label": "Read the FAQ",
+            "button_link": "/pages/faq"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "tone": "wine",
+            "label": "In a pharmacy",
+            "heading": "Find SiderAL® near you.",
+            "text": "Ask your pharmacist. It is often kept behind the counter.",
+            "button_label": "Where to buy",
+            "button_link": "/pages/where-to-buy"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "form",
+    "help"
+  ]
+}

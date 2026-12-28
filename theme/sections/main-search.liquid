@@ -1,0 +1,59 @@
+{%- comment -%}
+  Search page: a search box, then the results. Products use the product card, articles and pages show as rows.
+{%- endcomment -%}
+<section class="page-hero">
+  <div class="page-hero__panel tone-blush">
+    {% render 'halo' %}
+    <h1 class="h2">{{ 'search.title' | t }}</h1>
+    <form class="field-pill search-form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="search-q-{{ section.id }}">{{ 'search.label' | t }}</label>
+      <input id="search-q-{{ section.id }}" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+      <button type="submit" class="btn btn--primary btn--sm">{{ 'search.button' | t }}</button>
+    </form>
+  </div>
+</section>
+
+{%- if search.performed -%}
+  {%- paginate search.results by 24 -%}
+    <div class="wrap">
+      <div class="toolbar">
+        <p class="small muted" role="status">
+          {%- if search.results_count == 0 -%}
+            {{ 'search.none' | t: terms: search.terms }}
+          {%- elsif search.results_count == 1 -%}
+            {{ 'search.count_one' | t: count: search.results_count, terms: search.terms }}
+          {%- else -%}
+            {{ 'search.count_other' | t: count: search.results_count, terms: search.terms }}
+          {%- endif -%}
+        </p>
+      </div>
+      {%- if search.results_count > 0 -%}
+        <div class="card-grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'card-product', product: item %}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <ul class="result-list">
+          {%- for item in search.results -%}
+            {%- unless item.object_type == 'product' -%}
+              <li class="result">
+                <span class="label muted">{% if item.object_type == 'article' %}{{ 'search.article' | t }}{% else %}{{ 'search.page' | t }}{% endif %}</span>
+                <a class="h6" href="{{ item.url }}">{{ item.title | escape }}</a>
+                <span class="link" aria-hidden="true">{% render 'arrow' %}</span>
+              </li>
+            {%- endunless -%}
+          {%- endfor -%}
+        </ul>
+        {{ paginate | default_pagination }}
+      {%- else -%}
+        <p><a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>
+      {%- endif -%}
+    </div>
+  {%- endpaginate -%}
+{%- endif -%}
+
+{% schema %}
+{ "name": "Search results" }
+{% endschema %}

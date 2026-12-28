@@ -195,6 +195,11 @@
           "title": "Track order",
           "url": "/account",
           "links": []
+        },
+        {
+          "title": "Search",
+          "url": "/search",
+          "links": []
         }
       ]
     },
@@ -239,6 +244,16 @@
         {
           "title": "Shipping",
           "url": "/policies/shipping-policy",
+          "links": []
+        },
+        {
+          "title": "Refunds",
+          "url": "/policies/refund-policy",
+          "links": []
+        },
+        {
+          "title": "Cancellation",
+          "url": "/policies/subscription-policy",
           "links": []
         }
       ]
@@ -293,17 +308,27 @@
         },
         {
           "title": "Clinical evidence",
-          "url": "/pages/professionals#clinical-evidence",
+          "url": "/pages/clinical-evidence",
           "links": []
         },
         {
-          "title": "Products & dosing",
-          "url": "/pages/professionals#products-dosing",
+          "title": "Use cases",
+          "url": "/pages/use-cases",
           "links": []
         },
         {
-          "title": "Resources",
-          "url": "/pages/professionals#resources",
+          "title": "Case studies",
+          "url": "/pages/case-studies",
+          "links": []
+        },
+        {
+          "title": "Pharmacy ordering",
+          "url": "/pages/pharmacy-ordering",
+          "links": []
+        },
+        {
+          "title": "Wholesale",
+          "url": "/pages/wholesale",
           "links": []
         }
       ]
@@ -382,6 +407,93 @@
       "handle": "welcome",
       "suffix": "gateway",
       "title": "Welcome"
+    },
+    {
+      "file": "faq.html",
+      "hash": "faq",
+      "handle": "faq",
+      "suffix": "faq",
+      "title": "FAQ"
+    },
+    {
+      "file": "contact.html",
+      "hash": "contact",
+      "handle": "contact",
+      "suffix": "contact",
+      "title": "Contact"
+    },
+    {
+      "file": "quiz.html",
+      "hash": "quiz",
+      "handle": "quiz",
+      "suffix": "quiz",
+      "title": "Iron quiz"
+    },
+    {
+      "file": "subscribe-and-save.html",
+      "hash": "subscribe-and-save",
+      "handle": "subscribe-and-save",
+      "suffix": "subscribe",
+      "title": "Subscribe & Save"
+    },
+    {
+      "file": "iron-deficiency-101.html",
+      "hash": "iron-deficiency-101",
+      "handle": "iron-deficiency-101",
+      "suffix": "learn",
+      "title": "Iron deficiency 101",
+      "content": "iron-deficiency-101.html"
+    },
+    {
+      "file": "clinical-evidence.html",
+      "hash": "evidence",
+      "handle": "clinical-evidence",
+      "suffix": "clinical-evidence",
+      "title": "Clinical evidence"
+    },
+    {
+      "file": "use-cases.html",
+      "hash": "use-cases",
+      "handle": "use-cases",
+      "suffix": "use-cases",
+      "title": "Use cases"
+    },
+    {
+      "file": "case-studies.html",
+      "hash": "case-studies",
+      "handle": "case-studies",
+      "suffix": "case-studies",
+      "title": "Case studies"
+    },
+    {
+      "file": "pharmacy-ordering.html",
+      "hash": "pharmacy-ordering",
+      "handle": "pharmacy-ordering",
+      "suffix": "pharmacy-ordering",
+      "title": "Pharmacy ordering"
+    },
+    {
+      "file": "wholesale.html",
+      "hash": "wholesale",
+      "handle": "wholesale",
+      "suffix": "wholesale",
+      "title": "Wholesale"
+    },
+    {
+      "file": "about-sigma.html",
+      "hash": "about-sigma",
+      "handle": "about-sigma",
+      "suffix": "about",
+      "title": "About Sigma Life Sciences",
+      "content": "about-sigma.html"
+    },
+    {
+      "file": "about-pharmanutra.html",
+      "hash": "about-pharmanutra",
+      "handle": "about-pharmanutra",
+      "suffix": "about",
+      "title": "About PharmaNutra",
+      "content": "about-pharmanutra.html"
     }
   ],
   "blog": {
@@ -531,5 +643,31 @@
         }
       }
     ]
-  }
+  },
+  "policies": [
+    {
+      "handle": "shipping-policy",
+      "title": "Shipping policy"
+    },
+    {
+      "handle": "refund-policy",
+      "title": "Refund policy"
+    },
+    {
+      "handle": "privacy-policy",
+      "title": "Privacy policy"
+    },
+    {
+      "handle": "terms-of-service",
+      "title": "Terms of service"
+    },
+    {
+      "handle": "subscription-policy",
+      "title": "Cancellation policy"
+    },
+    {
+      "handle": "contact-information",
+      "title": "Contact information"
+    }
+  ]
 }

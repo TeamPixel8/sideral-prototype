@@ -1,0 +1,126 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "tone": "red",
+        "heading": "Subscribe & Save.",
+        "text": "SiderAL® at your door on a schedule that suits you, and [0]% off every delivery.",
+        "button_label": "Choose a product",
+        "button_link": "#products",
+        "button_2_label": "How it works",
+        "button_2_link": "#how-it-works"
+      }
+    },
+    "steps": {
+      "type": "info-cards",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Choose your SiderAL®",
+            "text": "Pick the product and select “Subscribe” on its page."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Pick how often",
+            "text": "[Delivery options, from Sigma. For example every 30, 60 or 90 days]"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "title": "We ship it",
+            "text": "You are charged for each delivery when it ships. Change or cancel any time."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "anchor": "how-it-works",
+        "heading": "How it works.",
+        "note": "Subscriptions run through the Appstle app. Plans and the discount are set there.",
+        "columns": "3",
+        "style": "white",
+        "numbered": true
+      }
+    },
+    "products": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Start with one of these.",
+        "products": [
+          "sideral®-forte-int-full-pack-of-30-capsules",
+          "sideral®-folic-full-pack-of-30-sachets",
+          "sideral®-gocce-p-pediatric-drop-formulation-4-5g"
+        ],
+        "link_label": "Shop all",
+        "link": "/collections/all",
+        "anchor": "products"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my subscription?",
+            "answer": "Yes. You can cancel or change your subscription at any time. Your order confirmation emails have links to your order. You can manage your subscription from there."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "When am I charged?",
+            "answer": "Your payment details are stored securely and you are charged for each delivery, unless you choose to pay in advance."
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How much do I save?",
+            "answer": "[Discount and any conditions, from Sigma]"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Which products can I subscribe to?",
+            "answer": "[List of products with a subscription, from Sigma]"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return a subscription order?",
+            "answer": "For health and safety reasons, all sales are final. See the refund policy for details."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "heading": "Subscription questions.",
+        "text": "The full terms are in the cancellation policy."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "steps",
+    "products",
+    "faq"
+  ]
+}

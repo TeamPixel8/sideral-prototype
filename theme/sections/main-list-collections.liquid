@@ -1,0 +1,28 @@
+{%- comment -%} List of all collections (the /collections address). The shop has one collection today, so this is a simple list of cards. {%- endcomment -%}
+<section class="page-hero">
+  <div class="page-hero__panel">
+    {% render 'halo' %}
+    <h1 class="h1">{{ 'collections.all_title' | t }}</h1>
+  </div>
+</section>
+<div class="wrap section">
+  <ul class="tile-grid tile-grid--3">
+    {%- for collection in collections -%}
+      <li class="tile">
+        <h2 class="h5">{{ collection.title | escape }}</h2>
+        <p class="muted">
+          {%- if collection.all_products_count == 1 -%}
+            {{ 'collections.count_one' | t: count: collection.all_products_count }}
+          {%- else -%}
+            {{ 'collections.count_other' | t: count: collection.all_products_count }}
+          {%- endif -%}
+        </p>
+        <a class="link" href="{{ collection.url }}">{{ 'collections.view' | t }}<span class="visually-hidden">: {{ collection.title | escape }}</span> {% render 'arrow' %}</a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{ "name": "Collections list" }
+{% endschema %}

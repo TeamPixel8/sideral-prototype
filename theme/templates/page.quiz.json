@@ -1,0 +1,34 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "tone": "red",
+        "heading": "Which SiderAL®\nis right for you?",
+        "text": "Four quick questions. It takes about a minute."
+      }
+    },
+    "quiz": {
+      "type": "quiz-embed",
+      "settings": {}
+    },
+    "products": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Or browse all three.",
+        "products": [
+          "sideral®-forte-int-full-pack-of-30-capsules",
+          "sideral®-folic-full-pack-of-30-sachets",
+          "sideral®-gocce-p-pediatric-drop-formulation-4-5g"
+        ],
+        "link_label": "Shop all",
+        "link": "/collections/all"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "quiz",
+    "products"
+  ]
+}

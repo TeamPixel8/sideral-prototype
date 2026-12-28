@@ -1,0 +1,213 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "tone": "blush",
+        "heading": "Questions and answers.",
+        "text": "Orders, shipping and how SiderAL® works.",
+        "button_label": "Orders and shipping",
+        "button_link": "#orders",
+        "button_2_label": "About SiderAL®",
+        "button_2_link": "#about"
+      }
+    },
+    "orders": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is shipping free?",
+            "answer": "We offer free shipping on orders over $200.\nOrders under $200 are subject to a shipping fee, which is calculated at checkout based on your delivery location."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it take to process and ship my order?",
+            "answer": "Orders are typically processed within 1–2 business days.\nOnce shipped, delivery usually takes 2–5 business days, depending on your location. All orders are shipped via Purolator or UPS. Please note that delivery timelines are estimates only. Shipping delays may occasionally occur due to factors beyond our control."
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship to the United States or internationally?",
+            "answer": "At this time, SiderAL® products from Sigma Life Sciences are available for shipment within Canada only.\nWe do not ship to the United States or international destinations."
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "Once your order has shipped, you will receive a confirmation email with tracking details. You can use the tracking number provided to follow your shipment through our delivery partners, including UPS or Purolator, depending on your location."
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order after placing it?",
+            "answer": "Please review your order carefully before completing checkout. Because our fulfillment centre processes orders quickly, we cannot guarantee changes or cancellations once an order has been placed, including changes to shipping addresses. If you believe an urgent change is required, please contact us as soon as possible at customerservice@sigma-lifesciences.com.\nWe’ll do our best to help, but changes are not guaranteed."
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "Due to health and safety regulations, we do not accept returns on ingestible products. That said, your satisfaction matters to us.\nIf you have any concerns about your order or experience, please contact our customer service team at customerservice@sigma-lifesciences.com."
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "What if my order is marked as delivered but I didn’t receive it?",
+            "answer": "If tracking information confirms that your order was delivered to the correct address, we are unfortunately unable to replace or refund the order.\nWe recommend contacting the courier directly to investigate the delivery. They are best equipped to assist with delivery confirmation or next steps.\nIf you are unable to resolve the issue with the courier, please email us at customerservice@sigma-lifesciences.com."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7"
+      ],
+      "settings": {
+        "heading": "Orders and shipping.",
+        "text": "Free shipping on orders over $200. Canada only.",
+        "anchor": "orders"
+      }
+    },
+    "about": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "What is SiderAL® iron?",
+            "answer": "SiderAL® is a Sucrosomial® iron supplement designed to support iron levels while being gentle on the stomach.\nIt uses a patented delivery system that allows iron to be absorbed efficiently with fewer gastrointestinal side effects than traditional iron supplements."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How is SiderAL® different from traditional iron supplements?",
+            "answer": "Unlike conventional iron salts, SiderAL® iron is encapsulated in a phospholipid and sucrester matrix, which helps reduce common side effects such as nausea, constipation, and stomach upset while improving absorption."
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Who should consider taking SiderAL®?",
+            "answer": "SiderAL® may be suitable for individuals who:\n• Have been advised to take iron by a healthcare professional\n• Have difficulty tolerating traditional oral iron\n• Are looking for a gentler iron option\nAlways consult your healthcare provider if you are unsure whether iron supplementation is right for you."
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need a prescription to purchase SiderAL®?",
+            "answer": "No. SiderAL® is available without a prescription in Canada. You may need to ask your pharmacist, as it is often kept behind the pharmacist counter.\nPharmacies can order SiderAL® through McKesson and LPG Logistics. The order numbers are on the Pharmacy ordering page."
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Is SiderAL® approved in Canada?",
+            "answer": "Yes. SiderAL® products are licensed Natural Health Products (NHPs) and are regulated by Health Canada."
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "How should I take SiderAL®?",
+            "answer": "Please follow the directions on the product label or the guidance provided by your healthcare professional."
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Can I take SiderAL® with food or other supplements?",
+            "answer": "SiderAL® can be taken with or without food.\nIf you are taking other supplements or medications, consult your healthcare provider for personalized advice."
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "Is SiderAL® suitable for people with sensitive stomachs?",
+            "answer": "SiderAL® is designed to be well tolerated, even in individuals who experience side effects with traditional iron supplements."
+          }
+        },
+        "q9": {
+          "type": "question",
+          "settings": {
+            "question": "Is SiderAL® safe during pregnancy or breastfeeding?",
+            "answer": "Yes, SiderAL® is proven safe during the pregnancy or breastfeeding period. However, if you are pregnant or breastfeeding, consult your healthcare provider before starting any supplement, including iron."
+          }
+        },
+        "q10": {
+          "type": "question",
+          "settings": {
+            "question": "How should I store my SiderAL® products?",
+            "answer": "Store at room temperature, away from moisture and direct sunlight.\nKeep out of reach of children."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8",
+        "q9",
+        "q10"
+      ],
+      "settings": {
+        "heading": "About SiderAL®.",
+        "text": "Always read and follow the label.",
+        "anchor": "about"
+      }
+    },
+    "help": {
+      "type": "pharmacy-ordering",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "tone": "wine",
+            "label": "Still have a question?",
+            "heading": "Talk to customer service.",
+            "text": "For order-related or customer service inquiries, please email customerservice@sigma-lifesciences.com.",
+            "button_label": "Contact us",
+            "button_link": "/pages/contact"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "tone": "blush",
+            "label": "Not sure which one?",
+            "heading": "Take the iron quiz.",
+            "text": "Four quick questions and we will point you to the right SiderAL®.",
+            "button_label": "Start the quiz",
+            "button_link": "/pages/quiz"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "orders",
+    "about",
+    "help"
+  ]
+}

@@ -40,9 +40,29 @@ The site sends a "noindex" header, so search engines do not list the prototype.
 | Welcome (choose shop or professional) | `templates/page.gateway.json` | Built. No header or footer |
 | Blog | `templates/blog.json` | Built. Category buttons are the blog's tags |
 | Article | `templates/article.json` | Built. One template for every article |
-| Cart, plain page, 404 | `cart.json`, `page.json`, `404.json` | Basic and working, not designed yet |
+| FAQ | `templates/page.faq.json` | Built. The 18 questions and answers on the live shop today (the last one, who to contact, is the card at the bottom) |
+| Contact | `templates/page.contact.json` | Built. Shopify's own contact form, with the shop's contact details |
+| Quiz | `templates/page.quiz.json` | Built. Shows a sample question until the Recommenda app block is added (see Apps) |
+| Subscribe & Save | `templates/page.subscribe.json` | Built. Needs the discount and the delivery options from Sigma |
+| Iron deficiency 101 | `templates/page.learn.json` | Built. The text is the four "When it is used" pages on sideraliron.ca |
+| Clinical evidence | `templates/page.clinical-evidence.json` | Built, professional layout. Studies are placeholders |
+| Use cases | `templates/page.use-cases.json` | Built, professional layout |
+| Case studies | `templates/page.case-studies.json` | Built, professional layout. Cases are placeholders |
+| Pharmacy ordering | `templates/page.pharmacy-ordering.json` | Built, professional layout. Real order numbers and pharmacy list from sideraliron.ca |
+| Wholesale | `templates/page.wholesale.json` | Built, professional layout. Contact form that adds "Wholesale enquiry" to the email |
+| About Sigma, About PharmaNutra | `templates/page.about.json` | Built, professional layout. One template, the text comes from the page |
+| Any other page | `templates/page.json` | Built. Title and text in one column |
+| Cart | `templates/cart.json` | Built. Item list, order summary, free shipping line |
+| Search | `templates/search.json` | Built |
+| Page not found | `templates/404.json` | Built |
+| Collections list | `templates/list-collections.json` | Built |
+| Password page | `templates/password.json` with `layout/password.liquid` | Built. Shown while the store is locked |
+| Gift card | `templates/gift_card.liquid` | Built, plain. The shop does not sell gift cards today |
+| Policies (privacy, terms, shipping, refund, cancellation, contact) | none: Shopify builds them | Styled. The text is written in Settings > Policies |
 
 Products, prices, pack shots and the logo are copied from the live shop (shop.sideraliron.ca).
+
+In the preview, the FAQ, policies, order numbers, pharmacy list and Iron deficiency 101 text are copied from the two current sites (shop.sideraliron.ca and sideraliron.ca). The cart and the search page show sample contents.
 
 The blog in the preview is a sample: seven real article titles, placeholder text, no pictures. It says "17 articles" because that is the count on the current site.
 
@@ -51,8 +71,9 @@ The blog in the preview is a sample: seven real article titles, placeholder text
 | Layout file | Used by | What is different |
 | --- | --- | --- |
 | `layout/theme.liquid` | All shop pages | Shop header and red footer |
-| `layout/theme.professionals.liquid` | Professionals page | Professional menu, "Pro" label, no cart, black footer. Set in `sections/header-pro-group.json` and `footer-pro-group.json` |
+| `layout/theme.professionals.liquid` | Professionals page and the six professional sub-pages | Professional menu, "Pro" label, no cart, black footer. Set in `sections/header-pro-group.json` and `footer-pro-group.json` |
 | `layout/theme.bare.liquid` | Welcome page | No header, no footer |
+| `layout/password.liquid` | Password page | No header, no footer |
 
 A template picks its layout with `"layout": "theme.professionals"` at the top of its JSON file.
 
@@ -66,18 +87,36 @@ Create these pages (Online Store > Pages) and pick the template for each.
 | `where-to-buy` | `page.where-to-buy` |
 | `professionals` | `page.professionals` |
 | `welcome` | `page.gateway` |
+| `faq` | `page.faq` |
+| `contact` | `page.contact` |
+| `quiz` | `page.quiz` |
+| `subscribe-and-save` | `page.subscribe` |
+| `iron-deficiency-101` | `page.learn` |
+| `clinical-evidence` | `page.clinical-evidence` |
+| `use-cases` | `page.use-cases` |
+| `case-studies` | `page.case-studies` |
+| `pharmacy-ordering` | `page.pharmacy-ordering` |
+| `wholesale` | `page.wholesale` |
+| `about-sigma` | `page.about` |
+| `about-pharmanutra` | `page.about` |
+
+Three pages take their text from the page itself (the text box in Shopify admin): `iron-deficiency-101`, `about-sigma` and `about-pharmanutra`. The preview's copy of that text is in `preview/data/pages/`. Paste it into the page in Shopify. On Iron deficiency 101, the four big headings need the ids `iron-deficiency`, `low-serum-iron`, `iron-absorption` and `low-hemoglobin` (HTML view of the editor) so the "Read more" links jump to them.
+
+The live shop already has `contact`, `faq` and `quiz-4357`. Keep `contact` and `faq` and change their template. For the quiz, make a new page with the handle `quiz` and redirect `/pages/quiz-4357` to it (Online Store > Navigation > URL redirects).
+
+All other text on these pages (FAQ answers, order numbers, pharmacy list) is typed in the theme editor, in the sections of each template.
 
 Create one blog with the handle `learn`.
 
 ## What is not built yet
 
-- Professional pages past the home page: Clinical evidence, Use cases, Case studies, Pharmacy ordering.
-- Other pages the menus point to: Iron deficiency 101, Quiz, FAQ, Contact, Subscribe & Save.
 - Scroll animation on "One sucrosome, three stops". It is three still cards for now.
 - Cart drawer. Add to cart shows a short message and updates the cart count.
 - Reviews section on the product page.
-- Search, sticky header, sticky buy bar on phones, French.
-- Templates Shopify also expects before launch: search, list-collections, password, gift card.
+- A search box in the header. The search page works; the only link to it is in the footer.
+- Sticky header, sticky buy bar on phones, French.
+- Customer account pages. The shop uses Shopify's own hosted account pages, which need no theme files.
+- Moving the 17 blog posts from sideraliron.ca into the Shopify blog, and redirects from the old addresses.
 
 ## Copy that is still missing
 
@@ -172,11 +211,13 @@ In the Hero video section on the home page: upload the video. Keep it short and 
 | Feature | Needs | Notes |
 | --- | --- | --- |
 | Subscribe and save | Appstle Subscriptions | The product page reads Shopify selling plans. Until a plan exists it shows a sample row (switch it off in the Product section settings). Test the price display with Appstle before launch |
-| Quiz | An app such as Recommenda, or custom work | The home page only shows the first question as a teaser |
+| Quiz | Recommenda Quiz Builder (already installed on the live shop) | The Quiz page has a slot for the app. In the theme editor open the Quiz page, pick the "Quiz" section, Add block > Apps > Recommenda, and choose the quiz. The sample question then disappears. The home page shows the first question as a teaser that links to the Quiz page |
 | Reviews | A reviews app | Star ratings appear by themselves when the app saves the standard `reviews.rating` metafield |
 | Pharmacy finder | A store-locator app | The Where to buy page shows a sample layout (search box, list, map). Add the app's block to the "Pharmacy finder" section and the sample disappears |
 | Welcome page as the first page visitors see | Custom work | The page is built. Sending first-time visitors to it is not. "Remember my choice" saves in the browser only |
-| Newsletter | Klaviyo (optional) | The form saves to Shopify Customers. Klaviyo can sync from there |
+| Newsletter | Klaviyo (already installed on the live shop) | The form saves to Shopify Customers. Klaviyo can sync from there. Switch on Klaviyo's app embed in the theme editor |
+| Contact and wholesale forms | Nothing | Shopify's own contact form. Messages go to the store's sender email |
+| Analytics | Google tags (already on the live shop) | Add them again through the Google & YouTube app or Customer events, not in theme code |
 | Professional content behind a login | Custom work or an app | Not built |
 
 ## Things to check with the client
@@ -189,7 +230,13 @@ In the Hero video section on the home page: upload the video. Keep it short and 
 - All health claims, the non-medicinal ingredient lists, and the child warning wording.
 - Science and Professionals pages: every claim, the study and patent numbers, the references, the milestone dates.
 - Professionals dosing table: check each line against the product licence.
-- Where to buy: retailer names and logos, the pharmacy list, McKesson order numbers.
+- Where to buy and Pharmacy ordering: retailer names and logos. The pharmacy list and the McKesson, LPG and Shoppers Drug Mart numbers are copied from sideraliron.ca: confirm they are current. Three pharmacies have no phone number, and Gocce P has no Shoppers article number.
+- Address: the shop says postal code L1N 1Y6, sideraliron.ca says L1N 6A6. The footer uses the shop's. Confirm which is right.
+- Email: the shop uses customerservice@sigma-lifesciences.com (and .ca in two FAQ answers), sideraliron.ca uses contact@sigma-lifesciences.com. The theme uses customerservice@…com everywhere. Confirm.
+- FAQ: the answers are the live shop's own words. One says SiderAL® "is proven safe during the pregnancy or breastfeeding period". Sigma should confirm that wording is approved. One answer ("Do I need a prescription") was shortened: the order numbers it listed now sit on the Pharmacy ordering page.
+- Subscriptions: the Appstle app is installed but no product has a subscription plan today. The Subscribe & Save page and the "Subscribe" row on the product page should stay hidden until plans exist.
+- Shipping: the FAQ says the fee is "calculated at checkout", the shipping policy gives fixed prices ($9.99 GTA, $14.99 elsewhere). Make them agree.
+- Clinical evidence, Use cases, Case studies, Wholesale, About pages: the layouts are ready, most of the text is still to come from Sigma.
 - Blog: article pictures, summaries, dates, and a short bio for Dr Rozario.
 - "Request samples", "Book a meeting" and "Contact a rep" are marked Phase 2. They are labels, not links.
 
@@ -212,6 +259,7 @@ Notes:
 - Headings use Albert Sans SemiBold in Figma. On the site they use Insignia LT. Sizes and line breaks match.
 - The home hero shows the video's still image.
 - Layers are plain frames and text. No auto layout, styles, variables or components.
+- The nine first pages are in Figma (Home, Shop all, Product, Science, Where to buy, Professionals, Welcome, Blog, Article). FIGMA_STATUS
 
 ## How the preview works (short version)
 

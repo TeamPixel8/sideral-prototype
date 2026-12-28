@@ -72,41 +72,41 @@
         "p1": {
           "type": "pharmacy",
           "settings": {
-            "name": "Origins Pharmacy",
-            "address": "[Street address], [City], ON",
-            "phone": "[Phone number]",
+            "name": "Origins Pharmacy at Oakville Trafalgar Memorial Hospital",
+            "address": "3001 Hospital Gate #7, Oakville, ON L6M 0L8",
+            "phone": "(905) 847-3223 ext. 1",
             "stocks": "Forte INT., Folic",
-            "distance": "2.4 km"
+            "distance": ""
           }
         },
         "p2": {
           "type": "pharmacy",
           "settings": {
             "name": "Shoppers Drug Mart",
-            "address": "[Street address], [City], ON",
-            "phone": "[Phone number]",
+            "address": "465 Yonge St, Toronto, ON M4Y 1X4",
+            "phone": "(416) 408-4000",
             "stocks": "Forte INT., Folic",
-            "distance": "3.1 km"
+            "distance": ""
           }
         },
         "p3": {
           "type": "pharmacy",
           "settings": {
-            "name": "[Pharmacy name]",
-            "address": "[Street address], [City], ON",
-            "phone": "[Phone number]",
+            "name": "Medione Specialty Pharmacy",
+            "address": "1541 Hurontario Street, Mississauga, ON L5G 3H7",
+            "phone": "(905) 279-1773",
             "stocks": "Forte INT., Folic",
-            "distance": "5.8 km"
+            "distance": ""
           }
         },
         "p4": {
           "type": "pharmacy",
           "settings": {
-            "name": "[Pharmacy name]",
-            "address": "[Street address], [City], ON",
-            "phone": "[Phone number]",
+            "name": "Citrus Pharmacy",
+            "address": "605 Royal York Rd., Etobicoke, ON M8Y 4G5",
+            "phone": "(647) 345-5115",
             "stocks": "Forte INT., Folic",
-            "distance": "7.2 km"
+            "distance": ""
           }
         }
       },
@@ -120,7 +120,7 @@
         "anchor": "find-a-pharmacy",
         "heading": "Find a pharmacy.",
         "products": "Forte INT.\nFolic\nGocce P",
-        "results_line": "4 pharmacies near “Whitby, ON”"
+        "results_line": "4 of the pharmacies that stock SiderAL® [Sample: the store-locator app will list them all and sort by distance]"
       }
     },
     "ordering": {
@@ -132,7 +132,7 @@
             "tone": "wine",
             "label": "For pharmacists",
             "heading": "Stock SiderAL® in your pharmacy.",
-            "text": "Order through McKesson. [Order numbers for each product, from Sigma]",
+            "text": "Order through McKesson, LPG Logistics or the Shoppers Drug Mart distribution centres. The order numbers are on the Pharmacy ordering page.",
             "button_label": "Pharmacy ordering",
             "button_link": "/pages/pharmacy-ordering"
           }

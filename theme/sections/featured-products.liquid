@@ -1,5 +1,5 @@
 {%- comment -%} Product cards, with a row of short service messages underneath. {%- endcomment -%}
-<section class="section wrap">
+<section class="section wrap"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
   <div class="section-head">
     <h2 class="h2">{{ section.settings.heading | escape }}</h2>
     {%- if section.settings.link_label != blank -%}
@@ -29,6 +29,7 @@
 {
   "name": "Featured products",
   "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for jump links", "info": "Optional. Lower case, no spaces, for example products" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Three ways to take it." },
     { "type": "product_list", "id": "products", "label": "Products", "limit": 6 },
     { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all" },

@@ -1,49 +1,85 @@
 {%- comment -%}
-  Plain cart page so checkout works. Not designed yet: the cart drawer is still to come.
+  Cart page: the items on the left, the order summary on the right (under the items on phones).
+  Quantity changes are saved with "Update cart", so the page works without scripts.
+  The free shipping line reads the amount from the section settings.
 {%- endcomment -%}
-<section class="wrap plain">
-  <h1 class="h1">{{ 'cart.title' | t }}</h1>
+<section class="wrap plain cart">
+  <div class="cart__head">
+    <h1 class="h2">{{ 'cart.title' | t }}</h1>
+    {%- if cart.item_count > 0 -%}
+      <a class="link" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }} {% render 'arrow' %}</a>
+    {%- endif -%}
+  </div>
+
   {%- if cart.item_count == 0 -%}
-    <p class="lead" style="margin-top: 16px;">{{ 'cart.empty' | t }}</p>
-    <p style="margin-top: 24px;"><a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a></p>
+    <div class="cart__empty tone-white">
+      <p class="lead">{{ 'cart.empty' | t }}</p>
+      <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+    </div>
   {%- else -%}
-    <form action="{{ routes.cart_url }}" method="post">
-      <table class="cart-table">
-        <thead>
-          <tr><th scope="col" colspan="2">{{ 'cart.product' | t }}</th><th scope="col">{{ 'cart.quantity' | t }}</th><th scope="col">{{ 'cart.total' | t }}</th></tr>
-        </thead>
-        <tbody>
-          {%- for item in cart.items -%}
-            <tr>
-              <td>
-                {%- if item.image -%}
-                  <img src="{{ item.image | image_url: width: 144 }}" alt="" width="72" height="72" loading="lazy">
-                {%- endif -%}
-              </td>
-              <td>
-                <a class="strong" href="{{ item.url }}">{{ item.product.title | escape }}</a>
-                {%- if item.selling_plan_allocation -%}<p class="small muted">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{%- endif -%}
-                <p class="small"><a class="link" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a></p>
-              </td>
-              <td>
-                <label class="visually-hidden" for="cart-quantity-{{ forloop.index }}">{{ 'cart.quantity' | t }}</label>
-                <input id="cart-quantity-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width: 72px; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; text-align: center;">
-              </td>
-              <td class="strong">{{ item.final_line_price | money }}</td>
-            </tr>
-          {%- endfor -%}
-        </tbody>
-      </table>
-      <div class="cart-foot">
+    <form action="{{ routes.cart_url }}" method="post" class="cart__layout">
+      <ul class="cart__items">
+        {%- for item in cart.items -%}
+          <li class="cart-item">
+            <a class="cart-item__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {%- if item.image -%}
+                <img src="{{ item.image | image_url: width: 320 }}" alt="" width="160" height="160" loading="lazy">
+              {%- endif -%}
+            </a>
+            <div class="cart-item__info">
+              <a class="h6" href="{{ item.url }}">{{ item.product.metafields.custom.short_title.value | default: item.product.title | escape }}</a>
+              {%- if item.selling_plan_allocation -%}
+                <p class="small muted">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+              {%- endif -%}
+              <p class="small muted">{{ item.final_price | money }} {{ 'cart.each' | t }}</p>
+            </div>
+            <div class="cart-item__qty">
+              <div class="stepper" data-stepper>
+                <button type="button" data-step="-1" aria-label="{{ 'products.decrease' | t }}">−</button>
+                <label class="visually-hidden" for="cart-quantity-{{ forloop.index }}">{{ 'cart.quantity' | t }}: {{ item.product.title | escape }}</label>
+                <input id="cart-quantity-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="1" max="99" inputmode="numeric">
+                <button type="button" data-step="1" aria-label="{{ 'products.increase' | t }}">+</button>
+              </div>
+              <a class="link" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}<span class="visually-hidden">: {{ item.product.title | escape }}</span></a>
+            </div>
+            <p class="price cart-item__total">{{ item.final_line_price | money }}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <aside class="cart__summary tone-white" aria-label="{{ 'cart.summary' | t }}">
+        <h2 class="h6">{{ 'cart.summary' | t }}</h2>
+        {%- assign threshold = section.settings.free_shipping | times: 100 -%}
+        {%- if threshold > 0 -%}
+          <p class="cart__shipping">
+            {%- if cart.total_price >= threshold -%}
+              {{ 'cart.free_shipping_reached' | t }}
+            {%- else -%}
+              {%- assign left = threshold | minus: cart.total_price | money -%}
+              {{ 'cart.free_shipping_left' | t: amount: left }}
+            {%- endif -%}
+          </p>
+        {%- endif -%}
+        <dl class="cart__totals">
+          <div><dt>{{ 'cart.subtotal' | t }}</dt><dd class="price">{{ cart.total_price | money }}</dd></div>
+        </dl>
         <p class="small muted">{{ 'cart.note' | t }}</p>
-        <p class="price">{{ 'cart.subtotal' | t }}: {{ cart.total_price | money }}</p>
-        <button type="submit" name="update" class="btn btn--outline">{{ 'cart.update' | t }}</button>
-        <button type="submit" name="checkout" class="btn btn--primary">{{ 'cart.checkout' | t }}</button>
-      </div>
+        <button type="submit" name="checkout" class="btn btn--primary btn--full">{{ 'cart.checkout' | t }}</button>
+        <button type="submit" name="update" class="btn btn--outline btn--full">{{ 'cart.update' | t }}</button>
+        {%- if section.settings.policy_note != blank -%}
+          <p class="small muted">{% render 'copy', text: section.settings.policy_note %}</p>
+        {%- endif -%}
+      </aside>
     </form>
   {%- endif -%}
 </section>
 
 {% schema %}
-{ "name": "Cart" }
+{
+  "name": "Cart",
+  "settings": [
+    { "type": "number", "id": "free_shipping", "label": "Free shipping from (dollars)", "default": 200, "info": "Set to 0 to hide the free shipping line." },
+    { "type": "textarea", "id": "policy_note", "label": "Small print under the buttons", "default": "All sales are final. See the refund policy." }
+  ]
+}
 {% endschema %}

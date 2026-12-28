@@ -1,0 +1,36 @@
+{%- comment -%}
+  Gift card page: what a customer sees when they open a gift card link. It has no header or footer.
+  The shop does not sell gift cards today. This is here so they work if they are switched on.
+{%- endcomment -%}
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ 'gift_card.title' | t: shop: shop.name }}</title>
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body class="site-bare template-gift-card">
+    <main id="main" class="gateway password">
+      <a class="header__logo" href="{{ shop.url }}">{{ settings.logo_text | default: shop.name | escape }}</a>
+      <div class="password__card tone-white">
+        <p class="label muted">{{ 'gift_card.label' | t }}</p>
+        <h1 class="h2">{{ gift_card.balance | money }}</h1>
+        {%- if gift_card.balance != gift_card.initial_value -%}
+          <p class="muted">{{ 'gift_card.initial' | t }}: {{ gift_card.initial_value | money }}</p>
+        {%- endif -%}
+        {%- if gift_card.expired -%}
+          <p class="strong">{{ 'gift_card.expired' | t }}</p>
+        {%- elsif gift_card.expires_on -%}
+          <p class="muted">{{ 'gift_card.expires' | t }}: {{ gift_card.expires_on | date: '%B %e, %Y' }}</p>
+        {%- endif -%}
+        <p class="gift-code">{{ gift_card.code | format_code }}</p>
+        <p class="small muted">{{ 'gift_card.how' | t }}</p>
+        <a class="btn btn--primary" href="{{ shop.url }}">{{ 'gift_card.shop' | t }}</a>
+      </div>
+    </main>
+  </body>
+</html>

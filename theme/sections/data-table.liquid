@@ -1,0 +1,57 @@
+{%- comment -%}
+  A simple table: heading, column names, and one block per row.
+  Column names and cells are typed one per line. The first cell of a row is its name.
+  On phones each row becomes a small stacked card.
+  Used for pharmacy order numbers and pharmacy lists.
+{%- endcomment -%}
+{%- assign columns = section.settings.columns | newline_to_br | split: '<br />' -%}
+<section class="section wrap"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
+  <div class="section-head">
+    <h2 class="h3">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.note != blank -%}
+      <p class="section-head__note small">{% render 'copy', text: section.settings.note %}</p>
+    {%- endif -%}
+  </div>
+  <table class="dose-table dose-table--plain">
+    <thead>
+      <tr>
+        {%- for column in columns -%}
+          <th scope="col">{{ column | strip | escape }}</th>
+        {%- endfor -%}
+      </tr>
+    </thead>
+    <tbody>
+      {%- for block in section.blocks -%}
+        {%- assign cells = block.settings.cells | newline_to_br | split: '<br />' -%}
+        <tr {{ block.shopify_attributes }}>
+          {%- for cell in cells -%}
+            {%- assign text = cell | strip -%}
+            {%- if forloop.first -%}
+              <th scope="row">{% render 'copy', text: text %}</th>
+            {%- else -%}
+              <td data-label="{{ columns[forloop.index0] | strip | escape }}">{% render 'copy', text: text %}</td>
+            {%- endif -%}
+          {%- endfor -%}
+        </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+</section>
+
+{% schema %}
+{
+  "name": "Table",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for jump links" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Table heading" },
+    { "type": "textarea", "id": "note", "label": "Short note beside the heading" },
+    { "type": "textarea", "id": "columns", "label": "Column names (one per line)", "default": "Product\nOrder number" }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Row", "settings": [
+      { "type": "textarea", "id": "cells", "label": "Cells (one per line, same order as the columns)", "default": "Name\nValue" }
+    ] }
+  ],
+  "presets": [{ "name": "Table", "blocks": [{ "type": "row" }] }]
+}
+{% endschema %}
