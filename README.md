@@ -164,7 +164,7 @@ Create these in Settings > Custom data > Products. Namespace is `custom`. All ar
 | `audience` | Single line text | `adults` or `children` | Filter buttons on Shop all |
 | `card_tag` | Single line text | `3 boxes · save 5%` | Small tag on the card picture |
 | `card_description` | Single line text | `One capsule a day.` | Card text |
-| `facts` | List of single line text | `30 capsules`, `Vegan` | Small chips on the card |
+| `facts` | List of single line text | `30 capsules`, `Vegan` | One quiet line on the card, with a dot between each fact |
 | `price_note` | Single line text | `Price for two packages` | Under the price |
 | `intro` | Multi-line text | | Product page, under the title |
 | `highlights` | List of single line text | | Product page bullets |
@@ -275,6 +275,7 @@ Notes:
 - Layers are plain frames and text. No auto layout, styles, variables or components.
 - 26 page types are in Figma, each at 1440 and 390 wide. The first nine: Home, Shop all, Product, Science, Where to buy, Professionals, Welcome, Blog, Article. Added after: FAQ, Contact, Quiz, Subscribe & Save, Iron deficiency 101, Clinical evidence, Use cases, Case studies, Pharmacy ordering, Wholesale, About, Cart, Search, Page not found, Collections list, Password, Policy.
 - One frame stands for each template. "About" covers both About pages and "Policy" covers all the policy pages. The gift card page is not in Figma.
+- The product card changed after the Figma frames were made. It is now one white card: the photo sits in a pink 4:3 tile, and the facts are one line of text instead of pills. Frames with product cards still show the old card.
 - The header changed after the Figma frames were made (top row with text tabs, taller main bar, round menu button on phones). The desktop Home frame has the designer's own draft of it. All other frames still show the old header.
 - The first nine frames were made before the footer details and the Where to buy pharmacy list changed. In those nine, the footer address, email and legal links, and the pharmacy list, are older than the site. The theme is correct.
 - Long text pages can be a few pixels taller in Figma than in the browser, because Figma rounds line heights to whole pixels.

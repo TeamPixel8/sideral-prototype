@@ -229,17 +229,19 @@ body.menu-open { overflow: hidden; }
 .card-grid { display: grid; gap: var(--gap); }
 @media (min-width: 750px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.card-product { display: flex; flex-direction: column; background: var(--blush); border-radius: var(--r-xl); overflow: hidden; }
-.card-product__media { position: relative; display: grid; place-items: center; height: 290px; overflow: hidden; }
-.card-product__media img { position: relative; width: 86%; max-height: 92%; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(59, 10, 18, .2)); transition: transform .3s ease; }
-.card-product:hover .card-product__media img { transform: scale(1.04); }
-.card-product__tag { position: absolute; top: 16px; left: 16px; }
-.card-product__body { flex: 1; display: flex; flex-direction: column; gap: 12px; margin: 0 8px 8px; padding: 24px; background: var(--white); border-radius: var(--r-lg); }
+/* One white card. The photo sits in a pink 4:3 tile that scales with the card, so the pack is never cut off. */
+.card-product { display: flex; flex-direction: column; padding: 8px; background: var(--white); border-radius: var(--r-lg); }
+.card-product__media { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; background: var(--blush); border-radius: 20px; }
+.card-product__media img { position: relative; width: 100%; height: 100%; object-fit: contain; }
+.card-product__tag { position: absolute; top: 12px; left: 12px; }
+.card-product__body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 20px 16px 16px; }
+/* Short facts on one quiet line, with a dot between them */
+.card-product__facts { display: flex; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+.card-product__facts li + li::before { content: "·"; margin: 0 8px; }
 .card-product__title a::after { content: ""; position: absolute; }
-.card-product__buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 8px; }
+.card-product__buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px; }
 .price { display: block; font-size: 24px; font-weight: 600; line-height: 1.17; }
 .price-note { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
-@media (min-width: 1100px) { .card-product__media { height: 320px; } }
 .rating { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
 .rating__stars { color: var(--red); font-size: 15px; letter-spacing: 1px; font-family: system-ui, sans-serif; }
 
@@ -460,8 +462,8 @@ dl, dd { margin: 0; }
 .card-product { position: relative; }
 .card-product__title a::after { inset: 0; }
 .card-product__buy form { position: relative; z-index: 1; }
-/* Pack shots come with empty space around them, so they are scaled up inside the card */
-.card-product__media img { width: 100%; height: 100%; max-height: none; object-fit: contain; scale: 1.2; filter: none; }
+/* Pack shots come with empty space around them, so they are scaled up a little inside the tile */
+.card-product__media img { scale: 1.14; }
 
 /* Product page */
 .stats { grid-column: 1 / -1; }

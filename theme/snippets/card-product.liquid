@@ -1,5 +1,6 @@
 {%- comment -%}
-  Product card. Used on the home page, the collection page and the product page.
+  Product card. Used on the home page, the collection page, search results and the product page.
+  One white card: photo in a pink 4:3 tile, then name, one line of text, short facts, price and button.
   Reads these product metafields (namespace "custom"): short_title, audience,
   card_tag, card_description, facts, price_note. All are optional.
   Usage: {% render 'card-product', product: product %}
@@ -25,9 +26,9 @@
       <p class="small muted">{% render 'copy', text: info.card_description.value %}</p>
     {%- endif -%}
     {%- if info.facts.value != blank -%}
-      <ul class="chip-list">
+      <ul class="card-product__facts">
         {%- for fact in info.facts.value -%}
-          <li class="chip chip--cream">{{ fact | escape }}</li>
+          <li>{{ fact | escape }}</li>
         {%- endfor -%}
       </ul>
     {%- endif -%}
