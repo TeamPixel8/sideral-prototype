@@ -140,6 +140,20 @@ Create these menus in Shopify admin (Content > Menus). The handles must match.
 
 A menu link can jump to a section of a page: add `#` and the section name, for example `/pages/professionals#clinical-evidence`. Each section has a "Section name for links" setting.
 
+In `main-menu`, Shop and Science have second-level links. In the preview, Science holds "How Sucrosomial® iron works" and "Iron deficiency 101". These two are a suggestion and can be changed in the menu.
+
+### The header (`sections/header.liquid`)
+
+| Part | Desktop (1100px and up) | Phones and tablets |
+| --- | --- | --- |
+| Announcement bar | Shown | Shown |
+| Top row | "Find a store" link on the left. For You / For Professionals text tabs on the right. The current tab is red with a thin line under it | Hidden. The two tabs are inside the menu |
+| Main bar (white pill, 80px tall on desktop) | Logo, menu with drop-downs, Account, Cart | Logo, Cart, round button with three lines. It opens the full-screen menu. The menu closes with a round button with a cross |
+
+- The "Find a store" text, link and pin icon are settings on the Header section ("Top row").
+- The two round buttons have no visible text. Their names for screen readers come from `general.menu` and `general.close` in `locales/en.default.json`.
+- The professional pages use the same section. There the main bar has no Account or Cart.
+
 ### 2. Product metafields
 
 Create these in Settings > Custom data > Products. Namespace is `custom`. All are optional: if one is empty, that part of the page is hidden.
@@ -261,6 +275,7 @@ Notes:
 - Layers are plain frames and text. No auto layout, styles, variables or components.
 - 26 page types are in Figma, each at 1440 and 390 wide. The first nine: Home, Shop all, Product, Science, Where to buy, Professionals, Welcome, Blog, Article. Added after: FAQ, Contact, Quiz, Subscribe & Save, Iron deficiency 101, Clinical evidence, Use cases, Case studies, Pharmacy ordering, Wholesale, About, Cart, Search, Page not found, Collections list, Password, Policy.
 - One frame stands for each template. "About" covers both About pages and "Policy" covers all the policy pages. The gift card page is not in Figma.
+- The header changed after the Figma frames were made (top row with text tabs, taller main bar, round menu button on phones). The desktop Home frame has the designer's own draft of it. All other frames still show the old header.
 - The first nine frames were made before the footer details and the Where to buy pharmacy list changed. In those nine, the footer address, email and legal links, and the pharmacy list, are older than the site. The theme is correct.
 - Long text pages can be a few pixels taller in Figma than in the browser, because Figma rounds line heights to whole pixels.
 

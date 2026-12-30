@@ -112,7 +112,7 @@
     menu.hidden = !open;
     document.body.classList.toggle('menu-open', open);
     /* While the menu is open, the page behind it cannot be reached by keyboard or screen reader */
-    document.querySelectorAll('main, .header-anchor, footer, .announcement').forEach(function (el) { el.inert = open; });
+    document.querySelectorAll('main, .header-anchor, .topbar, footer, .announcement').forEach(function (el) { el.inert = open; });
     var focusTarget = open ? menu.querySelector('[data-menu-close]') : document.querySelector('[data-menu-open]');
     if (focusTarget) focusTarget.focus();
   }

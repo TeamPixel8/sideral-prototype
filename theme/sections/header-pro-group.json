@@ -7,7 +7,10 @@
       "settings": {
         "menu": "pro-menu",
         "show_audience_switch": true,
-        "professional": true
+        "professional": true,
+        "top_link_label": "Find a store",
+        "top_link": "/pages/where-to-buy",
+        "top_link_pin": true
       }
     }
   },

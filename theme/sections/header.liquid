@@ -1,7 +1,11 @@
 {%- comment -%}
-  Header. It floats over the top of the first section on every page.
-  Desktop (1100px and up): logo, menu with drop-downs, audience switch, account, cart.
-  Phones and tablets: logo, cart, Menu button that opens a full-screen menu.
+  Header. Two parts.
+  1. Top row (desktop only, 1100px and up): one small link on the left ("Find a store")
+     and the For You / For Professionals text tabs on the right. It sits on the page background.
+  2. Main bar (white pill): it floats over the top of the first section on every page.
+     Desktop: logo, menu with drop-downs, account, cart.
+     Phones and tablets: logo, cart, round menu button (three lines) that opens a full-screen menu.
+     On phones the For You / For Professionals tabs are inside that menu.
   Not built yet: search, sticky header on scroll, EN / FR switch.
   The professional pages use this same section with "This is the professional site" ticked
   (see sections/header-pro-group.json): it adds the small "Pro" label and hides Account and Cart.
@@ -23,6 +27,22 @@
     </div>
   {%- endif -%}
 {%- endcapture -%}
+
+{%- if section.settings.show_audience_switch or section.settings.top_link_label != blank -%}
+  <div class="topbar">
+    <div class="topbar__inner">
+      {%- if section.settings.top_link_label != blank -%}
+        <a class="topbar__link" href="{{ section.settings.top_link | default: '#' }}">
+          {%- if section.settings.top_link_pin -%}
+            <svg class="topbar__pin" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 14.5S3 10.2 3 6.5a5 5 0 0 1 10 0c0 3.7-5 8-5 8Z"/><circle cx="8" cy="6.5" r="1.8"/></svg>
+          {%- endif -%}
+          {{- section.settings.top_link_label | escape -}}
+        </a>
+      {%- endif -%}
+      {{ audience }}
+    </div>
+  </div>
+{%- endif -%}
 
 <div class="header-anchor">
   <div class="header-wrap">
@@ -48,19 +68,20 @@
         {%- endfor -%}
       </nav>
 
-      <div class="header__utility">
-        {{ audience }}
-        {%- unless section.settings.professional -%}
+      {%- unless section.settings.professional -%}
+        <div class="header__utility">
           <a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a>
           <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
-        {%- endunless -%}
-      </div>
+        </div>
+      {%- endunless -%}
 
       <div class="header__mobile">
         {%- unless section.settings.professional -%}
           <a class="header__cart" href="{{ routes.cart_url }}">{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
         {%- endunless -%}
-        <button type="button" class="header__menu-btn" data-menu-open aria-haspopup="dialog">{{ 'general.menu' | t }}</button>
+        <button type="button" class="icon-btn" data-menu-open aria-haspopup="dialog" aria-label="{{ 'general.menu' | t }}">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/></svg>
+        </button>
       </div>
     </header>
   </div>
@@ -69,7 +90,9 @@
 <div class="menu" data-menu role="dialog" aria-modal="true" aria-label="{{ 'general.main_menu' | t }}" hidden>
   <div class="menu__top">
     <a class="header__logo" href="{{ home_url }}">{{ logo }}</a>
-    <button type="button" class="menu__close" data-menu-close>{{ 'general.close' | t }}</button>
+    <button type="button" class="icon-btn" data-menu-close aria-label="{{ 'general.close' | t }}">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15"/></svg>
+    </button>
   </div>
   {{ audience }}
   <ul class="menu__links">
@@ -99,8 +122,12 @@
   "name": "Header",
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Second-level links show as a drop-down." },
-    { "type": "checkbox", "id": "show_audience_switch", "label": "Show the For you / For professionals switch", "default": true },
-    { "type": "checkbox", "id": "professional", "label": "This is the professional site", "info": "Adds the Pro label, marks For professionals as the current choice, and hides Account and Cart.", "default": false }
+    { "type": "checkbox", "id": "show_audience_switch", "label": "Show the For You / For Professionals tabs", "info": "Desktop: in the top row. Phones: inside the menu.", "default": true },
+    { "type": "checkbox", "id": "professional", "label": "This is the professional site", "info": "Adds the Pro label, marks For Professionals as the current tab, and hides Account and Cart.", "default": false },
+    { "type": "header", "content": "Top row (desktop)" },
+    { "type": "text", "id": "top_link_label", "label": "Link text", "default": "Find a store" },
+    { "type": "url", "id": "top_link", "label": "Link" },
+    { "type": "checkbox", "id": "top_link_pin", "label": "Show the map pin icon", "default": true }
   ]
 }
 {% endschema %}

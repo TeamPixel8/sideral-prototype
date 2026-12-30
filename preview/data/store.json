@@ -104,7 +104,18 @@
         {
           "title": "Science",
           "url": "/pages/science",
-          "links": []
+          "links": [
+            {
+              "title": "How Sucrosomial® iron works",
+              "url": "/pages/science",
+              "links": []
+            },
+            {
+              "title": "Iron deficiency 101",
+              "url": "/pages/iron-deficiency-101",
+              "links": []
+            }
+          ]
         },
         {
           "title": "Learn",
@@ -112,7 +123,7 @@
           "links": []
         },
         {
-          "title": "Where to buy",
+          "title": "Where to Buy",
           "url": "/pages/where-to-buy",
           "links": []
         }
