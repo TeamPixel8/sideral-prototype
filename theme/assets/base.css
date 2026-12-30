@@ -1008,7 +1008,7 @@ body.search-open { overflow: hidden; }
 .pro-top { display: grid; gap: 32px; }
 .pro-top__copy { display: grid; gap: 16px; justify-items: start; align-content: end; }
 .page-hero .pro-top__copy > * { margin: 0; }
-.pro-top__copy .h2 { max-width: 16ch; }
+.pro-top__copy .h2 { max-width: 8.4em; }
 .pro-top__copy .lead { max-width: 480px; color: var(--on-dark); }
 .pro-jump { align-self: end; border-top: 1px solid rgba(255, 255, 255, .28); }
 .pro-jump li { border-bottom: 1px solid rgba(255, 255, 255, .28); }
