@@ -1,17 +1,46 @@
-{%- comment -%} Page not found: a short message, a way back, and the products. {%- endcomment -%}
+{%- comment -%} Page not found: a short message, a search box, two ways back, and a few products. {%- endcomment -%}
 <section class="page-hero">
   <div class="page-hero__panel tone-blush">
     {% render 'halo' %}
     <p class="label">{{ 'not_found.label' | t }}</p>
     <h1 class="h1">{{ 'not_found.title' | t }}</h1>
     <p class="lead">{{ 'not_found.text' | t }}</p>
+    <form class="field-pill search-form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="search-q-{{ section.id }}">{{ 'search.label' | t }}</label>
+      <input id="search-q-{{ section.id }}" type="search" name="q" placeholder="{{ 'search.placeholder' | t }}">
+      <button type="submit" class="btn btn--primary btn--sm">{{ 'search.button' | t }}</button>
+    </form>
     <div class="page-hero__actions">
-      <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ 'not_found.button' | t }}</a>
+      <a class="btn btn--outline" href="{{ routes.all_products_collection_url }}">{{ 'not_found.button' | t }}</a>
       <a class="btn btn--outline" href="{{ routes.root_url }}">{{ 'not_found.home' | t }}</a>
     </div>
   </div>
 </section>
 
+{%- assign picks = section.settings.collection.products | default: collections.all.products -%}
+{%- if section.settings.show_products and picks.size > 0 -%}
+  <section class="section wrap">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-head">
+        <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+        <a class="link" href="{{ routes.all_products_collection_url }}">{{ 'locator.all_products' | t }} {% render 'arrow' %}</a>
+      </div>
+    {%- endif -%}
+    <div class="card-grid">
+      {%- for product in picks limit: 3 -%}
+        {% render 'card-product', product: product %}
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
 {% schema %}
-{ "name": "Page not found" }
+{
+  "name": "Page not found",
+  "settings": [
+    { "type": "checkbox", "id": "show_products", "label": "Show three products under the message", "default": true },
+    { "type": "text", "id": "heading", "label": "Heading above the products", "default": "The SiderAL® range." },
+    { "type": "collection", "id": "collection", "label": "Products from", "info": "Leave empty to use all products. The first three show." }
+  ]
+}
 {% endschema %}

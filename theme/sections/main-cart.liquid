@@ -66,6 +66,10 @@
         <p class="small muted">{{ 'cart.note' | t }}</p>
         <button type="submit" name="checkout" class="btn btn--primary btn--full">{{ 'cart.checkout' | t }}</button>
         <button type="submit" name="update" class="btn btn--outline btn--full">{{ 'cart.update' | t }}</button>
+        {%- comment -%} Shopify's quick checkout buttons (Shop Pay and the wallets switched on in Settings > Payments). {%- endcomment -%}
+        {%- if additional_checkout_buttons and section.settings.show_express -%}
+          <div class="cart__express">{{ content_for_additional_checkout_buttons }}</div>
+        {%- endif -%}
         {%- if section.settings.policy_note != blank -%}
           <p class="small muted">{% render 'copy', text: section.settings.policy_note %}</p>
         {%- endif -%}
@@ -79,6 +83,7 @@
   "name": "Cart",
   "settings": [
     { "type": "number", "id": "free_shipping", "label": "Free shipping from (dollars)", "default": 200, "info": "Set to 0 to hide the free shipping line." },
+    { "type": "checkbox", "id": "show_express", "label": "Show Shopify's quick checkout buttons (Shop Pay)", "default": true },
     { "type": "textarea", "id": "policy_note", "label": "Small print under the buttons", "default": "All sales are final. See the refund policy." }
   ]
 }

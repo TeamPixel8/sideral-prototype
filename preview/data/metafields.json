@@ -3,6 +3,7 @@
    Text in [square brackets] is copy that still has to come from the client. */
 {
   "sideral®-forte-int-full-pack-of-30-capsules": {
+    "leaflet": { "url": "https://sideraliron.ca/wp-content/uploads/2020/11/SIDERAL-FORTE-INT-30cps_Leaflet_Sigma-copy.pdf" },
     "_first_image": "SiderAL_Forte_Int_25_ENG-Front.",
     "_hide_images": ["Screenshot"],
     "short_title": "Forte INT.",
@@ -49,6 +50,7 @@
     "pack_sibling": "sideral®-forte-int-full-pack-of-30-capsules"
   },
   "sideral®-folic-full-pack-of-30-sachets": {
+    "leaflet": { "url": "https://sideraliron.ca/wp-content/uploads/2020/11/SiderAL-Folic_Leaflet_Sigma.pdf" },
     "_first_image": "SiderAL_Folico_30mg_-_AW_2025_CAN-Front.",
     "_hide_images": ["Screenshot"],
     "short_title": "Folic",
@@ -99,6 +101,8 @@
     "pack_sibling": "sideral®-folic-full-pack-of-30-sachets"
   },
   "sideral®-gocce-p-pediatric-drop-formulation-4-5g": {
+    "leaflet": { "url": "https://sideraliron.ca/wp-content/uploads/2020/11/SiderAL-GOCCE-P_Leaflet_Sigma.pdf" },
+    "prescribing_info": { "url": "https://sideraliron.ca/files/SiderAL-RX-GOCCEP.pdf" },
     "_first_image": "SiderAL_Gocce_P_-_AW_25-_CAN-Front.",
     "_hide_images": ["Screenshot_2026-03", "Screenshot_2026-04"],
     "short_title": "Gocce P",

@@ -1,0 +1,57 @@
+{%- comment -%}
+  Search suggestions while typing. This section is never placed on a page.
+  The script asks Shopify for it (Section Rendering API, section_id=predictive-search)
+  and puts the result under the search box in the header.
+{%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- liquid
+    assign found_products = predictive_search.resources.products
+    assign found_pages = predictive_search.resources.pages
+    assign found_articles = predictive_search.resources.articles
+    assign total = found_products.size | plus: found_pages.size | plus: found_articles.size
+  -%}
+  {%- if total == 0 -%}
+    <p class="suggest__none small muted">{{ 'search.none' | t: terms: predictive_search.terms }}</p>
+  {%- else -%}
+    {%- if found_products.size > 0 -%}
+      <div class="suggest__group">
+        <h3 class="label muted">{{ 'search.products' | t }}</h3>
+        <ul>
+          {%- for product in found_products -%}
+            <li class="suggest__item">
+              <a class="suggest__product" href="{{ product.url }}">
+                <span class="suggest__thumb">
+                  {%- if product.featured_image -%}
+                    <img src="{{ product.featured_image | image_url: width: 160 }}" alt="" width="64" height="64" loading="lazy">
+                  {%- endif -%}
+                </span>
+                <span class="suggest__title">
+                  <span class="strong">{{ product.metafields.custom.short_title.value | default: product.title | escape }}</span>
+                  {%- if product.metafields.custom.pack_label.value != blank -%}
+                    <span class="small muted">{{ product.metafields.custom.pack_label.value | escape }}</span>
+                  {%- endif -%}
+                </span>
+                <span class="price">{{ product.price | money }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    {%- assign other_count = found_pages.size | plus: found_articles.size -%}
+    {%- if other_count > 0 -%}
+      <div class="suggest__group">
+        <h3 class="label muted">{{ 'search.pages_articles' | t }}</h3>
+        <ul>
+          {%- for item in found_pages -%}
+            <li class="suggest__item"><a class="suggest__link" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+          {%- endfor -%}
+          {%- for item in found_articles -%}
+            <li class="suggest__item"><a class="suggest__link" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+    <p class="suggest__all"><a class="link" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}">{{ 'search.see_all' | t: terms: predictive_search.terms }} {% render 'arrow' %}</a></p>
+  {%- endif -%}
+{%- endif -%}

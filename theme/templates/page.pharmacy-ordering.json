@@ -19,19 +19,19 @@
         "r1": {
           "type": "row",
           "settings": {
-            "cells": "Forte INT.\n203597\n041314\n21734938"
+            "cells": "Forte INT.\n203597\n041314\n21734938\n000294"
           }
         },
         "r2": {
           "type": "row",
           "settings": {
-            "cells": "Folic\n203595\n041315\n21734935"
+            "cells": "Folic\n203595\n041315\n21734935\n000295"
           }
         },
         "r3": {
           "type": "row",
           "settings": {
-            "cells": "Gocce P\n203598\n041316\n[Not listed on the current site]"
+            "cells": "Gocce P\n203598\n041316\n[Not listed on the current site]\n[Not listed on the current site]"
           }
         }
       },
@@ -44,7 +44,7 @@
         "anchor": "order-numbers",
         "heading": "Order numbers.",
         "note": "Copied from sideraliron.ca. Sigma to confirm before launch.",
-        "columns": "Product\nMcKesson #\nLPG Logistics #\nShoppers Drug Mart article #"
+        "columns": "Product\nMcKesson #\nLPG Logistics #\nShoppers Drug Mart article #\nImperial #"
       }
     },
     "pharmacies": {

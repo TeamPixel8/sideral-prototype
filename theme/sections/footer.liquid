@@ -39,6 +39,20 @@
       {%- endfor -%}
     </div>
 
+    {%- comment -%} Social links come from Theme settings > Social. A link that is left empty does not show. {%- endcomment -%}
+    {%- capture social -%}
+      {%- if settings.social_instagram_link != blank -%}<li><a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> {{ 'accessibility.new_tab' | t }}</span></a></li>{%- endif -%}
+      {%- if settings.social_linkedin_link != blank -%}<li><a href="{{ settings.social_linkedin_link }}" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> {{ 'accessibility.new_tab' | t }}</span></a></li>{%- endif -%}
+      {%- if settings.social_youtube_link != blank -%}<li><a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener">YouTube<span class="visually-hidden"> {{ 'accessibility.new_tab' | t }}</span></a></li>{%- endif -%}
+      {%- if settings.social_facebook_link != blank -%}<li><a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener">Facebook<span class="visually-hidden"> {{ 'accessibility.new_tab' | t }}</span></a></li>{%- endif -%}
+    {%- endcapture -%}
+    {%- if social != blank -%}
+      <div class="footer__social">
+        <h3 class="label footer__col-title">{{ 'general.follow' | t }}</h3>
+        <ul>{{ social }}</ul>
+      </div>
+    {%- endif -%}
+
     <div class="footer__legal">
       <p>{{ section.settings.credit | escape }}</p>
       <p>

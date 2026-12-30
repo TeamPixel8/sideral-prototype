@@ -115,6 +115,11 @@
   </div>
 </article>
 
+{%- comment -%} Article details for Google. Shopify writes it. {%- endcomment -%}
+<script type="application/ld+json">
+  {{ article | structured_data }}
+</script>
+
 {% schema %}
 {
   "name": "Article",

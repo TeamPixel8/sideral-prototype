@@ -54,7 +54,7 @@ The site sends a "noindex" header, so search engines do not list the prototype.
 | Any other page | `templates/page.json` | Built. Title and text in one column |
 | Cart | `templates/cart.json` | Built. Item list, order summary, free shipping line |
 | Search | `templates/search.json` | Built |
-| Page not found | `templates/404.json` | Built |
+| Page not found | `templates/404.json` | Built. Message, search box, two buttons, three products |
 | Collections list | `templates/list-collections.json` | Built |
 | Password page | `templates/password.json` with `layout/password.liquid` | Built. Shown while the store is locked |
 | Gift card | `templates/gift_card.liquid` | Built, plain. The shop does not sell gift cards today |
@@ -113,7 +113,6 @@ Create one blog with the handle `learn`.
 - Scroll animation on "One sucrosome, three stops". It is three still cards for now.
 - Cart drawer. Add to cart shows a short message and updates the cart count.
 - The full list of reviews on the product page. The "Customer stories" section is built and has a slot for a reviews app. See "Customer stories" below.
-- A search box in the header. The search page works; the only link to it is in the footer.
 - Sticky header, sticky buy bar on phones, French.
 - Customer account pages. The shop uses Shopify's own hosted account pages, which need no theme files.
 - Moving the 17 blog posts from sideraliron.ca into the Shopify blog, and redirects from the old addresses.
@@ -165,11 +164,18 @@ In `main-menu`, Shop and Science have second-level links. In the preview, Scienc
 | --- | --- | --- |
 | Announcement bar | Shown | Shown |
 | Top row | "Find a store" link on the left. For You / For Professionals text tabs on the right. The current tab is red with a thin line under it | Hidden. The two tabs are inside the menu |
-| Main bar (white pill, 80px tall on desktop) | Logo, menu with drop-downs, Account, Cart | Logo, Cart, round button with three lines. It opens the full-screen menu. The menu closes with a round button with a cross |
+| Main bar (white pill, 80px tall on desktop) | Logo, menu with drop-downs, Search, Account, Cart | Logo, Cart, round button with three lines. It opens the full-screen menu. The menu closes with a round button with a cross |
 
 - The "Find a store" text, link and pin icon are settings on the Header section ("Top row").
 - The two round buttons have no visible text. Their names for screen readers come from `general.menu` and `general.close` in `locales/en.default.json`.
-- The professional pages use the same section. There the main bar has no Account or Cart.
+- The professional pages use the same section. There the main bar has no Search, Account or Cart.
+
+**Search.** On desktop, "Search" in the main bar opens a panel with a search box. On phones the search box is at the top of the menu. Both show suggestions while you type: products first (picture, name, pack size, price), then pages and articles, then a link to all results.
+
+- The suggestions are `sections/predictive-search.liquid`. The script in `assets/theme.js` asks Shopify for that section and shows what comes back. It waits 250 ms after the last key and needs at least 2 letters.
+- If the request fails, nothing shows and pressing Enter still opens the search page. Without JavaScript, "Search" is a plain link to the search page.
+- Esc, the round close button and a click outside the panel all close it. Focus goes back to "Search".
+- In the preview the suggestions are the real section, filtered in the browser. **On a real store this still has to be tested once**, because only Shopify can answer the request.
 
 ### 2. Product metafields
 
@@ -188,12 +194,16 @@ Create these in Settings > Custom data > Products. Namespace is `custom`. All ar
 | `pack_label` | Single line text | `1 box · 30 capsules` | "How many" buttons |
 | `pack_sibling` | Product reference | the three-box product | Second "How many" button |
 | `npn` | Single line text | `80134960` | Line under Add to cart |
+| `leaflet` | File | the patient leaflet PDF | "Download the leaflet (PDF)" link under Add to cart |
+| `prescribing_info` | File | the prescribing information PDF | "Prescribing information (PDF)" link. Gocce P only today |
 | `stats` | JSON | see below | Four number tiles |
 | `dosing` | JSON | see below | "How to take it" panel |
 
 The values used in the prototype are in `preview/data/metafields.json`. Copy them from there.
 
-One box and three boxes are separate products on the live shop. Link each pair with `pack_sibling`. A three-box product with no `stats` or `dosing` of its own shows the ones from its single box.
+One box and three boxes are separate products on the live shop. Link each pair with `pack_sibling`. A three-box product with no `stats`, `dosing`, `leaflet` or `prescribing_info` of its own shows the ones from its single box.
+
+**The PDFs.** Today the three leaflets are on sideraliron.ca and the Gocce P prescribing information is at `sideraliron.ca/files/`. The preview links to them there. Before that site is switched off, upload the four files in Shopify admin (Content > Files) and pick them in the metafields.
 
 ```json
 "stats": [{ "value": "30 mg", "label": "elemental iron per capsule" }]
@@ -235,9 +245,23 @@ The card and the product page use the first picture of each product. Put a pack 
 
 In the theme editor, under Theme settings: upload the logo, and set the links for the quiz page, the Where to buy page and the professionals site.
 
+Under Theme settings > Social: the Instagram, LinkedIn, YouTube and Facebook links. They show in the footer ("Follow SiderAL®") and are given to Google. An empty link does not show. The three links on the live shop are already filled in.
+
 In the Hero video section on the home page: upload the video. Keep it short and silent (10 to 15 seconds, 1600 px wide, under 3 MB), with the person on the right so the text stays readable.
 
-### 6. Apps and custom work
+### 6. Things Shopify writes for us
+
+| What | Where | Note |
+| --- | --- | --- |
+| Quick-buy button (Shop Pay, or "Buy it now") | Product page, under Add to cart | `{{ form \| payment_button }}`. Switch it off in the Product section settings. The preview shows a plain "Buy it now" stand-in |
+| Shop Pay Installments line | Product page, under the buttons | `{{ form \| payment_terms }}`. Shopify shows it only when Installments is on for the store. The preview shows a yellow placeholder |
+| Quick checkout buttons | Cart, under Update cart | `content_for_additional_checkout_buttons`. Switch off in the Cart section settings |
+| Link-preview tags and shop details for Google | Every page, in `snippets/meta-tags.liquid` | Title, text and picture for shared links. The picture is the product or article picture. For other pages set one in Online Store > Preferences > Social sharing image |
+| Product and article details for Google | Product and article pages | `structured_data` filter: name, price, availability |
+
+The shape and height of Shopify's buttons are set at the end of `assets/base.css` ("Quick-buy buttons"). Their colours are Shopify's.
+
+### 7. Apps and custom work
 
 | Feature | Needs | Notes |
 | --- | --- | --- |

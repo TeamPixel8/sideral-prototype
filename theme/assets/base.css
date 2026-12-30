@@ -962,3 +962,37 @@ a.filter { display: inline-flex; align-items: center; }
   .stories__top--videos .story-videos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .story-feature { padding: 56px; }
 }
+
+/* ---------- Search panel and suggestions ---------- */
+.search-panel { position: fixed; inset: 0; z-index: 60; overflow-y: auto; padding: var(--inset); background: rgba(35, 31, 32, .5); }
+.search-panel__box { max-width: 880px; margin-inline: auto; padding: 16px; background: var(--cream); border-radius: var(--r-lg); }
+.search-panel__top { display: flex; align-items: center; gap: 12px; }
+.search-panel__top form { flex: 1; }
+body.search-open { overflow: hidden; }
+.suggest:empty { display: none; }
+.suggest { display: grid; gap: 20px; padding: 20px 8px 8px; }
+.menu .suggest { padding: 16px 4px 0; }
+.suggest__group { display: grid; gap: 4px; }
+.suggest__product { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 8px; border-radius: 16px; }
+.suggest__title { display: grid; gap: 2px; }
+.suggest__thumb { width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: var(--blush); }
+.suggest__thumb img { width: 100%; height: 100%; object-fit: contain; }
+.suggest__link { display: flex; align-items: center; min-height: 44px; padding: 8px; border-radius: 16px; }
+.suggest__product:hover, .suggest__link:hover { background: var(--white); }
+.suggest__all, .suggest__none { padding: 0 8px; }
+
+/* ---------- Quick-buy buttons (Shopify writes the buttons; these only size and shape them) ---------- */
+.buy__express, .cart__express { --shopify-accelerated-checkout-button-block-size: 54px; --shopify-accelerated-checkout-button-border-radius: 999px; }
+.shopify-payment-button__button--unbranded { width: 100%; min-height: 54px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--white); color: var(--ink); font-weight: 600; font-size: 16.5px; }
+.shopify-payment-button__button--unbranded:hover:not([disabled]) { background: var(--bone); }
+.shopify-payment-button__more-options { margin-top: 8px; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.buy__terms:empty { display: none; }
+.buy__docs { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; }
+.buy__docs a { display: inline-flex; align-items: center; min-height: 32px; }
+
+/* ---------- Footer social links ---------- */
+.footer__social { position: relative; padding-bottom: 32px; }
+.footer__social ul { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.footer__social a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; }
+.footer__social a:hover { text-decoration: underline; text-underline-offset: 4px; }
+

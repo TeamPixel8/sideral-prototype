@@ -12,6 +12,7 @@
     {%- if page_description -%}
       <meta name="description" content="{{ page_description | escape }}">
     {%- endif -%}
+    {% render 'meta-tags' %}
 
     {%- comment -%} Brand fonts are files in /assets. Insignia LT needs a web licence before launch. {%- endcomment -%}
     {{ 'insignia-lt.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}

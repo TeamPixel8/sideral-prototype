@@ -10,16 +10,68 @@
   {
     "name": "Brand",
     "settings": [
-      { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Shown in the header. Use a transparent PNG or SVG." },
-      { "type": "text", "id": "logo_text", "label": "Logo text (used when no logo image is set)", "default": "SiderAL®" }
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Shown in the header. Use a transparent PNG or SVG."
+      },
+      {
+        "type": "text",
+        "id": "logo_text",
+        "label": "Logo text (used when no logo image is set)",
+        "default": "SiderAL®"
+      }
     ]
   },
   {
     "name": "Links",
     "settings": [
-      { "type": "url", "id": "professionals_url", "label": "Healthcare professionals site", "info": "Used by the For you / For professionals switch in the header." },
-      { "type": "url", "id": "quiz_url", "label": "Quiz page" },
-      { "type": "url", "id": "pharmacy_url", "label": "Where to buy page" }
+      {
+        "type": "url",
+        "id": "professionals_url",
+        "label": "Healthcare professionals site",
+        "info": "Used by the For you / For professionals switch in the header."
+      },
+      {
+        "type": "url",
+        "id": "quiz_url",
+        "label": "Quiz page"
+      },
+      {
+        "type": "url",
+        "id": "pharmacy_url",
+        "label": "Where to buy page"
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shown in the footer and given to Google. Leave a link empty to hide it."
+      },
+      {
+        "type": "url",
+        "id": "social_instagram_link",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_linkedin_link",
+        "label": "LinkedIn"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube_link",
+        "label": "YouTube"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook_link",
+        "label": "Facebook"
+      }
     ]
   }
 ]

@@ -132,6 +132,13 @@ engine.registerFilter('stylesheet_tag', (v) => `<link rel="stylesheet" href="${v
 engine.registerFilter('script_tag', (v) => `<script src="${v}"></script>`);
 engine.registerFilter('image_url', (img) => (!img ? '' : typeof img === 'string' ? img : img.src || img.featured_image?.src || ''));
 engine.registerFilter('money', (c) => '$' + (Number(c || 0) / 100).toFixed(2));
+engine.registerFilter('money_without_currency', (c) => (Number(c || 0) / 100).toFixed(2));
+// Shopify writes these itself on a real store. The preview shows a plain stand-in.
+engine.registerFilter('payment_button', () => '<div class="shopify-payment-button"><button type="button" class="shopify-payment-button__button shopify-payment-button__button--unbranded" data-sample-express>Buy it now</button></div>');
+engine.registerFilter('payment_terms', () => '<mark class="todo">[Shop Pay Installments line. Shopify writes it.]</mark>');
+engine.registerFilter('structured_data', (o) => JSON.stringify(o && o.price != null
+  ? { '@context': 'http://schema.org/', '@type': 'Product', name: o.title, url: store.shop.url + o.url, offers: { '@type': 'Offer', price: (o.price / 100).toFixed(2), priceCurrency: store.shop.currency } }
+  : { '@context': 'http://schema.org/', '@type': 'Article', headline: o && o.title }));
 engine.registerFilter('video_tag', (video, ...args) => {
   if (!video) return '';
   const o = kw(args);
@@ -239,12 +246,16 @@ async function renderGroup(name) {
   for (const id of g.order) html += await renderSection(`sections--${name}__${id}`, g.sections[id], name);
   return html;
 }
+const localLinks = (html) => html.replace(/href="(\/[^"#?]*)(#[^"]*)?"/g, (m, url, anchor) => (routeMap[url] ? `href="${routeMap[url]}${anchor || ''}"` : m));
+let suggestJson = 'null'; // search suggestions for the preview, filled in before the pages are built
 async function renderPage(p) {
   page = p;
   p.globals = {
-    shop: store.shop, settings: themeSettings(), cart: { item_count: 0, items: [], total_price: 0 },
-    routes: { root_url: '/', cart_url: '/cart', search_url: '/search', account_url: '/account', all_products_collection_url: '/collections/all' },
-    request: { locale: { iso_code: 'en' }, page_type: p.template.split('.')[0], design_mode: false },
+    shop: store.shop, settings: themeSettings(), cart: { item_count: 0, items: [], total_price: 0, currency: { iso_code: store.shop.currency } },
+    routes: { root_url: '/', cart_url: '/cart', search_url: '/search', predictive_search_url: '/search/suggest', account_url: '/account', all_products_collection_url: '/collections/all' },
+    additional_checkout_buttons: true,
+    content_for_additional_checkout_buttons: '<div class="shopify-payment-button"><button type="button" class="shopify-payment-button__button shopify-payment-button__button--unbranded" data-sample-express>Shop Pay and wallet buttons</button></div>',
+    request: { origin: store.shop.url, locale: { iso_code: 'en' }, page_type: p.template.split('.')[0], design_mode: false },
     template: { name: p.template.split('.')[0], suffix: p.template.split('.')[1] || '' }, page_title: p.title, current_tags: null, page_description: store.shop.description, canonical_url: p.route,
     collections, all_products: products, linklists: store.menus,
     content_for_header: '<!-- content_for_header: Shopify adds its scripts here on a real store -->',
@@ -257,8 +268,8 @@ async function renderPage(p) {
   const layout = splitSchema(read(path.join(THEME, 'layout', (tpl.layout || 'theme') + '.liquid'))).body; // a template can name its own layout
   let html = await engine.parseAndRender(layout, { content_for_layout: content }, { globals: p.globals });
   // Point store URLs at the static preview files. Anything not built stays as-is and the preview script explains it.
-  html = html.replace(/href="(\/[^"#?]*)(#[^"]*)?"/g, (m, url, anchor) => (routeMap[url] ? `href="${routeMap[url]}${anchor || ''}"` : m));
-  return html.replace('</body>', `<script>window.__PREVIEW_PAGES__=${JSON.stringify(Object.fromEntries(pages.map((x) => [x.file, x.hash])))};window.__PREVIEW_CURRENT__=${JSON.stringify(p.file)}</script><script src="preview.js"></script></body>`);
+  html = localLinks(html);
+  return html.replace('</body>', `<script>window.__PREVIEW_SUGGEST__=${suggestJson};window.__PREVIEW_PAGES__=${JSON.stringify(Object.fromEntries(pages.map((x) => [x.file, x.hash])))};window.__PREVIEW_CURRENT__=${JSON.stringify(p.file)}</script><script src="preview.js"></script></body>`);
 }
 
 /* ---------------------------------------------------------------- build */
@@ -267,6 +278,18 @@ fs.mkdirSync(DIST, { recursive: true });
 fs.cpSync(path.join(THEME, 'assets'), path.join(DIST, 'assets'), { recursive: true });
 fs.cpSync(path.join(PREVIEW, 'media'), path.join(DIST, 'media'), { recursive: true });
 fs.copyFileSync(path.join(PREVIEW, 'shell.js'), path.join(DIST, 'preview.js'));
+
+/* Search suggestions: the real section, rendered once with everything in it and once with nothing.
+   The preview script filters the full one by what is typed. */
+{
+  const suggestGlobals = { routes: { search_url: '/search' }, shop: store.shop };
+  const section = splitSchema(read(path.join(THEME, 'sections/predictive-search.liquid'))).body;
+  const run = (resources) => engine.parseAndRender(section, { predictive_search: { performed: true, terms: '__TERM__', resources } }, { globals: suggestGlobals });
+  const pageHits = pages.filter((x) => x.route.startsWith('/pages/') && !['page.gateway'].includes(x.template)).map((x) => ({ title: x.title, url: x.route }));
+  const full = localLinks(await run({ products: ordered, pages: pageHits, articles: blog.articles }));
+  const none = await run({ products: [], pages: [], articles: [] });
+  suggestJson = JSON.stringify({ full, none }).replace(/</g, '\\u003c');
+}
 
 const rendered = {};
 for (const p of pages) {

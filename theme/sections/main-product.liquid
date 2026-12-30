@@ -8,6 +8,8 @@
     pack_label     label for this pack size, for example "1 box · 30 capsules"
     pack_sibling   the other pack size of the same product (a product reference)
     npn            Health Canada licence number
+    leaflet        the patient leaflet (a PDF file)
+    prescribing_info   prescribing information (a PDF file), Gocce P only today
 
   Subscriptions: the "How often" choice appears when the product has a selling plan
   (set up in the Appstle app). Until then, the section can show a sample of it. The sample
@@ -124,6 +126,16 @@
             {%- if product.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
           </button>
         </div>
+        {%- comment -%}
+          Shopify's own second button: Shop Pay for returning Shop customers, "Buy it now" for everyone else.
+          It skips the cart. Switch it off in the section settings. Then the Shop Pay Installments line.
+        {%- endcomment -%}
+        {%- if section.settings.show_express and product.available -%}
+          <div class="buy__express">{{ form | payment_button }}</div>
+        {%- endif -%}
+        {%- if section.settings.show_installments -%}
+          <div class="buy__terms xs muted">{{ form | payment_terms }}</div>
+        {%- endif -%}
       {%- endform -%}
 
       <div class="buy__foot">
@@ -133,6 +145,21 @@
         </p>
         {%- if section.settings.pharmacy_label != blank -%}
           <p class="small" style="margin-top: 8px;"><a class="link" href="{{ settings.pharmacy_url | default: '#' }}">{{ section.settings.pharmacy_label | escape }} {% render 'arrow' %}</a></p>
+        {%- endif -%}
+        {%- comment -%} PDF downloads. A three-box product with no files of its own uses the files of its single box. {%- endcomment -%}
+        {%- liquid
+          assign leaflet = info.leaflet.value | default: sibling.metafields.custom.leaflet.value
+          assign prescribing = info.prescribing_info.value | default: sibling.metafields.custom.prescribing_info.value
+        -%}
+        {%- if leaflet or prescribing -%}
+          <ul class="buy__docs small">
+            {%- if leaflet -%}
+              <li><a class="link" href="{{ leaflet.url }}" target="_blank" rel="noopener">{{ 'products.leaflet' | t }}<span class="visually-hidden"> {{ 'accessibility.new_tab' | t }}</span></a></li>
+            {%- endif -%}
+            {%- if prescribing -%}
+              <li><a class="link" href="{{ prescribing.url }}" target="_blank" rel="noopener">{{ 'products.prescribing_info' | t }}<span class="visually-hidden"> {{ 'accessibility.new_tab' | t }}</span></a></li>
+            {%- endif -%}
+          </ul>
         {%- endif -%}
       </div>
     </div>
@@ -157,6 +184,11 @@
   </div>
 </section>
 
+{%- comment -%} Product details for Google (name, price, availability). Shopify writes it. {%- endcomment -%}
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
 {% schema %}
 {
   "name": "Product",
@@ -164,6 +196,8 @@
     { "type": "text", "id": "title_prefix", "label": "Text before the short product name", "default": "SiderAL®" },
     { "type": "text", "id": "trust_line", "label": "Line under the button", "default": "Free shipping over $200 · Ships across Canada" },
     { "type": "text", "id": "pharmacy_label", "label": "Where-to-buy link label", "default": "Prefer a pharmacy? See where to buy" },
+    { "type": "checkbox", "id": "show_express", "label": "Show Shopify's quick-buy button (Shop Pay / Buy it now)", "default": true },
+    { "type": "checkbox", "id": "show_installments", "label": "Show the Shop Pay Installments line", "info": "Shopify only shows it when Shop Pay Installments is switched on for the store.", "default": true },
     { "type": "header", "content": "Subscription sample" },
     { "type": "paragraph", "content": "Shown only while the product has no real subscription plan. It is for review and does not change the order." },
     { "type": "checkbox", "id": "show_subscription_sample", "label": "Show the sample", "default": true },

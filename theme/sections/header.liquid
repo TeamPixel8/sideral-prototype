@@ -3,10 +3,13 @@
   1. Top row (desktop only, 1100px and up): one small link on the left ("Find a store")
      and the For You / For Professionals text tabs on the right. It sits on the page background.
   2. Main bar (white pill): it floats over the top of the first section on every page.
-     Desktop: logo, menu with drop-downs, account, cart.
+     Desktop: logo, menu with drop-downs, search, account, cart.
      Phones and tablets: logo, cart, round menu button (three lines) that opens a full-screen menu.
-     On phones the For You / For Professionals tabs are inside that menu.
-  Not built yet: search, sticky header on scroll, EN / FR switch.
+     On phones the For You / For Professionals tabs and the search box are inside that menu.
+  3. Search (shop pages only). Desktop: "Search" opens a panel with a search box. Phones: the box is
+     at the top of the menu. Both show suggestions while you type (sections/predictive-search.liquid).
+     Without JavaScript, "Search" is a plain link to the search page.
+  Not built yet: sticky header on scroll, EN / FR switch.
   The professional pages use this same section with "This is the professional site" ticked
   (see sections/header-pro-group.json): it adds the small "Pro" label and hides Account and Cart.
 {%- endcomment -%}
@@ -70,6 +73,7 @@
 
       {%- unless section.settings.professional -%}
         <div class="header__utility">
+          <a href="{{ routes.search_url }}" data-search-open aria-haspopup="dialog">{{ 'general.search' | t }}</a>
           <a href="{{ routes.account_url }}">{{ 'general.account' | t }}</a>
           <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
         </div>
@@ -95,6 +99,16 @@
     </button>
   </div>
   {{ audience }}
+  {%- unless section.settings.professional -%}
+    <div data-predictive-wrap>
+      <form class="field-pill" action="{{ routes.search_url }}" method="get" role="search" data-predictive data-predictive-url="{{ routes.predictive_search_url }}">
+        <label class="visually-hidden" for="menu-search-{{ section.id }}">{{ 'search.label' | t }}</label>
+        <input id="menu-search-{{ section.id }}" type="search" name="q" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="submit" class="btn btn--primary btn--sm">{{ 'search.button' | t }}</button>
+      </form>
+      <div class="suggest" data-predictive-results role="region" aria-live="polite" aria-label="{{ 'search.suggestions' | t }}"></div>
+    </div>
+  {%- endunless -%}
   <ul class="menu__links">
     {%- for link in section.settings.menu.links -%}
       <li>
@@ -116,6 +130,24 @@
     </div>
   {%- endunless -%}
 </div>
+
+{%- unless section.settings.professional -%}
+  <div class="search-panel" data-search role="dialog" aria-modal="true" aria-label="{{ 'search.title' | t }}" hidden>
+    <div class="search-panel__box" data-predictive-wrap>
+      <div class="search-panel__top">
+        <form class="field-pill" action="{{ routes.search_url }}" method="get" role="search" data-predictive data-predictive-url="{{ routes.predictive_search_url }}">
+          <label class="visually-hidden" for="panel-search-{{ section.id }}">{{ 'search.label' | t }}</label>
+          <input id="panel-search-{{ section.id }}" type="search" name="q" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off" autocapitalize="off" spellcheck="false" data-search-input>
+          <button type="submit" class="btn btn--primary btn--sm">{{ 'search.button' | t }}</button>
+        </form>
+        <button type="button" class="icon-btn" data-search-close aria-label="{{ 'general.close' | t }}">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      <div class="suggest" data-predictive-results role="region" aria-live="polite" aria-label="{{ 'search.suggestions' | t }}"></div>
+    </div>
+  </div>
+{%- endunless -%}
 
 {% schema %}
 {

@@ -20,6 +20,17 @@
       cart.item_count += qty;
       return Promise.resolve(new Response('{}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
     }
+    /* search suggestions stand-in: the real section, filtered here by what was typed */
+    if (u.indexOf('/search/suggest') > -1 && window.__PREVIEW_SUGGEST__) {
+      var term = decodeURIComponent((u.match(/[?&]q=([^&]*)/) || [, ''])[1]);
+      var safe = term.replace(/[&<>"]/g, '');
+      var box = document.createElement('div');
+      box.innerHTML = window.__PREVIEW_SUGGEST__.full;
+      box.querySelectorAll('.suggest__item').forEach(function (item) { if (item.textContent.toLowerCase().indexOf(term.toLowerCase()) === -1) item.remove(); });
+      box.querySelectorAll('.suggest__group').forEach(function (group) { var items = group.querySelectorAll('.suggest__item'); if (!items.length) group.remove(); else Array.prototype.slice.call(items, 4).forEach(function (i) { i.remove(); }); });
+      var out = (box.querySelector('.suggest__item') ? box.innerHTML : window.__PREVIEW_SUGGEST__.none).replace(/__TERM__/g, safe);
+      return Promise.resolve(new Response('<div id="shopify-section-predictive-search" class="shopify-section">' + out + '</div>', { status: 200, headers: { 'Content-Type': 'text/html' } }));
+    }
     if (u.indexOf('/cart.js') > -1) return Promise.resolve(new Response(JSON.stringify(cart), { status: 200, headers: { 'Content-Type': 'application/json' } }));
     return realFetch(url, options);
   };
@@ -67,9 +78,10 @@
   }
   function note(message) { if (window.SiderAL) window.SiderAL.toast(message); }
 
-  document.addEventListener('click', function (event) {
+  /* On window, not document, so the theme's own click handling (on document) runs first. */
+  window.addEventListener('click', function (event) {
     var a = event.target.closest('a');
-    if (!a) return;
+    if (!a || event.defaultPrevented) return; // the theme already handled this click (for example the Search link)
     var href = a.getAttribute('href') || '';
     var parts = href.split('#');
     if (PAGES[parts[0]]) { event.preventDefault(); show(parts[0], false, parts[1]); return; }
@@ -88,10 +100,11 @@
       var label = (a.textContent || '').replace(/\s+/g, ' ').replace(/[→]/g, '').trim();
       note((label ? '“' + label + '”' : 'That page') + ' is not in this prototype yet.');
     }
-  }, true);
+  });
 
   document.addEventListener('click', function (event) {
     if (event.target.closest('[data-sample-action]')) note('The pharmacy finder is a sample. It needs a store-locator app.');
+    if (event.target.closest('[data-sample-express]')) note('On the store, Shopify puts its own Shop Pay button here.');
   });
 
   document.addEventListener('submit', function (event) {

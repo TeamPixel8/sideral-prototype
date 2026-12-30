@@ -3,7 +3,8 @@
     "skip_to_content": "Skip to content",
     "pause_video": "Pause background video",
     "breadcrumb": "Breadcrumb",
-    "show_image": "Show image {{ number }}"
+    "show_image": "Show image {{ number }}",
+    "new_tab": "(opens in a new tab)"
   },
   "general": {
     "home": "Home",
@@ -18,7 +19,9 @@
     "audience_switch": "Choose who this site is for",
     "previous": "Previous",
     "next": "Next",
-    "pro": "Pro"
+    "pro": "Pro",
+    "follow": "Follow SiderAL®",
+    "search": "Search"
   },
   "products": {
     "add_to_cart": "Add to cart",
@@ -33,7 +36,9 @@
     "one_time": "One-time purchase",
     "one_time_note": "No commitment.",
     "rating": "{{ rating }} out of 5, {{ count }} reviews",
-    "npn": "NPN {{ number }}"
+    "npn": "NPN {{ number }}",
+    "leaflet": "Download the leaflet (PDF)",
+    "prescribing_info": "Prescribing information (PDF)"
   },
   "collections": {
     "filter_label": "Show products for",
@@ -134,7 +139,11 @@
     "count_one": "{{ count }} result for “{{ terms }}”",
     "count_other": "{{ count }} results for “{{ terms }}”",
     "article": "Article",
-    "page": "Page"
+    "page": "Page",
+    "products": "Products",
+    "pages_articles": "Pages and articles",
+    "see_all": "See all results for “{{ terms }}”",
+    "suggestions": "Search suggestions"
   },
   "password": {
     "notify": "Notify me",

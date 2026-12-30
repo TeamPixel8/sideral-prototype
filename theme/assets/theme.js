@@ -65,6 +65,12 @@
       return;
     }
 
+    /* Search panel open and close (desktop header). A click on the dimmed area closes it too. */
+    var searchOpen = target.closest('[data-search-open]');
+    if (searchOpen && document.querySelector('[data-search]')) { event.preventDefault(); openSearch(true); return; }
+    if (target.closest('[data-search-close]') || target.matches('[data-search]')) { openSearch(false); return; }
+    if (target.closest('[data-search] a')) openSearch(false); /* a suggestion was picked: close the panel, then follow the link */
+
     /* Mobile menu open and close */
     if (target.closest('[data-menu-open]')) { openMenu(true); return; }
     if (target.closest('[data-menu-close]') || target.closest('[data-menu] a')) { openMenu(false); }
@@ -135,8 +141,46 @@
     var focusTarget = open ? menu.querySelector('[data-menu-close]') : document.querySelector('[data-menu-open]');
     if (focusTarget) focusTarget.focus();
   }
+  function openSearch(open) {
+    var panel = document.querySelector('[data-search]');
+    if (!panel) return;
+    panel.hidden = !open;
+    document.body.classList.toggle('search-open', open);
+    document.querySelectorAll('main, .header-anchor, .topbar, footer, .announcement').forEach(function (el) { el.inert = open; });
+    var focusTarget = open ? panel.querySelector('[data-search-input]') : document.querySelector('[data-search-open]');
+    if (focusTarget) focusTarget.focus();
+  }
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && document.body.classList.contains('menu-open')) openMenu(false);
+    if (event.key !== 'Escape') return;
+    if (document.body.classList.contains('menu-open')) openMenu(false);
+    if (document.body.classList.contains('search-open')) openSearch(false);
+  });
+
+  /* ---- Search suggestions while typing ----
+     Any search form marked data-predictive gets them. The list comes from Shopify as ready-made HTML
+     (sections/predictive-search.liquid). If the request fails, nothing shows and the form still works. */
+  var suggestTimer;
+  var suggestRequest;
+  document.addEventListener('input', function (event) {
+    var form = event.target.closest('form[data-predictive]');
+    if (!form) return;
+    var results = form.closest('[data-predictive-wrap]').querySelector('[data-predictive-results]');
+    var term = event.target.value.trim();
+    clearTimeout(suggestTimer);
+    if (suggestRequest) suggestRequest.abort();
+    if (term.length < 2) { results.innerHTML = ''; return; }
+    suggestTimer = setTimeout(function () {
+      suggestRequest = new AbortController();
+      var url = form.getAttribute('data-predictive-url') + '?q=' + encodeURIComponent(term) +
+        '&resources[type]=product,page,article&resources[limit]=4&section_id=predictive-search';
+      fetch(url, { signal: suggestRequest.signal })
+        .then(function (response) { if (!response.ok) throw new Error(response.status); return response.text(); })
+        .then(function (html) {
+          var section = new DOMParser().parseFromString(html, 'text/html').querySelector('#shopify-section-predictive-search');
+          results.innerHTML = section ? section.innerHTML : '';
+        })
+        .catch(function () { /* no suggestions: pressing Enter still searches */ });
+    }, 250);
   });
 
   /* ---- Article: build the "In this article" list from the headings in the text ---- */
