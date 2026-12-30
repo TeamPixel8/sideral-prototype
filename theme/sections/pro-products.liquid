@@ -1,0 +1,103 @@
+{%- comment -%}
+  Professionals home page: one card per product with the facts a pharmacist or doctor looks up.
+  Picture, name, form, amount per serving, directions, NPN and the McKesson order number,
+  then links to the leaflet PDF and the shop page.
+  Each card is one block. The text is typed by hand so it can be checked against the product licence.
+  The picture, the shop link and the PDFs come from the product picked in the block
+  (PDFs are the product metafields custom.leaflet and custom.prescribing_info).
+  On desktop the rows line up across the three cards (CSS subgrid). If a browser does not
+  support that, the cards still work; the rows just do not line up.
+{%- endcomment -%}
+<section class="section wrap" id="{{ section.settings.anchor | handleize }}">
+  <div class="section-head">
+    <h2 class="h3">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.note != blank -%}
+      <p class="section-head__note small">{% render 'copy', text: section.settings.note %}</p>
+    {%- endif -%}
+  </div>
+  <div class="pro-products">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign item = block.settings.product
+        assign name = block.settings.name | default: item.metafields.custom.short_title.value | default: item.title
+        assign leaflet = item.metafields.custom.leaflet.value
+        assign prescribing = item.metafields.custom.prescribing_info.value
+      -%}
+      <article class="pro-product" {{ block.shopify_attributes }}>
+        <div class="pro-product__media">
+          {%- if item.featured_image -%}
+            <img src="{{ item.featured_image | image_url: width: 800 }}" alt="" width="{{ item.featured_image.width }}" height="{{ item.featured_image.height }}" loading="lazy">
+          {%- endif -%}
+        </div>
+        <div class="pro-product__head">
+          <h3 class="h5">{{ name | escape }}</h3>
+          {%- if block.settings.form != blank -%}<p class="small muted">{% render 'copy', text: block.settings.form %}</p>{%- endif -%}
+        </div>
+        <dl>
+          <div class="pro-product__row">
+            <dt class="label muted">{{ 'professionals.per_serving' | t }}</dt>
+            <dd>{% render 'copy', text: block.settings.per_serving %}</dd>
+          </div>
+          <div class="pro-product__row">
+            <dt class="label muted">{{ 'professionals.directions' | t }}</dt>
+            <dd>{% render 'copy', text: block.settings.directions %}</dd>
+          </div>
+          <div class="pro-product__row pro-product__row--pair">
+            <div>
+              <dt class="label muted">{{ 'professionals.npn' | t }}</dt>
+              <dd>{{ block.settings.npn | escape }}</dd>
+            </div>
+            <div>
+              <dt class="label muted">{{ 'professionals.mckesson' | t }}</dt>
+              <dd>{{ block.settings.mckesson | escape }}</dd>
+            </div>
+          </div>
+        </dl>
+        <ul class="pro-product__links small">
+          {%- if leaflet -%}
+            <li><a class="link" href="{{ leaflet.url }}" target="_blank" rel="noopener">{{ 'professionals.leaflet' | t }}<span class="visually-hidden">: {{ name | escape }} {{ 'accessibility.new_tab' | t }}</span></a></li>
+          {%- endif -%}
+          {%- if prescribing -%}
+            <li><a class="link" href="{{ prescribing.url }}" target="_blank" rel="noopener">{{ 'professionals.prescribing_info' | t }}<span class="visually-hidden">: {{ name | escape }} {{ 'accessibility.new_tab' | t }}</span></a></li>
+          {%- endif -%}
+          {%- if item -%}
+            <li><a class="link" href="{{ item.url }}">{{ 'professionals.shop_page' | t }}<span class="visually-hidden">: {{ name | escape }}</span></a></li>
+          {%- endif -%}
+        </ul>
+      </article>
+    {%- endfor -%}
+  </div>
+  {%- if section.settings.link_label != blank -%}
+    <p class="pro-products__more"><a class="link" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label | escape }} {% render 'arrow' %}</a></p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Professionals: products",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for links", "default": "products-dosing" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Products and dosing." },
+    { "type": "textarea", "id": "note", "label": "Note beside the heading" },
+    { "type": "text", "id": "link_label", "label": "Link under the cards", "default": "All order numbers and stocking pharmacies" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "limit": 3,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product", "info": "Gives the picture, the shop link and the PDF links." },
+        { "type": "text", "id": "name", "label": "Name (leave empty to use the product's short name)" },
+        { "type": "text", "id": "form", "label": "Form", "default": "Capsule, 30 per box" },
+        { "type": "textarea", "id": "per_serving", "label": "Per serving" },
+        { "type": "textarea", "id": "directions", "label": "Directions" },
+        { "type": "text", "id": "npn", "label": "NPN" },
+        { "type": "text", "id": "mckesson", "label": "McKesson order number" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Professionals: products" }]
+}
+{% endschema %}

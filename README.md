@@ -284,7 +284,7 @@ The shape and height of Shopify's buttons are set at the end of `assets/base.css
 - Folic: the single box lists vitamin D, the three-box listing does not. Confirm which is right.
 - All health claims, the non-medicinal ingredient lists, and the child warning wording.
 - Science and Professionals pages: every claim, the study and patent numbers, the references, the milestone dates.
-- Professionals dosing table: check each line against the product licence.
+- Professionals home page, product cards: the form, amount per serving, directions, NPN and McKesson number are typed by hand in each card. Check each line against the product licence. The picture, the PDF links and the shop link come from the product picked in the card.
 - Where to buy and Pharmacy ordering: retailer names and logos. The pharmacy list and the McKesson, LPG and Shoppers Drug Mart numbers are copied from sideraliron.ca: confirm they are current. Three pharmacies have no phone number, and Gocce P has no Shoppers article number.
 - Address: the shop says postal code L1N 1Y6, sideraliron.ca says L1N 6A6. The footer uses the shop's. Confirm which is right.
 - Email: the shop uses customerservice@sigma-lifesciences.com (and .ca in two FAQ answers), sideraliron.ca uses contact@sigma-lifesciences.com. The theme uses customerservice@…com everywhere. Confirm.
@@ -293,7 +293,7 @@ The shape and height of Shopify's buttons are set at the end of `assets/base.css
 - Shipping: the FAQ says the fee is "calculated at checkout", the shipping policy gives fixed prices ($9.99 GTA, $14.99 elsewhere). Make them agree.
 - Clinical evidence, Use cases, Case studies, Wholesale, About pages: the layouts are ready, most of the text is still to come from Sigma.
 - Blog: article pictures, summaries, dates, and a short bio for Dr Rozario.
-- "Request samples", "Book a meeting" and "Contact a rep" are marked Phase 2. They are labels, not links.
+- Professionals home page: the order is top panel with three jump links, product cards, clinical evidence, how it works, ordering and resources. "Request samples", "Book a meeting" and "Contact a rep" were removed until they exist; the black band now gives the medical email address and a contact button.
 
 ## Figma and the theme (one-to-one)
 

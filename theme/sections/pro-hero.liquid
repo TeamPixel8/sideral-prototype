@@ -1,51 +1,34 @@
 {%- comment -%}
-  Professionals page, top panel (black): label, heading, text and two buttons on the left,
-  sucrosome picture with two pointers on the right.
-  The small row of actions marked "Phase 2" is a placeholder for features that come after launch. They are not links yet.
+  Professionals home page, top panel (black, kept short): small label, heading, one line of text,
+  an optional claim line, then up to three "jump" links to the parts of the page people come for.
+  Each jump link is one block.
 {%- endcomment -%}
-{%- assign image = section.settings.image -%}
 <section class="page-hero" id="overview">
-  <div class="page-hero__panel tone-ink on-dark">
-    <div class="hero-split">
-      <div class="hero-split__copy">
-        {%- if section.settings.label != blank -%}
-          <p class="chip chip--glass"><span class="chip__dot" aria-hidden="true"></span>{{ section.settings.label | escape }}</p>
-        {%- endif -%}
-        <h1 class="h1">{{ section.settings.heading | escape | newline_to_br }}</h1>
-        {%- if section.settings.text != blank -%}
-          <p class="lead">{% render 'copy', text: section.settings.text %}</p>
-        {%- endif -%}
-        {%- if section.settings.claim != blank -%}
-          <p>{% render 'copy', text: section.settings.claim %}{% if section.settings.footnote != blank %} <sup>{{ section.settings.footnote | escape }}</sup>{% endif %}</p>
-        {%- endif -%}
-        <div class="page-hero__actions">
-          {%- if section.settings.button_label != blank -%}
-            <a class="btn btn--white" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label | escape }}</a>
-          {%- endif -%}
-          {%- if section.settings.button_2_label != blank -%}
-            <a class="btn btn--ghost" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label | escape }}</a>
-          {%- endif -%}
-        </div>
-      </div>
-      <div class="hero-split__art">
-        {% render 'halo' %}
-        {%- if image -%}
-          <img src="{{ image | image_url: width: 900 }}" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" fetchpriority="high">
-        {%- endif -%}
-        <ul class="callouts">
-          {%- if section.settings.pointer_1_title != blank -%}
-            <li class="callout"><span class="strong">{{ section.settings.pointer_1_title | escape }}</span><span class="xs">{{ section.settings.pointer_1_text | escape }}</span></li>
-          {%- endif -%}
-          {%- if section.settings.pointer_2_title != blank -%}
-            <li class="callout"><span class="strong">{{ section.settings.pointer_2_title | escape }}</span><span class="xs">{{ section.settings.pointer_2_text | escape }}</span></li>
-          {%- endif -%}
-        </ul>
-      </div>
+  <div class="page-hero__panel tone-ink on-dark pro-top">
+    <div class="pro-top__copy">
+      {%- if section.settings.label != blank -%}
+        <p class="chip chip--glass"><span class="chip__dot" aria-hidden="true"></span>{{ section.settings.label | escape }}</p>
+      {%- endif -%}
+      <h1 class="h2">{{ section.settings.heading | escape | newline_to_br }}</h1>
+      {%- if section.settings.text != blank -%}
+        <p class="lead">{% render 'copy', text: section.settings.text %}</p>
+      {%- endif -%}
+      {%- if section.settings.claim != blank -%}
+        <p>{% render 'copy', text: section.settings.claim %}{% if section.settings.footnote != blank %} <sup>{{ section.settings.footnote | escape }}</sup>{% endif %}</p>
+      {%- endif -%}
     </div>
     {%- if section.blocks.size > 0 -%}
-      <ul class="pro-actions">
+      <ul class="pro-jump">
         {%- for block in section.blocks -%}
-          <li {{ block.shopify_attributes }}>{{ block.settings.label | escape }} <span class="chip chip--line chip--tiny">{{ block.settings.tag | escape }}</span></li>
+          <li {{ block.shopify_attributes }}>
+            <a class="pro-jump__link" href="{{ block.settings.link | default: '#' }}">
+              <span class="pro-jump__text">
+                <span class="strong">{{ block.settings.title | escape }}</span>
+                {%- if block.settings.text != blank -%}<span class="small">{% render 'copy', text: block.settings.text %}</span>{%- endif -%}
+              </span>
+              <span class="pro-jump__arrow" aria-hidden="true">{% render 'arrow' %}</span>
+            </a>
+          </li>
         {%- endfor -%}
       </ul>
     {%- endif -%}
@@ -57,27 +40,23 @@
   "name": "Professionals: top panel",
   "settings": [
     { "type": "text", "id": "label", "label": "Small label", "default": "For healthcare professionals in Canada" },
-    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Sucrosomial® iron, explained." },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Dosing, evidence and ordering for SiderAL®." },
     { "type": "textarea", "id": "text", "label": "Text" },
-    { "type": "text", "id": "claim", "label": "Claim line", "default": "[client-approved claim for professionals]" },
-    { "type": "text", "id": "footnote", "label": "Reference number" },
-    { "type": "text", "id": "button_label", "label": "Button 1 label", "default": "Clinical evidence" },
-    { "type": "text", "id": "button_link", "label": "Button 1 link", "default": "#clinical-evidence" },
-    { "type": "text", "id": "button_2_label", "label": "Button 2 label", "default": "Products & dosing" },
-    { "type": "text", "id": "button_2_link", "label": "Button 2 link", "default": "#products-dosing" },
-    { "type": "image_picker", "id": "image", "label": "Picture", "info": "Sucrosome picture with a transparent background." },
-    { "type": "text", "id": "pointer_1_title", "label": "Pointer 1 title", "default": "Iron core" },
-    { "type": "text", "id": "pointer_1_text", "label": "Pointer 1 text", "default": "Ferric pyrophosphate" },
-    { "type": "text", "id": "pointer_2_title", "label": "Pointer 2 title", "default": "Protective matrix" },
-    { "type": "text", "id": "pointer_2_text", "label": "Pointer 2 text", "default": "Phospholipids and sucrose esters" }
+    { "type": "textarea", "id": "claim", "label": "Claim line", "info": "Use only a claim Sigma has approved for professionals." },
+    { "type": "text", "id": "footnote", "label": "Footnote number after the claim" }
   ],
   "blocks": [
-    { "type": "action", "name": "Later action", "settings": [
-      { "type": "text", "id": "label", "label": "Label", "default": "Request samples" },
-      { "type": "text", "id": "tag", "label": "Tag", "default": "Phase 2" }
-    ] }
+    {
+      "type": "jump",
+      "name": "Jump link",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Products and dosing" },
+        { "type": "text", "id": "text", "label": "One line under the title" },
+        { "type": "url", "id": "link", "label": "Link", "info": "For a part of this page, type # and the section name, for example #products-dosing." }
+      ]
+    }
   ],
-  "max_blocks": 3,
   "presets": [{ "name": "Professionals: top panel" }]
 }
 {% endschema %}

@@ -1,0 +1,59 @@
+{%- comment -%}
+  Professionals home page: how the ingredient works, kept short.
+  Left: heading, one or two sentences and a link to the full Science page.
+  Middle: the sucrosome drawing on a small black tile.
+  Right: up to three numbered steps (stomach, intestine, body). Each step is one block.
+  The step text is a health claim: use only wording Sigma has approved.
+{%- endcomment -%}
+<section class="section wrap" id="{{ section.settings.anchor | handleize }}">
+  <div class="pro-how">
+    <div class="pro-how__copy">
+      <h2 class="h3">{{ section.settings.heading | escape | newline_to_br }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p>{% render 'copy', text: section.settings.text %}</p>
+      {%- endif -%}
+      {%- if section.settings.link_label != blank -%}
+        <a class="link" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label | escape }} {% render 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.show_diagram -%}
+      <div class="pro-how__art tone-ink">{% render 'sucrosome-diagram' %}</div>
+    {%- endif -%}
+    <ol class="pro-how__steps">
+      {%- for block in section.blocks -%}
+        <li class="pro-how__step" {{ block.shopify_attributes }}>
+          <span class="label muted">{{ forloop.index | prepend: '0' }}{% if block.settings.label != blank %} · {{ block.settings.label | escape }}{% endif %}</span>
+          <span class="strong">{{ block.settings.title | escape }}</span>
+          {%- if block.settings.text != blank -%}<span class="small">{% render 'copy', text: block.settings.text %}</span>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pro: how it works",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for links", "default": "technology" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "How it works." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "link_label", "label": "Link text", "default": "Read the science" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "checkbox", "id": "show_diagram", "label": "Show the sucrosome drawing", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Where (for example Stomach)" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text", "info": "A health claim. Use only wording Sigma has approved." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Pro: how it works" }]
+}
+{% endschema %}

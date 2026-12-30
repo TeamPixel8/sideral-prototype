@@ -1,9 +1,9 @@
 {%- comment -%}
-  Professionals page: resource cards, then a black "Talk to us" band.
-  The buttons in the band are placeholders for Phase 2 (samples, meetings, rep contact). They are not links yet.
+  Professionals home page: resource cards, then a slim contact band.
+  Each card is one block. The band shows only when it has a heading.
 {%- endcomment -%}
 <section class="section wrap" id="{{ section.settings.anchor | handleize }}">
-  <div class="section-head"><h2 class="h2">{{ section.settings.heading | escape }}</h2></div>
+  <div class="section-head"><h2 class="h3">{{ section.settings.heading | escape }}</h2></div>
   <ul class="tile-grid tile-grid--3">
     {%- for block in section.blocks -%}
       {%- if block.type == 'resource' -%}
@@ -21,17 +21,17 @@
   {%- if section.settings.talk_heading != blank -%}
     <div class="talk tone-ink on-dark">
       <div class="talk__copy">
-        {%- if section.settings.talk_tag != blank -%}<p class="chip chip--line chip--tiny">{{ section.settings.talk_tag | escape }}</p>{%- endif -%}
-        <h3 class="h4">{{ section.settings.talk_heading | escape }}</h3>
-        <p>{% render 'copy', text: section.settings.talk_text %}</p>
+        <h3 class="h5">{{ section.settings.talk_heading | escape }}</h3>
+        {%- if section.settings.talk_text != blank -%}<p>{% render 'copy', text: section.settings.talk_text %}</p>{%- endif -%}
       </div>
-      <ul class="talk__actions">
-        {%- assign labels = section.settings.talk_actions | newline_to_br | split: '<br />' -%}
-        {%- for label in labels -%}
-          {%- assign item = label | strip -%}
-          {%- if item != blank -%}<li class="btn btn--ghost">{{ item | escape }}</li>{%- endif -%}
-        {%- endfor -%}
-      </ul>
+      <div class="talk__actions">
+        {%- if section.settings.talk_email != blank -%}
+          <a class="btn btn--white" href="mailto:{{ section.settings.talk_email | escape }}">{{ section.settings.talk_email | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.talk_button_label != blank -%}
+          <a class="btn btn--ghost" href="{{ section.settings.talk_button_link | default: routes.root_url }}">{{ section.settings.talk_button_label | escape }}</a>
+        {%- endif -%}
+      </div>
     </div>
   {%- endif -%}
 </section>
@@ -42,11 +42,12 @@
   "settings": [
     { "type": "text", "id": "anchor", "label": "Section name for links", "default": "resources" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Resources." },
-    { "type": "header", "content": "Talk to us band" },
-    { "type": "text", "id": "talk_tag", "label": "Tag", "default": "Phase 2" },
-    { "type": "text", "id": "talk_heading", "label": "Heading", "default": "Talk to us." },
+    { "type": "header", "content": "Contact band" },
+    { "type": "text", "id": "talk_heading", "label": "Heading", "default": "Medical and scientific questions." },
     { "type": "textarea", "id": "talk_text", "label": "Text" },
-    { "type": "textarea", "id": "talk_actions", "label": "Actions (one per line)", "default": "Request samples\nBook a meeting\nContact a rep" }
+    { "type": "text", "id": "talk_email", "label": "Email address" },
+    { "type": "text", "id": "talk_button_label", "label": "Button label", "default": "Contact us" },
+    { "type": "url", "id": "talk_button_link", "label": "Button link" }
   ],
   "blocks": [
     { "type": "resource", "name": "Resource card", "settings": [

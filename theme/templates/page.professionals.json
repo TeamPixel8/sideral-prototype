@@ -4,203 +4,95 @@
     "hero": {
       "type": "pro-hero",
       "blocks": {
-        "a1": {
-          "type": "action",
+        "j1": {
+          "type": "jump",
           "settings": {
-            "label": "Request samples",
-            "tag": "Phase 2"
+            "title": "Products and dosing",
+            "text": "Form, amount per serving, directions, NPN",
+            "link": "#products-dosing"
           }
         },
-        "a2": {
-          "type": "action",
+        "j2": {
+          "type": "jump",
           "settings": {
-            "label": "Book a meeting",
-            "tag": "Phase 2"
+            "title": "Clinical evidence",
+            "text": "Published studies and references",
+            "link": "#clinical-evidence"
           }
         },
-        "a3": {
-          "type": "action",
+        "j3": {
+          "type": "jump",
           "settings": {
-            "label": "Contact a rep",
-            "tag": "Phase 2"
+            "title": "Pharmacy ordering",
+            "text": "McKesson, LPG Logistics and Imperial numbers",
+            "link": "/pages/pharmacy-ordering"
           }
         }
       },
       "block_order": [
-        "a1",
-        "a2",
-        "a3"
+        "j1",
+        "j2",
+        "j3"
       ],
       "settings": {
         "label": "For healthcare professionals in Canada",
-        "heading": "Sucrosomial® iron, explained.",
-        "text": "Mechanism, evidence, dosing and ordering information in one place.",
-        "claim": "[client-approved claim for professionals]",
-        "footnote": "1",
-        "button_label": "Clinical evidence",
-        "button_link": "#clinical-evidence",
-        "button_2_label": "Products & dosing",
-        "button_2_link": "#products-dosing",
-        "pointer_1_title": "Iron core",
-        "pointer_1_text": "Ferric pyrophosphate",
-        "pointer_2_title": "Protective matrix",
-        "pointer_2_text": "Phospholipids and sucrose esters"
+        "heading": "Dosing, evidence and ordering for SiderAL®.",
+        "text": "Product facts, clinical studies and pharmacy ordering for Sucrosomial® iron, in one place.",
+        "claim": "",
+        "footnote": ""
       }
     },
-    "timeline": {
-      "type": "timeline-milestones",
+    "products": {
+      "type": "pro-products",
       "blocks": {
-        "m1": {
-          "type": "milestone",
+        "p1": {
+          "type": "product",
           "settings": {
-            "year": "2003",
-            "title": "Research begins",
-            "text": "PharmaNutra sets out to solve the problems people have with iron."
+            "product": "sideral®-forte-int-full-pack-of-30-capsules",
+            "name": "",
+            "form": "Capsule, 30 per box",
+            "per_serving": "Iron 30 mg, vitamin C 70 mg",
+            "directions": "Adults 18 and over: 1 capsule once a day with water",
+            "npn": "80134960",
+            "mckesson": "203597"
           }
         },
-        "m2": {
-          "type": "milestone",
+        "p2": {
+          "type": "product",
           "settings": {
-            "year": "2005",
-            "title": "SiderAL® launches",
-            "text": "First sold in Italy."
+            "product": "sideral®-folic-full-pack-of-30-sachets",
+            "name": "",
+            "form": "Sachet, 30 per box",
+            "per_serving": "Iron 30 mg, vitamin C 70 mg, folate 400 mcg, B6 1 mg, B12 1.75 mcg, vitamin D 10 mcg",
+            "directions": "1 sachet a day, dissolved in the mouth",
+            "npn": "80134956",
+            "mckesson": "203595"
           }
         },
-        "m3": {
-          "type": "milestone",
+        "p3": {
+          "type": "product",
           "settings": {
-            "year": "2010",
-            "title": "Patent secured",
-            "text": "Sucrosomial® Iron is patented."
-          }
-        },
-        "m4": {
-          "type": "milestone",
-          "settings": {
-            "year": "2016",
-            "title": "Ingredient of the Year",
-            "text": "Voted by readers of NutraIngredients."
+            "product": "sideral®-gocce-p-pediatric-drop-formulation-4-5g",
+            "name": "",
+            "form": "Drops, 4.5 g bottle",
+            "per_serving": "Iron 7 mg per mL",
+            "directions": "Children 1 to 12: 1 mL a day",
+            "npn": "80134955",
+            "mckesson": "203598"
           }
         }
       },
       "block_order": [
-        "m1",
-        "m2",
-        "m3",
-        "m4"
+        "p1",
+        "p2",
+        "p3"
       ],
       "settings": {
-        "heading": "Twenty years of iron research. Now in Canada.",
-        "text": "SiderAL® comes from PharmaNutra's laboratories in Pisa. Here is how it got to your pharmacy."
-      }
-    },
-    "cutaway": {
-      "type": "science-cutaway",
-      "blocks": {
-        "t1": {
-          "type": "stat",
-          "settings": {
-            "value": "[00]+",
-            "label": "clinical studies\n[number from Sigma]"
-          }
-        },
-        "t2": {
-          "type": "stat",
-          "settings": {
-            "value": "30 mg",
-            "label": "elemental iron\nper Forte INT. capsule"
-          }
-        },
-        "k1": {
-          "type": "layer",
-          "settings": {
-            "key": "ring",
-            "title": "Sucrester matrix",
-            "text": "The outer shell, made from sucrose esters."
-          }
-        },
-        "k2": {
-          "type": "layer",
-          "settings": {
-            "key": "white",
-            "title": "Phospholipid matrix",
-            "text": "The ring of heads and tails you see in our logo."
-          }
-        },
-        "k3": {
-          "type": "layer",
-          "settings": {
-            "key": "amber",
-            "title": "Tricalcium phosphate",
-            "text": "Holds the structure together."
-          }
-        },
-        "k4": {
-          "type": "layer",
-          "settings": {
-            "key": "red",
-            "title": "Ferric pyrophosphate",
-            "text": "The iron itself, held in the centre."
-          }
-        }
-      },
-      "block_order": [
-        "t1",
-        "t2",
-        "k1",
-        "k2",
-        "k3",
-        "k4"
-      ],
-      "settings": {
-        "anchor": "technology",
-        "heading": "The iron is on\nthe inside.",
-        "text": "Each sucrosome holds ferric pyrophosphate inside a matrix of phospholipids and sucrose esters.",
-        "claim": "[client-approved claim: what this means in the stomach and the intestine]",
-        "footnote": "2",
-        "link_label": "Read the science",
-        "link": "/pages/science"
-      }
-    },
-    "story": {
-      "type": "scroll-story",
-      "blocks": {
-        "s1": {
-          "type": "stop",
-          "settings": {
-            "tone": "red",
-            "label": "Stomach",
-            "title": "It stays whole.",
-            "text": "[client-approved claim: passes through the stomach]"
-          }
-        },
-        "s2": {
-          "type": "stop",
-          "settings": {
-            "tone": "dark",
-            "label": "Intestine",
-            "title": "It gets absorbed.",
-            "text": "[client-approved claim: absorbed in the intestine]"
-          }
-        },
-        "s3": {
-          "type": "stop",
-          "settings": {
-            "tone": "blush",
-            "label": "Body",
-            "title": "It goes to work.",
-            "text": "[client-approved claim: red blood cells, tiredness and fatigue]"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "settings": {
-        "heading": "One sucrosome, three stops.",
-        "dark_tone": "ink"
+        "anchor": "products-dosing",
+        "heading": "Products and dosing.",
+        "note": "Taken from the current product pages. Confirm every line against the product licence before launch.",
+        "link_label": "All order numbers and stocking pharmacies",
+        "link": "/pages/pharmacy-ordering"
       }
     },
     "evidence": {
@@ -272,49 +164,46 @@
         "link": "/pages/clinical-evidence"
       }
     },
-    "dosing": {
-      "type": "products-dosing",
+    "mechanism": {
+      "type": "pro-mechanism",
       "blocks": {
-        "w1": {
-          "type": "row",
+        "s1": {
+          "type": "step",
           "settings": {
-            "product": "Forte INT.",
-            "form": "Capsule, 30 per box",
-            "per_serving": "Iron 30 mg, vitamin C 70 mg",
-            "directions": "Adults 18 and over: 1 capsule once a day with water",
-            "npn": "80134960"
+            "label": "Stomach",
+            "title": "It stays whole.",
+            "text": "[client-approved claim: passes through the stomach]"
           }
         },
-        "w2": {
-          "type": "row",
+        "s2": {
+          "type": "step",
           "settings": {
-            "product": "Folic",
-            "form": "Sachet, 30 per box",
-            "per_serving": "Iron 30 mg, vitamin C 70 mg, folate 400 mcg, B6 1 mg, B12 1.75 mcg, vitamin D 10 mcg",
-            "directions": "1 sachet a day, dissolved in the mouth",
-            "npn": "80134956"
+            "label": "Intestine",
+            "title": "It gets absorbed.",
+            "text": "[client-approved claim: absorbed in the intestine]"
           }
         },
-        "w3": {
-          "type": "row",
+        "s3": {
+          "type": "step",
           "settings": {
-            "product": "Gocce P",
-            "form": "Drops, 4.5 g bottle",
-            "per_serving": "Iron 7 mg per mL",
-            "directions": "Children 1 to 12: 1 mL a day",
-            "npn": "80134955"
+            "label": "Body",
+            "title": "It goes to work.",
+            "text": "[client-approved claim: red blood cells, tiredness and fatigue]"
           }
         }
       },
       "block_order": [
-        "w1",
-        "w2",
-        "w3"
+        "s1",
+        "s2",
+        "s3"
       ],
       "settings": {
-        "anchor": "products-dosing",
-        "heading": "Products and dosing.",
-        "note": "Taken from the current product pages. Confirm every line against the product licence before launch."
+        "anchor": "technology",
+        "heading": "How Sucrosomial® iron works.",
+        "text": "Each sucrosome holds ferric pyrophosphate inside a matrix of phospholipids and sucrose esters.",
+        "link_label": "Read the science",
+        "link": "/pages/science",
+        "show_diagram": true
       }
     },
     "resources": {
@@ -324,7 +213,7 @@
           "type": "resource",
           "settings": {
             "title": "Pharmacy ordering",
-            "text": "Order through McKesson. [Order numbers from Sigma]",
+            "text": "Order numbers for McKesson, LPG Logistics, Shoppers Drug Mart and Imperial, and the pharmacies that stock SiderAL®.",
             "link_label": "See ordering details",
             "link": "/pages/pharmacy-ordering"
           }
@@ -332,17 +221,19 @@
         "q2": {
           "type": "resource",
           "settings": {
-            "title": "Product monographs",
-            "text": "[PDF downloads from Sigma]",
-            "link_label": "Download"
+            "title": "Wholesale",
+            "text": "Open an account with Sigma Life Sciences.",
+            "link_label": "Send an enquiry",
+            "link": "/pages/wholesale"
           }
         },
         "q3": {
           "type": "resource",
           "settings": {
-            "title": "Patient leaflets",
+            "title": "Product monographs",
             "text": "[PDF downloads from Sigma]",
-            "link_label": "Download"
+            "link_label": "Download",
+            "link": ""
           }
         }
       },
@@ -353,21 +244,20 @@
       ],
       "settings": {
         "anchor": "resources",
-        "heading": "Resources.",
-        "talk_tag": "Phase 2",
-        "talk_heading": "Talk to us.",
-        "talk_text": "These three actions launch after the first release. Shown here so the space is planned.",
-        "talk_actions": "Request samples\nBook a meeting\nContact a rep"
+        "heading": "Ordering and resources.",
+        "talk_heading": "Medical and scientific questions.",
+        "talk_text": "Write to the medical team at Sigma Life Sciences.",
+        "talk_email": "medical@sigma-lifesciences.com",
+        "talk_button_label": "Contact us",
+        "talk_button_link": "/pages/contact"
       }
     }
   },
   "order": [
     "hero",
-    "timeline",
-    "cutaway",
-    "story",
+    "products",
     "evidence",
-    "dosing",
+    "mechanism",
     "resources"
   ]
 }

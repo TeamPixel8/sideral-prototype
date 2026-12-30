@@ -97,7 +97,11 @@
     "form": "Form",
     "per_serving": "Per serving",
     "directions": "Directions",
-    "npn": "NPN"
+    "npn": "NPN",
+    "mckesson": "McKesson #",
+    "leaflet": "Leaflet (PDF)",
+    "prescribing_info": "Prescribing information (PDF)",
+    "shop_page": "Shop page"
   },
   "blog": {
     "categories": "Article categories",

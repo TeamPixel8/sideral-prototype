@@ -652,11 +652,8 @@ sup a { text-decoration: underline; text-underline-offset: 2px; }
 .site-pro .header { box-shadow: inset 0 0 0 1px var(--line); }
 .header__badge { margin-left: -6px; align-self: center; }
 @media (min-width: 1100px) { .header__badge { margin-left: -22px; } }
-.pro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 32px; font-size: 14px; font-weight: 600; }
-.pro-actions li { display: inline-flex; align-items: center; gap: 10px; }
 .callouts { display: none; }
 @media (min-width: 1100px) {
-  .pro-actions { position: absolute !important; top: 116px; right: 48px; margin: 0; }
   .callouts { display: block; }
   .callout { position: absolute; display: grid; gap: 2px; font-size: 15px; line-height: 1.3; }
   .callout .xs { color: var(--on-dark); }
@@ -695,11 +692,12 @@ sup a { text-decoration: underline; text-underline-offset: 2px; }
   .dose-table td { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
   .dose-table td::before { content: attr(data-label); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
 }
-.talk { display: grid; gap: 24px; align-items: center; margin-top: var(--gap); padding: 32px 24px; border-radius: var(--r-xl); }
-.talk__copy { display: grid; gap: 10px; justify-items: start; }
+.talk { display: grid; gap: 20px; align-items: center; margin-top: var(--gap); padding: 28px 24px; border-radius: var(--r-lg); }
+.talk__copy { display: grid; gap: 6px; }
+.talk__copy p { color: var(--on-dark); }
 .talk__actions { display: flex; flex-wrap: wrap; gap: 8px 12px; }
-.talk__actions .btn:hover { transform: none; background: none; }
-@media (min-width: 1000px) { .talk { grid-template-columns: minmax(0, 1fr) auto; padding: 40px 56px; } }
+.talk__actions .btn { max-width: 100%; overflow-wrap: anywhere; }
+@media (min-width: 1000px) { .talk { grid-template-columns: minmax(0, 1fr) auto; padding: 32px 40px; } }
 
 /* ---------- Welcome page (choose your site) ---------- */
 .site-bare main { min-height: 100vh; display: grid; }
@@ -998,3 +996,68 @@ body.search-open { overflow: hidden; }
 .footer__social a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; }
 .footer__social a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+/* ---------- Professionals home page ---------- */
+/* Top panel: kept short. Copy on the left, three jump links on the right. */
+.pro-top { display: grid; gap: 32px; }
+.pro-top__copy { display: grid; gap: 16px; justify-items: start; align-content: end; }
+.page-hero .pro-top__copy > * { margin: 0; }
+.pro-top__copy .h2 { max-width: 16ch; }
+.pro-top__copy .lead { max-width: 480px; color: var(--on-dark); }
+.pro-jump { align-self: end; border-top: 1px solid rgba(255, 255, 255, .28); }
+.pro-jump li { border-bottom: 1px solid rgba(255, 255, 255, .28); }
+.pro-jump__link { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 14px 4px; color: var(--white); transition: padding .2s ease; }
+.pro-jump__text { display: grid; gap: 2px; }
+.pro-jump__text .strong { font-size: 18px; }
+.pro-jump__text .small { color: var(--on-dark); }
+.pro-jump__arrow { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .5); transition: background .2s ease, color .2s ease; }
+.pro-jump__link:hover .pro-jump__arrow { background: var(--white); color: var(--ink); }
+@media (min-width: 1000px) {
+  .pro-top { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 64px; }
+  .page-hero__panel.pro-top { padding-block: 152px 56px; }
+}
+
+/* Product sheets: one card per product. On desktop the rows line up across the cards. */
+.pro-products { display: grid; gap: var(--gap); }
+.pro-product { display: grid; gap: 0 24px; padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.pro-product__media { display: grid; place-items: center; overflow: hidden; height: 200px; margin-bottom: 20px; padding: 16px; background: var(--bone); border-radius: var(--r-md); }
+.pro-product__media img { width: auto; max-width: 100%; height: 100%; object-fit: contain; }
+.pro-product__head { display: grid; gap: 4px; align-content: start; padding-bottom: 16px; }
+.pro-product dl { margin: 0; }
+.pro-product__row { display: grid; gap: 4px; align-content: start; padding-block: 14px; border-top: 1px solid var(--line); }
+.pro-product__row--pair { grid-template-columns: 1fr 1fr; gap: 16px; }
+.pro-product__row--pair > div { display: grid; gap: 4px; align-content: start; }
+.pro-product dd { margin: 0; }
+.pro-product__row--pair dd { font-variant-numeric: tabular-nums; font-weight: 600; }
+.pro-product__links { display: flex; flex-wrap: wrap; gap: 4px 20px; align-content: start; padding-top: 14px; border-top: 1px solid var(--line); }
+.pro-product__links .link { display: inline-flex; align-items: center; min-height: 32px; }
+.pro-products__more { margin-top: 20px; }
+@media (min-width: 600px) and (max-width: 999px) {
+  .pro-product { grid-template-columns: 200px minmax(0, 1fr); }
+  .pro-product__media { grid-row: 1 / span 3; align-self: start; height: 200px; margin-bottom: 0; }
+  .pro-product__head, .pro-product dl, .pro-product__links { grid-column: 2; }
+}
+@media (min-width: 1000px) {
+  .pro-products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pro-product { padding: 24px; }
+  .pro-product__media { height: 240px; }
+  @supports (grid-template-rows: subgrid) {
+    .pro-product { grid-row: span 6; grid-template-rows: subgrid; }
+    .pro-product dl { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+  }
+}
+
+/* How it works: short text, small drawing, three numbered steps. */
+.pro-how { display: grid; gap: 32px; padding-block: 8px; }
+.pro-how__copy { display: grid; gap: 16px; justify-items: start; align-content: start; }
+.pro-how__copy p { max-width: 420px; color: var(--muted); }
+.pro-how__art { display: grid; place-items: center; width: 200px; aspect-ratio: 1; padding: 20px; border-radius: var(--r-lg); }
+.pro-how__art .diagram { width: 100%; height: auto; }
+.pro-how__steps { counter-reset: none; border-top: 1px solid var(--line); }
+.pro-how__step { display: grid; gap: 4px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.pro-how__step .strong { font-size: 19px; }
+.pro-how__step .small { color: var(--muted); }
+.pro-how__step .todo { justify-self: start; }
+@media (min-width: 1000px) {
+  .pro-how { grid-template-columns: minmax(0, 1fr) 240px minmax(0, 1.1fr); gap: 56px; align-items: start; }
+  .pro-how__art { width: 240px; }
+}
