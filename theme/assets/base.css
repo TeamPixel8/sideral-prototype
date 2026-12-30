@@ -490,6 +490,8 @@ dl, dd { margin: 0; }
 .tone-wine .halo, .tone-ink .halo { color: rgba(255, 255, 255, .26); }
 .tone-blush .halo, .tone-bone .halo { color: rgba(170, 24, 44, .2); }
 .on-dark .muted { color: var(--on-dark); }
+/* A white card inside a dark panel goes back to the normal grey (the pale colour is unreadable on white) */
+.on-dark .article-list .muted { color: var(--muted); }
 .on-dark .todo { background: rgba(242, 161, 46, .34); }
 
 /* ---------- Small shared pieces ---------- */
