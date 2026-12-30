@@ -112,11 +112,28 @@ Create one blog with the handle `learn`.
 
 - Scroll animation on "One sucrosome, three stops". It is three still cards for now.
 - Cart drawer. Add to cart shows a short message and updates the cart count.
-- Reviews section on the product page.
+- The full list of reviews on the product page. The "Customer stories" section is built and has a slot for a reviews app. See "Customer stories" below.
 - A search box in the header. The search page works; the only link to it is in the footer.
 - Sticky header, sticky buy bar on phones, French.
 - Customer account pages. The shop uses Shopify's own hosted account pages, which need no theme files.
 - Moving the 17 blog posts from sideraliron.ca into the Shopify blog, and redirects from the old addresses.
+
+## Customer stories (`sections/stories.liquid`)
+
+On the home page and the product page. Heading: "In their words."
+
+| Block | Shows | Limit |
+| --- | --- | --- |
+| Large quote | One or two sentences in big type, name, one line about the person, optional link to the full story | 1 |
+| Video | Portrait video (4:5) with a round play button, name and one line under it. On phones the videos swipe sideways | 4 |
+| Short quote | A few sentences under a thin line, name and one line about the person | 6 |
+| App block | The reviews app's full list of reviews, at the bottom | - |
+
+- The blocks always show in that order, whatever order they are added in.
+- All the text in the preview is placeholder. There are no real reviews or videos yet.
+- Use only real quotes and videos, with the person's written permission. Sigma approves each one, because a quote must not promise a result the product licence does not allow.
+- Videos need captions burned into the picture. The player has no caption track.
+- No stars on single quotes, no moving carousel, no capital-letter headlines. This is on purpose, to keep it from reading like an ad.
 
 ## Copy that is still missing
 
@@ -226,7 +243,7 @@ In the Hero video section on the home page: upload the video. Keep it short and 
 | --- | --- | --- |
 | Subscribe and save | Appstle Subscriptions | The product page reads Shopify selling plans. Until a plan exists it shows a sample row (switch it off in the Product section settings). Test the price display with Appstle before launch |
 | Quiz | Recommenda Quiz Builder (already installed on the live shop) | The Quiz page has a slot for the app. In the theme editor open the Quiz page, pick the "Quiz" section, Add block > Apps > Recommenda, and choose the quiz. The sample question then disappears. The home page shows the first question as a teaser that links to the Quiz page |
-| Reviews | A reviews app | Star ratings appear by themselves when the app saves the standard `reviews.rating` metafield |
+| Reviews | A reviews app | Star ratings appear by themselves when the app saves the standard `reviews.rating` metafield. The app's list of reviews goes in the "Customer stories" section: Add block > Apps. The live shop has no reviews app today |
 | Pharmacy finder | A store-locator app | The Where to buy page shows a sample layout (search box, list, map). Add the app's block to the "Pharmacy finder" section and the sample disappears |
 | Welcome page as the first page visitors see | Custom work | The page is built. Sending first-time visitors to it is not. "Remember my choice" saves in the browser only |
 | Newsletter | Klaviyo (already installed on the live shop) | The form saves to Shopify Customers. Klaviyo can sync from there. Switch on Klaviyo's app embed in the theme editor |

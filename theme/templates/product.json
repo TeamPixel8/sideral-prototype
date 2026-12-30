@@ -22,14 +22,53 @@
     "faq": {
       "type": "faq",
       "blocks": {
-        "q1": { "type": "question", "settings": { "question": "How much is shipping?", "answer": "$9.99 in the GTA and $14.99 elsewhere in Canada. Orders over $200 ship free." } },
-        "q2": { "type": "question", "settings": { "question": "Can I buy it at a pharmacy?", "answer": "Yes. Selected Shoppers Drug Mart stores and Origins Pharmacy carry SiderAL®, and any pharmacy can order it through McKesson." } },
-        "q3": { "type": "question", "settings": { "question": "How does Subscribe and save work?", "answer": "[To come from Sigma: the saving, how often it ships, and how to skip or cancel.]" } },
-        "q4": { "type": "question", "settings": { "question": "Can I take it with other medication?", "answer": "[Answer to come from Sigma's medical team.]" } },
-        "q5": { "type": "question", "settings": { "question": "What if I need to return it?", "answer": "[Returns policy to come from Sigma.]" } }
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How much is shipping?",
+            "answer": "$9.99 in the GTA and $14.99 elsewhere in Canada. Orders over $200 ship free."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I buy it at a pharmacy?",
+            "answer": "Yes. Selected Shoppers Drug Mart stores and Origins Pharmacy carry SiderAL®, and any pharmacy can order it through McKesson."
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How does Subscribe and save work?",
+            "answer": "[To come from Sigma: the saving, how often it ships, and how to skip or cancel.]"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I take it with other medication?",
+            "answer": "[Answer to come from Sigma's medical team.]"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "What if I need to return it?",
+            "answer": "[Returns policy to come from Sigma.]"
+          }
+        }
       },
-      "block_order": ["q1", "q2", "q3", "q4", "q5"],
-      "settings": { "heading": "Before you buy.", "text": "" }
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5"
+      ],
+      "settings": {
+        "heading": "Before you buy.",
+        "text": ""
+      }
     },
     "related": {
       "type": "related-products",
@@ -45,7 +84,84 @@
         "quiz_text": "Four quick questions and we will point you to the right SiderAL®.",
         "quiz_label": "Take the quiz"
       }
+    },
+    "stories": {
+      "type": "stories",
+      "blocks": {
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "name": "[First name]",
+            "caption": "[One line about taking this product]"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "name": "[First name]",
+            "caption": "[One line about taking this product]"
+          }
+        },
+        "video_3": {
+          "type": "video",
+          "settings": {
+            "name": "[First name]",
+            "caption": "[One line about taking this product]"
+          }
+        },
+        "video_4": {
+          "type": "video",
+          "settings": {
+            "name": "[First name]",
+            "caption": "[One line about taking this product]"
+          }
+        },
+        "quote_1": {
+          "type": "quote",
+          "settings": {
+            "quote": "[Review of this product in the customer’s own words.]",
+            "name": "[First name, last initial]",
+            "context": "[How long they have taken it]"
+          }
+        },
+        "quote_2": {
+          "type": "quote",
+          "settings": {
+            "quote": "[Review of this product in the customer’s own words.]",
+            "name": "[First name, last initial]",
+            "context": "[How long they have taken it]"
+          }
+        },
+        "quote_3": {
+          "type": "quote",
+          "settings": {
+            "quote": "[Review of this product in the customer’s own words.]",
+            "name": "[First name, last initial]",
+            "context": "[How long they have taken it]"
+          }
+        }
+      },
+      "block_order": [
+        "video_1",
+        "video_2",
+        "video_3",
+        "video_4",
+        "quote_1",
+        "quote_2",
+        "quote_3"
+      ],
+      "settings": {
+        "anchor": "stories",
+        "heading": "In their words.",
+        "note": "Reviews from people who take it."
+      }
     }
   },
-  "order": ["main", "dosing", "faq", "related"]
+  "order": [
+    "main",
+    "dosing",
+    "stories",
+    "faq",
+    "related"
+  ]
 }

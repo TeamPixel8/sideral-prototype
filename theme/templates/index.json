@@ -27,11 +27,33 @@
     "products": {
       "type": "featured-products",
       "blocks": {
-        "shipping": { "type": "message", "settings": { "title": "Free shipping over $200", "text": "$9.99 in the GTA, $14.99 elsewhere in Canada." } },
-        "subscribe": { "type": "message", "settings": { "title": "Subscribe and save [0]%", "text": "Skip or cancel any time." } },
-        "pharmacies": { "type": "message", "settings": { "title": "Also in pharmacies", "text": "Ask your pharmacist or find one near you." } }
+        "shipping": {
+          "type": "message",
+          "settings": {
+            "title": "Free shipping over $200",
+            "text": "$9.99 in the GTA, $14.99 elsewhere in Canada."
+          }
+        },
+        "subscribe": {
+          "type": "message",
+          "settings": {
+            "title": "Subscribe and save [0]%",
+            "text": "Skip or cancel any time."
+          }
+        },
+        "pharmacies": {
+          "type": "message",
+          "settings": {
+            "title": "Also in pharmacies",
+            "text": "Ask your pharmacist or find one near you."
+          }
+        }
       },
-      "block_order": ["shipping", "subscribe", "pharmacies"],
+      "block_order": [
+        "shipping",
+        "subscribe",
+        "pharmacies"
+      ],
       "settings": {
         "heading": "Three ways to take it.",
         "products": [
@@ -70,18 +92,60 @@
           }
         }
       },
-      "block_order": ["subscribe", "packs"],
-      "settings": { "heading": "Two ways to save." }
+      "block_order": [
+        "subscribe",
+        "packs"
+      ],
+      "settings": {
+        "heading": "Two ways to save."
+      }
     },
     "compare": {
       "type": "comparison-table",
       "blocks": {
-        "row1": { "type": "row", "settings": { "label": "Iron protected through the stomach", "footnote": "1", "ours": true, "other": false } },
-        "row2": { "type": "row", "settings": { "label": "No metallic aftertaste", "footnote": "1", "ours": true, "other": false } },
-        "row3": { "type": "row", "settings": { "label": "Gentle on the stomach", "footnote": "1", "ours": true, "other": false } },
-        "row4": { "type": "row", "settings": { "label": "Can be taken without water (Folic)", "footnote": "", "ours": true, "other": false } }
+        "row1": {
+          "type": "row",
+          "settings": {
+            "label": "Iron protected through the stomach",
+            "footnote": "1",
+            "ours": true,
+            "other": false
+          }
+        },
+        "row2": {
+          "type": "row",
+          "settings": {
+            "label": "No metallic aftertaste",
+            "footnote": "1",
+            "ours": true,
+            "other": false
+          }
+        },
+        "row3": {
+          "type": "row",
+          "settings": {
+            "label": "Gentle on the stomach",
+            "footnote": "1",
+            "ours": true,
+            "other": false
+          }
+        },
+        "row4": {
+          "type": "row",
+          "settings": {
+            "label": "Can be taken without water (Folic)",
+            "footnote": "",
+            "ours": true,
+            "other": false
+          }
+        }
       },
-      "block_order": ["row1", "row2", "row3", "row4"],
+      "block_order": [
+        "row1",
+        "row2",
+        "row3",
+        "row4"
+      ],
       "settings": {
         "heading": "Not all iron is built the same.",
         "text": "A plain comparison, so people can see the difference before they buy.",
@@ -103,11 +167,36 @@
     "author": {
       "type": "author-articles",
       "blocks": {
-        "a1": { "type": "article", "settings": { "tag": "Iron science", "title": "Oral iron vs IV iron: what patients need to know", "link": "/blogs/learn" } },
-        "a2": { "type": "article", "settings": { "tag": "Guide", "title": "What is iron deficiency? Causes, symptoms and treatment", "link": "/blogs/learn" } },
-        "a3": { "type": "article", "settings": { "tag": "Patient story", "title": "Sara's story: iron deficiency in teen athletes", "link": "/blogs/learn" } }
+        "a1": {
+          "type": "article",
+          "settings": {
+            "tag": "Iron science",
+            "title": "Oral iron vs IV iron: what patients need to know",
+            "link": "/blogs/learn"
+          }
+        },
+        "a2": {
+          "type": "article",
+          "settings": {
+            "tag": "Guide",
+            "title": "What is iron deficiency? Causes, symptoms and treatment",
+            "link": "/blogs/learn"
+          }
+        },
+        "a3": {
+          "type": "article",
+          "settings": {
+            "tag": "Patient story",
+            "title": "Sara's story: iron deficiency in teen athletes",
+            "link": "/blogs/learn"
+          }
+        }
       },
-      "block_order": ["a1", "a2", "a3"],
+      "block_order": [
+        "a1",
+        "a2",
+        "a3"
+      ],
       "settings": {
         "quote": "[A short quote from Dr Rozario on why he writes about iron. To come from Sigma.]",
         "initials": "DR",
@@ -118,16 +207,81 @@
     "faq": {
       "type": "faq-retailers",
       "blocks": {
-        "q1": { "type": "question", "settings": { "question": "How do I take SiderAL® Forte INT.?", "answer": "Adults 18 and over: one capsule once a day with a glass of water, or as directed by your doctor." } },
-        "q2": { "type": "question", "settings": { "question": "Is there one for children?", "answer": "Yes. SiderAL® Gocce P is made for children. One serving is 1 mL a day. [Age range to confirm with Sigma]" } },
-        "q3": { "type": "question", "settings": { "question": "How much is shipping?", "answer": "$9.99 in the GTA and $14.99 elsewhere in Canada. Orders over $200 ship free." } },
-        "q4": { "type": "question", "settings": { "question": "Can my pharmacy order it?", "answer": "Yes. Pharmacies can order SiderAL® through McKesson. The order numbers are on the Where to Buy page." } },
-        "r1": { "type": "retailer", "settings": { "name": "Online, from us", "text": "Ships across Canada.", "link_label": "Shop now", "link": "/collections/all" } },
-        "r2": { "type": "retailer", "settings": { "name": "Shoppers Drug Mart", "text": "Selected stores in the GTA and Surrey, BC.", "link_label": "See stores", "link": "/pages/where-to-buy" } },
-        "r3": { "type": "retailer", "settings": { "name": "Origins Pharmacy", "text": "Three locations.", "link_label": "See stores", "link": "/pages/where-to-buy" } },
-        "r4": { "type": "retailer", "settings": { "name": "Find a pharmacy", "text": "Search by city or postal code.", "link_label": "Search", "link": "/pages/where-to-buy" } }
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I take SiderAL® Forte INT.?",
+            "answer": "Adults 18 and over: one capsule once a day with a glass of water, or as directed by your doctor."
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Is there one for children?",
+            "answer": "Yes. SiderAL® Gocce P is made for children. One serving is 1 mL a day. [Age range to confirm with Sigma]"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How much is shipping?",
+            "answer": "$9.99 in the GTA and $14.99 elsewhere in Canada. Orders over $200 ship free."
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can my pharmacy order it?",
+            "answer": "Yes. Pharmacies can order SiderAL® through McKesson. The order numbers are on the Where to Buy page."
+          }
+        },
+        "r1": {
+          "type": "retailer",
+          "settings": {
+            "name": "Online, from us",
+            "text": "Ships across Canada.",
+            "link_label": "Shop now",
+            "link": "/collections/all"
+          }
+        },
+        "r2": {
+          "type": "retailer",
+          "settings": {
+            "name": "Shoppers Drug Mart",
+            "text": "Selected stores in the GTA and Surrey, BC.",
+            "link_label": "See stores",
+            "link": "/pages/where-to-buy"
+          }
+        },
+        "r3": {
+          "type": "retailer",
+          "settings": {
+            "name": "Origins Pharmacy",
+            "text": "Three locations.",
+            "link_label": "See stores",
+            "link": "/pages/where-to-buy"
+          }
+        },
+        "r4": {
+          "type": "retailer",
+          "settings": {
+            "name": "Find a pharmacy",
+            "text": "Search by city or postal code.",
+            "link_label": "Search",
+            "link": "/pages/where-to-buy"
+          }
+        }
       },
-      "block_order": ["q1", "q2", "q3", "q4", "r1", "r2", "r3", "r4"],
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ],
       "settings": {
         "faq_heading": "Good questions.",
         "retailers_heading": "Where to buy.",
@@ -136,8 +290,87 @@
     },
     "newsletter": {
       "type": "newsletter",
-      "settings": { "heading": "Iron, explained by doctors.", "text": "One short email a month. No spam, unsubscribe any time." }
+      "settings": {
+        "heading": "Iron, explained by doctors.",
+        "text": "One short email a month. No spam, unsubscribe any time."
+      }
+    },
+    "stories": {
+      "type": "stories",
+      "blocks": {
+        "feature": {
+          "type": "feature",
+          "settings": {
+            "quote": "[One or two sentences from Jennifer’s story, in her own words. Approved by her and by Sigma.]",
+            "name": "Jennifer",
+            "context": "[How long she has taken SiderAL®, and which product]",
+            "link_label": "Read Jennifer’s story",
+            "link": "/blogs/learn/jennifers-story"
+          }
+        },
+        "video_1": {
+          "type": "video",
+          "settings": {
+            "name": "[First name]",
+            "caption": "[One line: why they switched]"
+          }
+        },
+        "video_2": {
+          "type": "video",
+          "settings": {
+            "name": "[First name]",
+            "caption": "[One line: what they noticed]"
+          }
+        },
+        "quote_1": {
+          "type": "quote",
+          "settings": {
+            "quote": "[Customer review in their own words. Two or three sentences.]",
+            "name": "[First name, last initial]",
+            "context": "Forte INT."
+          }
+        },
+        "quote_2": {
+          "type": "quote",
+          "settings": {
+            "quote": "[Customer review in their own words. Two or three sentences.]",
+            "name": "[First name, last initial]",
+            "context": "Folic"
+          }
+        },
+        "quote_3": {
+          "type": "quote",
+          "settings": {
+            "quote": "[Parent’s review in their own words. Two or three sentences.]",
+            "name": "[First name, last initial]",
+            "context": "Gocce P, for their child"
+          }
+        }
+      },
+      "block_order": [
+        "feature",
+        "video_1",
+        "video_2",
+        "quote_1",
+        "quote_2",
+        "quote_3"
+      ],
+      "settings": {
+        "heading": "In their words.",
+        "note": "Real customers, shared with their permission."
+      }
     }
   },
-  "order": ["hero", "quiz", "products", "save", "compare", "science", "author", "faq", "newsletter"]
+  "order": [
+    "hero",
+    "quiz",
+    "products",
+    "save",
+    "compare",
+    "stories",
+    "science",
+    "author",
+    "faq",
+    "newsletter"
+  ]
 }

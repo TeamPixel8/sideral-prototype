@@ -150,5 +150,9 @@
     "expires": "Expires",
     "how": "Enter this code at checkout.",
     "shop": "Start shopping"
+  },
+  "stories": {
+    "play": "Play video: {{ name }}",
+    "video_missing": "[Customer video goes here]"
   }
 }

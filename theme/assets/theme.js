@@ -54,6 +54,17 @@
       return;
     }
 
+    /* Customer story videos: the round button starts the video and hands over to the browser's own controls */
+    var storyPlay = target.closest('[data-story-play]');
+    if (storyPlay) {
+      var storyVideo = storyPlay.parentElement.querySelector('video');
+      storyPlay.hidden = true;
+      storyVideo.controls = true;
+      storyVideo.play();
+      storyVideo.focus();
+      return;
+    }
+
     /* Mobile menu open and close */
     if (target.closest('[data-menu-open]')) { openMenu(true); return; }
     if (target.closest('[data-menu-close]') || target.closest('[data-menu] a')) { openMenu(false); }
@@ -104,6 +115,14 @@
       var next = (parseInt(input.value, 10) || 1) + parseInt(step.getAttribute('data-step'), 10);
       input.value = Math.max(1, Math.min(99, next));
     }
+  });
+
+  /* Customer story videos start with our own play button. Without JavaScript the browser's controls stay. */
+  document.querySelectorAll('[data-story-play]').forEach(function (button) {
+    var video = button.parentElement.querySelector('video');
+    if (!video) return;
+    video.controls = false;
+    button.hidden = false;
   });
 
   function openMenu(open) {
