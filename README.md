@@ -45,11 +45,9 @@ The site sends a "noindex" header, so search engines do not list the prototype.
 | Quiz | `templates/page.quiz.json` | Built. Shows a sample question until the Recommenda app block is added (see Apps) |
 | Subscribe & Save | `templates/page.subscribe.json` | Built. Needs the discount and the delivery options from Sigma |
 | Iron deficiency 101 | `templates/page.learn.json` | Built. The text is the four "When it is used" pages on sideraliron.ca |
-| Clinical evidence | `templates/page.clinical-evidence.json` | Built, professional layout. Studies are placeholders |
-| Use cases | `templates/page.use-cases.json` | Built, professional layout |
-| Case studies | `templates/page.case-studies.json` | Built, professional layout. Cases are placeholders |
-| Pharmacy ordering | `templates/page.pharmacy-ordering.json` | Built, professional layout. Real order numbers and pharmacy list from sideraliron.ca |
-| Wholesale | `templates/page.wholesale.json` | Built, professional layout. Contact form that adds "Wholesale enquiry" to the email |
+| Clinical evidence | `templates/page.clinical-evidence.json` | Built, professional layout. One page holds the studies, the areas of use, the case studies and the references. Studies and cases are placeholders |
+| Ordering (professionals) | `templates/page.pharmacy-ordering.json` | Built, professional layout. Real order numbers and pharmacy list from sideraliron.ca, plus the wholesale card |
+| Contact (professionals) | `templates/page.pro-contact.json` | Built, professional layout. Contact form that adds "Professional enquiry" to the email. Wholesale enquiries come here |
 | About Sigma, About PharmaNutra | `templates/page.about.json` | Built, professional layout. One template, the text comes from the page |
 | Any other page | `templates/page.json` | Built. Title and text in one column |
 | Cart | `templates/cart.json` | Built. Item list, order summary, free shipping line |
@@ -71,7 +69,7 @@ The blog in the preview is a sample: seven real article titles, placeholder text
 | Layout file | Used by | What is different |
 | --- | --- | --- |
 | `layout/theme.liquid` | All shop pages | Shop header and red footer |
-| `layout/theme.professionals.liquid` | Professionals page and the six professional sub-pages | Professional menu, "Pro" label, no cart, black footer. Set in `sections/header-pro-group.json` and `footer-pro-group.json` |
+| `layout/theme.professionals.liquid` | Professionals page, its three sub-pages (Clinical evidence, Ordering, Contact) and the two About pages | Professional menu, "Pro" label, no cart, black footer. Set in `sections/header-pro-group.json` and `footer-pro-group.json` |
 | `layout/theme.bare.liquid` | Welcome page | No header, no footer |
 | `layout/password.liquid` | Password page | No header, no footer |
 
@@ -93,10 +91,8 @@ Create these pages (Online Store > Pages) and pick the template for each.
 | `subscribe-and-save` | `page.subscribe` |
 | `iron-deficiency-101` | `page.learn` |
 | `clinical-evidence` | `page.clinical-evidence` |
-| `use-cases` | `page.use-cases` |
-| `case-studies` | `page.case-studies` |
 | `pharmacy-ordering` | `page.pharmacy-ordering` |
-| `wholesale` | `page.wholesale` |
+| `professional-contact` | `page.pro-contact` |
 | `about-sigma` | `page.about` |
 | `about-pharmanutra` | `page.about` |
 
@@ -151,7 +147,7 @@ Create these menus in Shopify admin (Content > Menus). The handles must match.
 | `main-menu` | Header. Second-level links show as a drop-down |
 | `footer-shop`, `footer-learn`, `footer-support`, `footer-professionals` | Footer columns |
 | `footer-legal` | Footer legal links |
-| `pro-menu` | Header on the professional pages |
+| `pro-menu` | Header on the professional pages. Four links: Overview, Clinical evidence, Ordering, Contact |
 | `footer-pro-professionals`, `footer-pro-patients`, `footer-pro-company` | Footer columns on the professional pages |
 
 A menu link can jump to a section of a page: add `#` and the section name, for example `/pages/professionals#clinical-evidence`. Each section has a "Section name for links" setting.
@@ -271,7 +267,7 @@ The shape and height of Shopify's buttons are set at the end of `assets/base.css
 | Pharmacy finder | A store-locator app | The Where to buy page shows a sample layout (search box, list, map). Add the app's block to the "Pharmacy finder" section and the sample disappears |
 | Welcome page as the first page visitors see | Custom work | The page is built. Sending first-time visitors to it is not. "Remember my choice" saves in the browser only |
 | Newsletter | Klaviyo (already installed on the live shop) | The form saves to Shopify Customers. Klaviyo can sync from there. Switch on Klaviyo's app embed in the theme editor |
-| Contact and wholesale forms | Nothing | Shopify's own contact form. Messages go to the store's sender email |
+| Contact forms (shop and professional) | Nothing | Shopify's own contact form. Messages go to the store's sender email |
 | Analytics | Google tags (already on the live shop) | Add them again through the Google & YouTube app or Customer events, not in theme code |
 | Professional content behind a login | Custom work or an app | Not built |
 
@@ -291,7 +287,8 @@ The shape and height of Shopify's buttons are set at the end of `assets/base.css
 - FAQ: the answers are the live shop's own words. One says SiderAL® "is proven safe during the pregnancy or breastfeeding period". Sigma should confirm that wording is approved. One answer ("Do I need a prescription") was shortened: the order numbers it listed now sit on the Pharmacy ordering page.
 - Subscriptions: the Appstle app is installed but no product has a subscription plan today. The Subscribe & Save page and the "Subscribe" row on the product page should stay hidden until plans exist.
 - Shipping: the FAQ says the fee is "calculated at checkout", the shipping policy gives fixed prices ($9.99 GTA, $14.99 elsewhere). Make them agree.
-- Clinical evidence, Use cases, Case studies, Wholesale, About pages: the layouts are ready, most of the text is still to come from Sigma.
+- Clinical evidence, Ordering (wholesale card) and About pages: the layouts are ready, most of the text is still to come from Sigma.
+- The professional side has four pages: Overview, Clinical evidence, Ordering, Contact. Use cases and Case studies are now parts of Clinical evidence (`#use-cases`, `#case-studies`). Wholesale is a card on Ordering (`#wholesale`) that leads to the professional Contact page. The footer on these pages uses "Heading size: Small".
 - Blog: article pictures, summaries, dates, and a short bio for Dr Rozario.
 - Professionals home page: the order is top panel with three jump links, product cards, clinical evidence, how it works, ordering and resources. "Request samples", "Book a meeting" and "Contact a rep" were removed until they exist; the black band now gives the medical email address and a contact button.
 
@@ -314,7 +311,7 @@ Notes:
 - Headings use Albert Sans SemiBold in Figma. On the site they use Insignia LT. Sizes and line breaks match.
 - The home hero shows the video's still image.
 - Layers are plain frames and text. No auto layout, styles, variables or components.
-- 26 page types are in Figma, each at 1440 and 390 wide. The first nine: Home, Shop all, Product, Science, Where to buy, Professionals, Welcome, Blog, Article. Added after: FAQ, Contact, Quiz, Subscribe & Save, Iron deficiency 101, Clinical evidence, Use cases, Case studies, Pharmacy ordering, Wholesale, About, Cart, Search, Page not found, Collections list, Password, Policy.
+- 26 page types are in Figma, each at 1440 and 390 wide. The first nine: Home, Shop all, Product, Science, Where to buy, Professionals, Welcome, Blog, Article. Added after: FAQ, Contact, Quiz, Subscribe & Save, Iron deficiency 101, Clinical evidence, Use cases, Case studies, Pharmacy ordering, Wholesale, About, Cart, Search, Page not found, Collections list, Password, Policy. The Figma file has not been changed since the professional side was cut to four pages: its Professionals, Use cases, Case studies and Wholesale frames show the older layout.
 - One frame stands for each template. "About" covers both About pages and "Policy" covers all the policy pages. The gift card page is not in Figma.
 - The product card changed after the Figma frames were made. It is now one white card: the photo sits in a pink 4:3 tile, and the facts are one line of text instead of pills. Frames with product cards still show the old card.
 - The header changed after the Figma frames were made (top row with text tabs, taller main bar, round menu button on phones). The desktop Home frame has the designer's own draft of it. All other frames still show the old header.

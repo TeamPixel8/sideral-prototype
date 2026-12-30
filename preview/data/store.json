@@ -234,7 +234,7 @@
         },
         {
           "title": "Wholesale",
-          "url": "/pages/wholesale",
+          "url": "/pages/pharmacy-ordering#wholesale",
           "links": []
         }
       ]
@@ -278,33 +278,18 @@
           "links": []
         },
         {
-          "title": "Products & dosing",
-          "url": "/pages/professionals#products-dosing",
-          "links": []
-        },
-        {
           "title": "Clinical evidence",
-          "url": "/pages/professionals#clinical-evidence",
+          "url": "/pages/clinical-evidence",
           "links": []
         },
         {
-          "title": "How it works",
-          "url": "/pages/professionals#technology",
+          "title": "Ordering",
+          "url": "/pages/pharmacy-ordering",
           "links": []
         },
         {
-          "title": "Use cases",
-          "url": "/pages/use-cases",
-          "links": []
-        },
-        {
-          "title": "Case studies",
-          "url": "/pages/case-studies",
-          "links": []
-        },
-        {
-          "title": "Resources",
-          "url": "/pages/professionals#resources",
+          "title": "Contact",
+          "url": "/pages/professional-contact",
           "links": []
         }
       ]
@@ -323,23 +308,13 @@
           "links": []
         },
         {
-          "title": "Use cases",
-          "url": "/pages/use-cases",
-          "links": []
-        },
-        {
-          "title": "Case studies",
-          "url": "/pages/case-studies",
-          "links": []
-        },
-        {
-          "title": "Pharmacy ordering",
+          "title": "Ordering",
           "url": "/pages/pharmacy-ordering",
           "links": []
         },
         {
-          "title": "Wholesale",
-          "url": "/pages/wholesale",
+          "title": "Contact",
+          "url": "/pages/professional-contact",
           "links": []
         }
       ]
@@ -380,11 +355,6 @@
         {
           "title": "About PharmaNutra",
           "url": "/pages/about-pharmanutra",
-          "links": []
-        },
-        {
-          "title": "Contact",
-          "url": "/pages/contact",
           "links": []
         }
       ]
@@ -463,32 +433,18 @@
       "title": "Clinical evidence"
     },
     {
-      "file": "use-cases.html",
-      "hash": "use-cases",
-      "handle": "use-cases",
-      "suffix": "use-cases",
-      "title": "Use cases"
-    },
-    {
-      "file": "case-studies.html",
-      "hash": "case-studies",
-      "handle": "case-studies",
-      "suffix": "case-studies",
-      "title": "Case studies"
-    },
-    {
       "file": "pharmacy-ordering.html",
       "hash": "pharmacy-ordering",
       "handle": "pharmacy-ordering",
       "suffix": "pharmacy-ordering",
-      "title": "Pharmacy ordering"
+      "title": "Ordering"
     },
     {
-      "file": "wholesale.html",
-      "hash": "wholesale",
-      "handle": "wholesale",
-      "suffix": "wholesale",
-      "title": "Wholesale"
+      "file": "professional-contact.html",
+      "hash": "professional-contact",
+      "handle": "professional-contact",
+      "suffix": "pro-contact",
+      "title": "Contact (professionals)"
     },
     {
       "file": "about-sigma.html",

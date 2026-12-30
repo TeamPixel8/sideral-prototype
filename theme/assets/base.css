@@ -360,12 +360,19 @@ body.menu-open { overflow: hidden; }
 .footer__col a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer__legal { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-size: 13px; color: var(--on-dark); }
 .footer__legal a { color: var(--white); }
+/* Small footer (professional pages): one quiet row instead of the big line */
+.footer__panel--small { padding-block: 32px 24px; }
+.footer__panel--small .footer__top { align-items: center; padding-bottom: 28px; }
+.footer__panel--small .footer__cols { padding-block: 32px; }
 @media (min-width: 750px) { .footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1100px) {
   .footer__panel { padding-block: 80px 32px; }
   .footer .halo { width: 834px; height: 834px; right: -340px; top: -410px; }
   .footer__top { padding-bottom: 64px; }
   .footer__cols { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-block: 64px; }
+  .footer__panel--small { padding-block: 40px 28px; }
+  .footer__panel--small .footer__top { padding-bottom: 32px; }
+  .footer__panel--small .footer__cols { padding-block: 40px; }
 }
 
 /* ---------- Collection page ---------- */
@@ -1061,3 +1068,9 @@ body.search-open { overflow: hidden; }
   .pro-how { grid-template-columns: minmax(0, 1fr) 240px minmax(0, 1.1fr); gap: 56px; align-items: start; }
   .pro-how__art { width: 240px; }
 }
+
+/* Professional sub-pages: the title panel is kept short (smaller heading, no ring pattern), to match the Overview page */
+.site-pro .page-hero__panel:not(.pro-top) .halo { display: none; }
+.site-pro .page-hero__panel:not(.pro-top) .h1 { font-size: clamp(38px, 4.6vw, 64px); line-height: 1; max-width: 18ch; }
+.site-pro .page-hero__panel:not(.pro-top) .lead { color: var(--on-dark); }
+@media (min-width: 1100px) { .site-pro .page-hero__panel:not(.pro-top) { padding-block: 152px 56px; } }

@@ -1,5 +1,5 @@
 {%- comment -%} Two cards side by side, each with a label, heading, text and one button. On Where to buy: pharmacists on the left, shipping on the right. {%- endcomment -%}
-<section class="section wrap">
+<section class="section wrap"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handleize }}"{% endif %}>
   <div class="cta-pair">
     {%- for block in section.blocks -%}
       {%- assign dark = false -%}
@@ -21,6 +21,9 @@
 {% schema %}
 {
   "name": "Two cards with buttons",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section name for links" }
+  ],
   "blocks": [
     { "type": "card", "name": "Card", "settings": [
       { "type": "select", "id": "tone", "label": "Colour", "default": "wine", "options": [

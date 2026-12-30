@@ -1,9 +1,12 @@
-{%- comment -%} Footer: big sign-off line with two buttons, link columns, legal line. {%- endcomment -%}
+{%- comment -%}
+  Footer: sign-off line with two buttons, link columns, legal line.
+  "Heading size" is Large on the shop (one big line) and Small on the professional pages (one quiet row).
+{%- endcomment -%}
 <footer class="footer panel-wrap">
-  <div class="panel footer__panel tone-{{ section.settings.tone }}">
-    {% render 'halo' %}
+  <div class="panel footer__panel tone-{{ section.settings.tone }}{% if section.settings.size == 'small' %} footer__panel--small{% endif %}">
+    {%- unless section.settings.size == 'small' -%}{% render 'halo' %}{%- endunless -%}
     <div class="footer__top">
-      <h2 class="display footer__heading">{{ section.settings.heading | escape | newline_to_br }}</h2>
+      <h2 class="{% if section.settings.size == 'small' %}h5{% else %}display footer__heading{% endif %}">{{ section.settings.heading | escape | newline_to_br }}</h2>
       <div class="footer__actions">
         {%- if section.settings.button_label != blank -%}
           <a class="btn btn--white" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
@@ -70,6 +73,9 @@
   "settings": [
     { "type": "select", "id": "tone", "label": "Colour", "default": "red", "options": [
       { "value": "red", "label": "Red (shop pages)" }, { "value": "ink", "label": "Black (professional pages)" }
+    ] },
+    { "type": "select", "id": "size", "label": "Heading size", "default": "large", "options": [
+      { "value": "large", "label": "Large (shop pages)" }, { "value": "small", "label": "Small (professional pages)" }
     ] },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Start with\nthe right iron." },
     { "type": "text", "id": "button_label", "label": "Button 1 label", "default": "Shop SiderAL®" },

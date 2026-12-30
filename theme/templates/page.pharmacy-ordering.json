@@ -5,7 +5,7 @@
       "type": "page-hero",
       "settings": {
         "tone": "ink",
-        "heading": "Pharmacy ordering.",
+        "heading": "Ordering.",
         "text": "SiderAL® is available to all pharmacies through McKesson, and to many through LPG Logistics and the Shoppers Drug Mart distribution centres.",
         "button_label": "Order numbers",
         "button_link": "#order-numbers",
@@ -45,6 +45,40 @@
         "heading": "Order numbers.",
         "note": "Copied from sideraliron.ca. Sigma to confirm before launch.",
         "columns": "Product\nMcKesson #\nLPG Logistics #\nShoppers Drug Mart article #\nImperial #"
+      }
+    },
+    "next": {
+      "type": "pharmacy-ordering",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "tone": "ink",
+            "label": "Wholesale",
+            "heading": "Buying for a clinic or a chain?",
+            "text": "[Who can open a wholesale account, the minimum order and the terms, from Sigma]",
+            "button_label": "Send an enquiry",
+            "button_link": "/pages/professional-contact"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "tone": "bone",
+            "label": "For your patients",
+            "heading": "Send patients to the pharmacy finder.",
+            "text": "Patients can search for a pharmacy near them.",
+            "button_label": "Where to buy",
+            "button_link": "/pages/where-to-buy"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ],
+      "settings": {
+        "anchor": "wholesale"
       }
     },
     "pharmacies": {
@@ -199,43 +233,12 @@
         "note": "SiderAL® is at all Shoppers Drug Marts in the Greater Toronto Area and Greater Vancouver Area. The ones listed are examples.",
         "columns": "Pharmacy\nAddress\nPhone"
       }
-    },
-    "next": {
-      "type": "pharmacy-ordering",
-      "blocks": {
-        "c1": {
-          "type": "card",
-          "settings": {
-            "tone": "ink",
-            "label": "Wholesale",
-            "heading": "Buying for a clinic or a chain?",
-            "text": "[One line on wholesale terms, from Sigma]",
-            "button_label": "Wholesale enquiry",
-            "button_link": "/pages/wholesale"
-          }
-        },
-        "c2": {
-          "type": "card",
-          "settings": {
-            "tone": "bone",
-            "label": "For your patients",
-            "heading": "Send patients to the pharmacy finder.",
-            "text": "Patients can search for a pharmacy near them.",
-            "button_label": "Where to buy",
-            "button_link": "/pages/where-to-buy"
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2"
-      ]
     }
   },
   "order": [
     "hero",
     "numbers",
-    "pharmacies",
-    "next"
+    "next",
+    "pharmacies"
   ]
 }

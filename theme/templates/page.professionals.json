@@ -222,9 +222,9 @@
           "type": "resource",
           "settings": {
             "title": "Wholesale",
-            "text": "Open an account with Sigma Life Sciences.",
-            "link_label": "Send an enquiry",
-            "link": "/pages/wholesale"
+            "text": "Buying for a clinic or a chain? Open an account with Sigma Life Sciences.",
+            "link_label": "See wholesale",
+            "link": "/pages/pharmacy-ordering#wholesale"
           }
         },
         "q3": {
@@ -249,7 +249,7 @@
         "talk_text": "Write to the medical team at Sigma Life Sciences.",
         "talk_email": "medical@sigma-lifesciences.com",
         "talk_button_label": "Contact us",
-        "talk_button_link": "/pages/contact"
+        "talk_button_link": "/pages/professional-contact"
       }
     }
   },

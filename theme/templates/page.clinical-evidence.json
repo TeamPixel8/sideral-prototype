@@ -9,8 +9,8 @@
         "text": "[One or two lines on the evidence base for Sucrosomial® iron, from Sigma]",
         "button_label": "Studies",
         "button_link": "#clinical-evidence",
-        "button_2_label": "References",
-        "button_2_link": "#references"
+        "button_2_label": "Case studies",
+        "button_2_link": "#case-studies"
       }
     },
     "evidence": {
@@ -77,42 +77,101 @@
       ],
       "settings": {
         "anchor": "clinical-evidence",
-        "heading": "The numbers.",
+        "heading": "The studies.",
         "link_label": "",
         "link": ""
       }
     },
-    "areas": {
+    "uses": {
       "type": "info-cards",
       "blocks": {
         "c1": {
           "type": "card",
           "settings": {
-            "label": "Area",
-            "title": "[Area of use]",
-            "text": "[Short summary of the studies in this area, from Sigma]",
-            "link_label": "See studies",
-            "link": "#clinical-evidence"
+            "label": "",
+            "title": "Iron deficiency",
+            "text": "Iron deficiency usually manifests itself as a general feeling of tiredness, fatigue, and difficulty concentrating. It can occur as a result of a poor dietary intake of iron, in cases of specific physiological conditions, such as heavy menstrual cycles or pregnancy, as well as in cases of certain diseases that decrease the absorption of iron.",
+            "link_label": "Read more",
+            "link": "/pages/iron-deficiency-101#iron-deficiency"
           }
         },
         "c2": {
           "type": "card",
           "settings": {
-            "label": "Area",
-            "title": "[Area of use]",
-            "text": "[Short summary of the studies in this area, from Sigma]",
-            "link_label": "See studies",
-            "link": "#clinical-evidence"
+            "label": "",
+            "title": "Low serum iron",
+            "text": "Low serum iron indicates that iron levels in the blood are below physiological levels. This may be due to: low iron intake through diet or increased demand (pregnancy, growth in children), bleeding or pathological conditions that reduce iron absorption.",
+            "link_label": "Read more",
+            "link": "/pages/iron-deficiency-101#low-serum-iron"
           }
         },
         "c3": {
           "type": "card",
           "settings": {
-            "label": "Area",
-            "title": "[Area of use]",
-            "text": "[Short summary of the studies in this area, from Sigma]",
-            "link_label": "See studies",
-            "link": "#clinical-evidence"
+            "label": "",
+            "title": "Iron absorption",
+            "text": "The absorption of iron occurs mainly in the intestine, specifically in the duodenum. Certain acute or chronic pathological conditions can lead to malabsorption of iron introduced through diet.",
+            "link_label": "Read more",
+            "link": "/pages/iron-deficiency-101#iron-absorption"
+          }
+        },
+        "c4": {
+          "type": "card",
+          "settings": {
+            "label": "",
+            "title": "Low hemoglobin",
+            "text": "Hemoglobin is a protein that plays a very important role in our body: it facilitates the transport of oxygen in the blood. Low hemoglobin occurs when blood levels of this protein are below physiological levels. Among many causes, low hemoglobin may be due to an insufficient iron intake through diet or physiological conditions (pregnancy, menstruation).",
+            "link_label": "Read more",
+            "link": "/pages/iron-deficiency-101#low-hemoglobin"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "anchor": "use-cases",
+        "heading": "Where it is used.",
+        "note": "These four texts are on sideraliron.ca today. [Study summaries for each area, written for professionals, from Sigma]",
+        "columns": "2",
+        "style": "bone",
+        "numbered": false
+      }
+    },
+    "cases": {
+      "type": "info-cards",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "label": "Case study",
+            "title": "[Case study title]",
+            "text": "[Patient profile, what was given and the result, from Sigma]",
+            "link_label": "Read the case",
+            "link": ""
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "label": "Case study",
+            "title": "[Case study title]",
+            "text": "[Patient profile, what was given and the result, from Sigma]",
+            "link_label": "Read the case",
+            "link": ""
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "label": "Case study",
+            "title": "[Case study title]",
+            "text": "[Patient profile, what was given and the result, from Sigma]",
+            "link_label": "Read the case",
+            "link": ""
           }
         }
       },
@@ -122,9 +181,9 @@
         "c3"
       ],
       "settings": {
-        "anchor": "",
-        "heading": "By area of use.",
-        "note": "",
+        "anchor": "case-studies",
+        "heading": "Case studies.",
+        "note": "Each card is one case study. Cases need patient consent and Sigma sign-off before they go live.",
         "columns": "3",
         "style": "bone",
         "numbered": false
@@ -166,7 +225,8 @@
   "order": [
     "hero",
     "evidence",
-    "areas",
+    "uses",
+    "cases",
     "references"
   ]
 }
