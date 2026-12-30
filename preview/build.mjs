@@ -59,7 +59,8 @@ const ordered = store.collection_order.map((h) => products[h]);
 const collectionAll = { title: 'Shop all', handle: 'all', url: '/collections/all', description: '', products: ordered, products_count: ordered.length, all_products_count: ordered.length };
 const collections = { all: collectionAll, 'full-selection': collectionAll };
 
-const imageObject = (file) => (file ? { src: 'media/' + file, width: store.media[file]?.[0], height: store.media[file]?.[1], alt: '' } : null);
+// store.media[file] = [width, height, focal point]. The focal point stands in for the one set on the photo in Shopify Files
+const imageObject = (file) => (file ? { src: 'media/' + file, width: store.media[file]?.[0], height: store.media[file]?.[1], alt: '', presentation: { focal_point: store.media[file]?.[2] || null } } : null);
 const videoObject = (v) => (v ? { sources: [{ url: 'media/' + v.file, mime_type: 'video/mp4', format: 'mp4' }], preview_image: imageObject(v.poster), aspect_ratio: 16 / 9 } : null);
 
 /* Theme settings: defaults from settings_schema.json, values from settings_data.json */
@@ -227,7 +228,8 @@ function resolveSettings(defs = [], values = {}) {
 }
 async function renderSection(id, cfg, group) {
   const { body, schema } = splitSchema(read(path.join(THEME, 'sections', cfg.type + '.liquid')));
-  const override = store.preview_settings[cfg.type] || {}; // media that only exists in the preview
+  // media that only exists in the preview. "type" applies to every section of that type; "type@key" to one section in one template
+  const override = { ...(store.preview_settings[cfg.type] || {}), ...(store.preview_settings[cfg.type + '@' + id.split('__').pop()] || {}) };
   const settings = resolveSettings(schema.settings, { ...cfg.settings, ...override });
   const order = cfg.block_order || Object.keys(cfg.blocks || {});
   const blocks = order.map((bid) => {

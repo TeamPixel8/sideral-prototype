@@ -6,7 +6,6 @@
 {%- if section.settings.tone == 'blush' -%}{%- assign light = true -%}{%- endif -%}
 <section class="page-hero">
   <div class="page-hero__panel tone-{{ section.settings.tone }}">
-    {% render 'halo' %}
     <h1 class="h1">{{ section.settings.heading | default: page.title | default: blog.title | escape | newline_to_br }}</h1>
     {%- if section.settings.text != blank -%}
       <p class="lead">{% render 'copy', text: section.settings.text %}</p>

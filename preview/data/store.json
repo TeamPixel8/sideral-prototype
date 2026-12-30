@@ -35,6 +35,20 @@
     "sucrosome.webp": [
       654,
       619
+    ],
+    "photo-capsule.jpg": [
+      1600,
+      1066
+    ],
+    "photo-lab-microscope.jpg": [
+      1600,
+      842,
+      "35% 50%"
+    ],
+    "photo-lab-pipette.jpg": [
+      1600,
+      842,
+      "82% 60%"
     ]
   },
   "preview_settings": {
@@ -49,26 +63,19 @@
       "image": "hero-poster.jpg"
     },
     "science-teaser": {
-      "image": "sucrosome.webp"
+      "image": "photo-capsule.jpg"
     },
     "science-hero": {
       "image": "sucrosome.webp"
     },
-    "scroll-story": {
-      "image": "sucrosome.webp"
-    },
-    "pro-hero": {
-      "image": "sucrosome.webp"
-    },
     "gateway": {
-      "pro_image": "sucrosome.webp"
+      "pro_image": "photo-lab-pipette.jpg"
     },
-    "science-pathway": {
-      "_blocks": {
-        "r2": {
-          "image": "sucrosome.webp"
-        }
-      }
+    "pro-mechanism": {
+      "image": "photo-lab-pipette.jpg"
+    },
+    "photo-text": {
+      "image": "photo-lab-microscope.jpg"
     }
   },
   "menus": {

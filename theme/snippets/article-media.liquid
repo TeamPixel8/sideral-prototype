@@ -11,7 +11,6 @@
   {%- if article.image -%}
     <img src="{{ article.image | image_url: width: sizes }}" alt="{{ article.image.alt | escape }}" width="{{ article.image.width }}" height="{{ article.image.height }}" loading="lazy">
   {%- else -%}
-    {% render 'halo' %}
     <span class="chip chip--white article-media__tag xs"><mark class="todo">[Article image]</mark></span>
   {%- endif -%}
 </span>

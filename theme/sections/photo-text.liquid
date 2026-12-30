@@ -1,0 +1,46 @@
+{%- comment -%}
+  One large photo next to a short piece of text. Use it wherever a page needs a real photo.
+  The photo is cropped to fill its tile. To choose which part stays in view, set the focal point on the photo in Shopify (Content > Files). Pick which side it sits on (desktop only; on phones the photo is on top).
+{%- endcomment -%}
+{%- assign image = section.settings.image -%}
+<section class="section wrap">
+  <div class="photo-text{% if section.settings.side == 'right' %} photo-text--flip{% endif %}">
+    <div class="photo-text__media">
+      {%- if image -%}
+        <img src="{{ image | image_url: width: 1600 }}" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy"{% if image.presentation.focal_point %} style="object-position: {{ image.presentation.focal_point }}"{% endif %}>
+      {%- else -%}
+        <span class="chip chip--white xs"><mark class="todo">[Photo]</mark></span>
+      {%- endif -%}
+    </div>
+    <div class="photo-text__copy">
+      {%- if section.settings.label != blank -%}
+        <p class="label muted">{{ section.settings.label | escape }}</p>
+      {%- endif -%}
+      <h2 class="h3">{{ section.settings.heading | escape | newline_to_br }}</h2>
+      {%- if section.settings.text != blank -%}
+        <p>{% render 'copy', text: section.settings.text %}</p>
+      {%- endif -%}
+      {%- if section.settings.link_label != blank -%}
+        <a class="link" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label | escape }} {% render 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Photo with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "select", "id": "side", "label": "Photo side (desktop)", "default": "left", "options": [
+      { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }
+    ] },
+    { "type": "text", "id": "label", "label": "Small label" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Photo with text" }]
+}
+{% endschema %}

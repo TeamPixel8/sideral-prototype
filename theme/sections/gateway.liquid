@@ -26,7 +26,6 @@
 
   <div class="gateway__cards">
     <div class="gateway-card tone-red on-dark">
-      {% render 'halo' %}
       {%- if product.featured_image -%}
         <img class="gateway-card__art gateway-card__art--pack" src="{{ product.featured_image | image_url: width: 900 }}" alt="" width="{{ product.featured_image.width }}" height="{{ product.featured_image.height }}">
       {%- endif -%}
@@ -38,9 +37,8 @@
       </div>
     </div>
     <div class="gateway-card tone-ink on-dark">
-      {% render 'halo' %}
       {%- if pro_image -%}
-        <img class="gateway-card__art" src="{{ pro_image | image_url: width: 900 }}" alt="" width="{{ pro_image.width }}" height="{{ pro_image.height }}">
+        <img class="gateway-card__photo" src="{{ pro_image | image_url: width: 1400 }}" alt="" width="{{ pro_image.width }}" height="{{ pro_image.height }}"{% if pro_image.presentation.focal_point %} style="object-position: {{ pro_image.presentation.focal_point }}"{% endif %}>
       {%- endif -%}
       <p class="chip chip--glass"><span class="chip__dot" aria-hidden="true"></span>{{ section.settings.pro_label | escape }}</p>
       <h2 class="h3">{{ section.settings.pro_heading | escape | newline_to_br }}</h2>
@@ -68,7 +66,7 @@
     { "type": "text", "id": "shop_text", "label": "Text", "default": "Shop the range, subscribe, or find a pharmacy near you." },
     { "type": "text", "id": "shop_button", "label": "Button label", "default": "Shop SiderAL®" },
     { "type": "header", "content": "Card 2: healthcare professionals" },
-    { "type": "image_picker", "id": "pro_image", "label": "Picture" },
+    { "type": "image_picker", "id": "pro_image", "label": "Photo", "info": "Fills the professionals card. A dark photo works best, because white text sits on top of it." },
     { "type": "text", "id": "pro_label", "label": "Small label", "default": "For healthcare professionals" },
     { "type": "textarea", "id": "pro_heading", "label": "Heading", "default": "I’m a healthcare\nprofessional." },
     { "type": "text", "id": "pro_text", "label": "Text", "default": "Clinical evidence, dosing and ordering information." },

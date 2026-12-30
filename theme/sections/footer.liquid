@@ -4,7 +4,6 @@
 {%- endcomment -%}
 <footer class="footer panel-wrap">
   <div class="panel footer__panel tone-{{ section.settings.tone }}{% if section.settings.size == 'small' %} footer__panel--small{% endif %}">
-    {%- unless section.settings.size == 'small' -%}{% render 'halo' %}{%- endunless -%}
     <div class="footer__top">
       <h2 class="{% if section.settings.size == 'small' %}h5{% else %}display footer__heading{% endif %}">{{ section.settings.heading | escape | newline_to_br }}</h2>
       <div class="footer__actions">

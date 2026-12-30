@@ -1,7 +1,7 @@
 {%- comment -%}
   Professionals home page: how the ingredient works, kept short.
   Left: heading, one or two sentences and a link to the full Science page.
-  Middle: the sucrosome drawing on a small black tile.
+  Middle: a photo if one is chosen. If not, the sucrosome drawing on a small black tile.
   Right: up to three numbered steps (stomach, intestine, body). Each step is one block.
   The step text is a health claim: use only wording Sigma has approved.
 {%- endcomment -%}
@@ -16,7 +16,11 @@
         <a class="link" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label | escape }} {% render 'arrow' %}</a>
       {%- endif -%}
     </div>
-    {%- if section.settings.show_diagram -%}
+    {%- if section.settings.image -%}
+      <div class="pro-how__art pro-how__art--photo">
+        <img src="{{ section.settings.image | image_url: width: 800 }}" alt="{{ section.settings.image.alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" loading="lazy"{% if section.settings.image.presentation.focal_point %} style="object-position: {{ section.settings.image.presentation.focal_point }}"{% endif %}>
+      </div>
+    {%- elsif section.settings.show_diagram -%}
       <div class="pro-how__art tone-ink">{% render 'sucrosome-diagram' %}</div>
     {%- endif -%}
     <ol class="pro-how__steps">
@@ -40,7 +44,8 @@
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "text", "id": "link_label", "label": "Link text", "default": "Read the science" },
     { "type": "url", "id": "link", "label": "Link" },
-    { "type": "checkbox", "id": "show_diagram", "label": "Show the sucrosome drawing", "default": true }
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Shown in the middle. It is cropped to a square." },
+    { "type": "checkbox", "id": "show_diagram", "label": "Show the sucrosome drawing when there is no photo", "default": true }
   ],
   "blocks": [
     {

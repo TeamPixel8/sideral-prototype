@@ -23,7 +23,6 @@
         {%- endif -%}
       </div>
       <div class="hero-split__art">
-        {% render 'halo' %}
         {%- if image -%}
           <img src="{{ image | image_url: width: 900 }}" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" fetchpriority="high">
         {%- endif -%}

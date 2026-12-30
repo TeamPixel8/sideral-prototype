@@ -155,11 +155,23 @@
         "heading": "In their words.",
         "note": "Reviews from people who take it."
       }
+    },
+    "photo": {
+      "type": "photo-text",
+      "settings": {
+        "side": "left",
+        "label": "Made in Italy by PharmaNutra",
+        "heading": "Researched since 2003.",
+        "text": "PharmaNutra began its iron research in 2003 and secured the Sucrosomial® iron patent in 2010.",
+        "link_label": "See the science",
+        "link": "/pages/science"
+      }
     }
   },
   "order": [
     "main",
     "dosing",
+    "photo",
     "stories",
     "faq",
     "related"

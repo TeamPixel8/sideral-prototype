@@ -271,9 +271,31 @@ The shape and height of Shopify's buttons are set at the end of `assets/base.css
 | Analytics | Google tags (already on the live shop) | Add them again through the Google & YouTube app or Customer events, not in theme code |
 | Professional content behind a login | Custom work or an app | Not built |
 
+## Photos and graphics
+
+Rule: real photos first, graphics rarely.
+
+- The ring pattern is no longer used anywhere. `snippets/halo.liquid` was deleted.
+- The 3D sucrosome picture is used once, in the top panel of the Science page. The line drawing of the sucrosome is used only on the Science page.
+- Photo slots. Each one is a "Photo" setting in the theme editor:
+
+| Where | Section | Photo in the preview |
+| --- | --- | --- |
+| Home, "The iron is on the inside." | `sections/science-teaser.liquid` | A capsule being opened |
+| Product page, "Researched since 2003." | `sections/photo-text.liquid` (new, "Photo with text") | Lab bench with a SiderAL® box |
+| Welcome page, professionals card | `sections/gateway.liquid` | Pipette in the lab. A dark fade sits under the white text |
+| Professionals page, "How Sucrosomial® iron works." | `sections/pro-mechanism.liquid` | Pipette in the lab |
+
+- "Photo with text" can be added to any page in the theme editor. Use it when a page needs a photo.
+- The three lab photos come from the current sideraliron.ca site. In the preview they are in `preview/media/`. On the store: upload them in Content > Files, then pick them in each section.
+- Photos are cropped to fill their tile. To choose which part stays in view, set the focal point on the photo in Content > Files. The theme reads it.
+- "One sucrosome, three stops" on the Science page is now three text cards with no pictures.
+- Still needed: photos of people (lifestyle photos). Neither current site has any we can reuse.
+
 ## Things to check with the client
 
 - Insignia LT font: a web licence is needed before launch.
+- Lab photos (capsule, lab bench, pipette): taken from sideraliron.ca. Confirm Sigma or PharmaNutra owns them and they may be used on the new site.
 - Hero video: the clip in the prototype is a free stock clip from Mixkit (clip 33173). It is a stand-in. Check the licence terms, or replace it with the client's own footage, before launch. Other options are in `preview/hero-clip-options.jpg`.
 - Subscription saving: shown as `[0]%` until Sigma confirms the number.
 - Gocce P: the live shop sells it only as two packages for $49.98. The live description also talks about Forte INT. by mistake.
@@ -314,6 +336,7 @@ Notes:
 - 26 page types are in Figma, each at 1440 and 390 wide. The first nine: Home, Shop all, Product, Science, Where to buy, Professionals, Welcome, Blog, Article. Added after: FAQ, Contact, Quiz, Subscribe & Save, Iron deficiency 101, Clinical evidence, Use cases, Case studies, Pharmacy ordering, Wholesale, About, Cart, Search, Page not found, Collections list, Password, Policy. The professional side was later cut to four pages. Its current frames are at the right end of each page and start with "Professionals v2": Overview, Clinical evidence, Ordering, Contact, About. The older frames (Professionals, Clinical evidence, Use cases, Case studies, Pharmacy ordering, Wholesale, About) are still in the file and show the old layout.
 - One frame stands for each template. "About" covers both About pages and "Policy" covers all the policy pages. The gift card page is not in Figma.
 - The product card changed after the Figma frames were made. It is now one white card: the photo sits in a pink 4:3 tile, and the facts are one line of text instead of pills. Frames with product cards still show the old card.
+- The ring pattern was removed and photos were added after the Figma frames were made. All frames still show the rings. Frames for Home, Product, Science, Welcome and Professionals also show the old pictures.
 - The header changed after the Figma frames were made (top row with text tabs, taller main bar, round menu button on phones). The desktop Home frame has the designer's own draft of it. All other frames still show the old header.
 - The first nine frames were made before the footer details and the Where to buy pharmacy list changed. In those nine, the footer address, email and legal links, and the pharmacy list, are older than the site. The theme is correct.
 - Long text pages can be a few pixels taller in Figma than in the browser, because Figma rounds line heights to whole pixels.
