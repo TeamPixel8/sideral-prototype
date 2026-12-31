@@ -83,20 +83,34 @@
           <a class="header__cart" href="{{ routes.cart_url }}">{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
         {%- endunless -%}
         <button type="button" class="icon-btn" data-menu-open aria-haspopup="dialog" aria-label="{{ 'general.menu' | t }}">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/></svg>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="bar bar--1" d="M3.5 6h13"/><path class="bar bar--2" d="M3.5 10h13"/><path class="bar bar--3" d="M3.5 14h13"/></svg>
         </button>
       </div>
     </header>
   </div>
 </div>
 
+{%- comment -%}
+  Phone and tablet menu. It opens over the page.
+  - The top row is a copy of the header pill, in the same place and the same size, so the logo and
+    the button do not move when the menu opens. theme.js reads where the header is and passes it on.
+  - The cream sheet slides down from the top, the links follow one after the other,
+    and the three lines of the button turn into a cross. All of it is CSS (base.css, "Phone menu").
+{%- endcomment -%}
 <div class="menu" data-menu role="dialog" aria-modal="true" aria-label="{{ 'general.main_menu' | t }}" hidden>
+  <div class="menu__sheet" aria-hidden="true"></div>
   <div class="menu__top">
     <a class="header__logo" href="{{ home_url }}">{{ logo }}</a>
-    <button type="button" class="icon-btn" data-menu-close aria-label="{{ 'general.close' | t }}">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15"/></svg>
-    </button>
+    <div class="header__mobile">
+      {%- unless section.settings.professional -%}
+        <a class="header__cart" href="{{ routes.cart_url }}">{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
+      {%- endunless -%}
+      <button type="button" class="icon-btn" data-menu-close aria-label="{{ 'general.close' | t }}">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="bar bar--1" d="M3.5 6h13"/><path class="bar bar--2" d="M3.5 10h13"/><path class="bar bar--3" d="M3.5 14h13"/></svg>
+      </button>
+    </div>
   </div>
+  <div class="menu__body">
   {{ audience }}
   {%- unless section.settings.professional -%}
     <div data-predictive-wrap>
@@ -139,6 +153,7 @@
       <a href="{{ routes.cart_url }}">{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</a>
     </div>
   {%- endunless -%}
+  </div>
 </div>
 
 {%- unless section.settings.professional -%}

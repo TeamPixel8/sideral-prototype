@@ -271,6 +271,31 @@ The shape and height of Shopify's buttons are set at the end of `assets/base.css
 | Analytics | Google tags (already on the live shop) | Add them again through the Google & YouTube app or Customer events, not in theme code |
 | Professional content behind a login | Custom work or an app | Not built |
 
+## Movement (animations)
+
+All movement is in two places: the "MOTION" block at the end of `assets/base.css`, and "Movement on scroll" in `assets/theme.js`. No library.
+
+| What moves | How | Where |
+|---|---|---|
+| Phone menu | The cream sheet slides down from the top. The links fade in one after the other. The three lines of the button turn into a cross. Closing runs it backwards, faster | `base.css` "Phone menu", `theme.js` `openMenu` |
+| Top of each page | Heading, text and buttons rise in one after the other when the page loads. The hero photo settles in | CSS only |
+| Blocks further down | Cards, headings, tiles and rows fade up when they scroll into view. Blocks side by side come in one after the other | `theme.js` adds `data-reveal`, then `.is-in`, then removes both |
+| Ring pattern | Fades in, then turns very slowly (one turn in four minutes) | CSS only |
+| "How it works" steps | The thin line between the icons draws itself | CSS only |
+| Numbers | Short whole numbers ("150+", "14") count up once. Years do not | `theme.js` `countUp` |
+| Buttons, links, cards | Arrows nudge right on hover, buttons press in, product cards lift and the pack grows a little, small icons tilt | CSS only |
+| Questions (FAQ) | Open and close smoothly in browsers that support it (Chrome, Edge). In others they open at once | CSS only |
+| Page to page | A soft cross-fade in browsers that support it (Chrome, Edge, Safari 18.2+) | CSS only (`@view-transition`) |
+
+Good to know:
+
+- The phone menu's top row is a copy of the header pill (same place, same size, same padding, Cart link included). `theme.js` reads where the header is on screen and passes it to the menu as `--menu-y`. This is why the logo and the button do not move when the menu opens. If the header's size or padding changes, change `.menu__top` to match. The space around both comes from one value, `--header-pad`.
+- Nothing is hidden without JavaScript. Blocks that are already on screen when the page opens are never hidden, so nothing flashes.
+- With "reduce motion" turned on in the visitor's device, all of this is off.
+- To capture pages without movement (screenshots, Figma), add `?motion=off` to the address.
+- To add a new block type to the scroll movement, add its class to the `REVEAL` list in `theme.js`. To keep a block out of it, give it the attribute `data-no-reveal`.
+- The 3D sucrosome and the travelling dot on "Two routes" have their own movement and are left alone.
+
 ## 3D sucrosome (Science page)
 
 The "Four layers, one job." panel shows one sucrosome in 3D. This is custom code, not a Shopify feature.

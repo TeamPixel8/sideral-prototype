@@ -131,10 +131,24 @@
     button.hidden = false;
   });
 
+  /* The phone menu slides down. Its top row is a copy of the header, so it is first moved to
+     where the header is on screen: the logo and the button then stay exactly where they were. */
+  var menuTimer;
   function openMenu(open) {
     var menu = document.querySelector('[data-menu]');
     if (!menu) return;
-    menu.hidden = !open;
+    clearTimeout(menuTimer);
+    if (open) {
+      var header = document.querySelector('.header');
+      if (header) menu.style.setProperty('--menu-y', Math.max(8, header.getBoundingClientRect().top) + 'px');
+      menu.hidden = false;
+      void menu.offsetWidth; /* lets the browser draw the closed state first, so the slide can run */
+      menu.classList.add('is-open');
+    } else {
+      menu.classList.remove('is-open');
+      if (reduceMotion) menu.hidden = true;
+      else menuTimer = setTimeout(function () { menu.hidden = true; }, 420); /* after the sheet has gone back up */
+    }
     document.body.classList.toggle('menu-open', open);
     /* While the menu is open, the page behind it cannot be reached by keyboard or screen reader */
     document.querySelectorAll('main, .header-anchor, .topbar, footer, .announcement').forEach(function (el) { el.inert = open; });
@@ -239,6 +253,70 @@
   initSucrosomes();
   document.addEventListener('shopify:section:load', initSucrosomes);
   document.addEventListener('preview:page', initSucrosomes);
+
+  /* ---- Movement on scroll ----
+     Blocks that start below the screen fade up when they come into view (styles: base.css, "MOTION").
+     Nothing is hidden when: JavaScript is off, "reduce motion" is on, or the address has ?motion=off.
+     Blocks already on screen when the page opens are left alone, so nothing flashes. */
+  var REVEAL = '.section-head, .card-product, .card-quiz, .tile, .stat, .study, .trust__item, .retailer, .plan, .save-card, .milestone, ' +
+    '.story-quote, .story-video, .story-feature, .article-card, .article-row, .blog-featured, .faq details, .how-steps__copy, .how-steps__step, ' +
+    '.how-steps__refs, .photo-text__media, .photo-text__copy, .teaser__art, .teaser__copy, .pro-product, .talk, .journey, ' +
+    '.compare__intro, .compare__grid, .cta-card, .pharmacy, .product-callout, .author-box, .timeline__intro, .dosing__copy, .dose-table, .newsletter';
+  var SKIP = '.hero, .page-hero, .hero-split, .header-anchor, .menu, .search-panel, .product, .cart, .layers, footer, [data-no-reveal]';
+  var motionOn = !reduceMotion && 'IntersectionObserver' in window && !/[?&]motion=off/.test(location.search);
+  function reveal(el) {
+    revealWatcher.unobserve(el);
+    el.classList.add('is-in');
+    countUp(el.querySelector('.stat__value'));
+    /* when it has arrived, take our styles off again so hover effects run at their own speed */
+    setTimeout(function () { el.removeAttribute('data-reveal'); el.classList.remove('is-in'); el.style.removeProperty('--i'); }, 1700);
+  }
+  var revealWatcher = motionOn && new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) { if (entry.isIntersecting) reveal(entry.target); });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  /* Safety net: after a jump or a very fast scroll, a block can end up above the screen without ever
+     having been seen. Show those too, so nothing is still hidden when the visitor scrolls back up. */
+  var sweepQueued = false;
+  if (motionOn) window.addEventListener('scroll', function () {
+    if (sweepQueued) return;
+    sweepQueued = true;
+    setTimeout(function () {
+      sweepQueued = false;
+      [].forEach.call(document.querySelectorAll('[data-reveal]:not(.is-in)'), function (el) { if (el.getBoundingClientRect().top < window.innerHeight * 0.92) reveal(el); });
+    }, 250);
+  }, { passive: true });
+
+  function initMotion() {
+    if (!motionOn) return;
+    document.documentElement.classList.add('js-motion');
+    var all = [].slice.call(document.querySelectorAll(REVEAL)).filter(function (el) { return !el.closest(SKIP) && !el.hasAttribute('data-reveal'); });
+    var screen = window.innerHeight;
+    all.forEach(function (el) {
+      if (el.querySelector(REVEAL)) return;                         /* a block inside it moves instead */
+      if (el.getBoundingClientRect().top < screen * 0.95) return;   /* already on screen */
+      /* blocks side by side come in one after the other */
+      var order = 0, before = el.previousElementSibling;
+      while (before && order < 5) { if (before.matches(REVEAL)) order++; before = before.previousElementSibling; }
+      if (order) el.style.setProperty('--i', order);
+      el.setAttribute('data-reveal', '');
+      revealWatcher.observe(el);
+    });
+  }
+  /* Short whole numbers ("150+", "14") count up once. Years and anything else stay as they are. */
+  function countUp(el) {
+    if (!el) return;
+    var match = /^(\d{2,3})(\+?)$/.exec(el.textContent.trim());
+    if (!match) return;
+    var end = parseInt(match[1], 10), start = performance.now(), length = 1300;
+    (function frame(now) {
+      var t = Math.min(1, (now - start) / length), eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(end * eased) + match[2];
+      if (t < 1) requestAnimationFrame(frame);
+    })(start);
+  }
+  initMotion();
+  document.addEventListener('shopify:section:load', initMotion);
+  document.addEventListener('preview:page', initMotion);
 
   /* ---- Welcome page: returning visitors (only when switched on in the section settings) ---- */
   (function () {
