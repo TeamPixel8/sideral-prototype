@@ -296,6 +296,7 @@ Rule: real photos first, graphics rarely.
 - Photos are cropped to fill their tile. To choose which part stays in view, set the focal point on the photo in Content > Files. The theme reads it.
 - "One sucrosome, three stops" on the Science page is now three text cards with no pictures.
 - Still needed: real photos of people from Sigma, to replace the stock placeholders.
+- Icons: two small sets of line icons, used sparingly. `snippets/icon-service.liquid` (truck, arrows, cross, box, pin, check) for the three service messages under the home product cards and the where-to-buy rows on the home page. `snippets/icon-social.liquid` for the footer social links. Each is picked from a drop-down in the theme editor; a retailer logo, once uploaded, replaces the icon in its row.
 - Phone menu: one link per line. A sub-link that points to a product shows the product photo (Shopify gives the product in `link.object`). No setup needed: add product links to the menu in Navigation.
 
 ## Things to check with the client

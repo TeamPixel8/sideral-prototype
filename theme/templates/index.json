@@ -30,6 +30,7 @@
         "shipping": {
           "type": "message",
           "settings": {
+            "icon": "truck",
             "title": "Free shipping over $200",
             "text": "$9.99 in the GTA, $14.99 elsewhere in Canada."
           }
@@ -37,6 +38,7 @@
         "subscribe": {
           "type": "message",
           "settings": {
+            "icon": "repeat",
             "title": "Subscribe and save [0]%",
             "text": "Skip or cancel any time."
           }
@@ -44,6 +46,7 @@
         "pharmacies": {
           "type": "message",
           "settings": {
+            "icon": "pharmacy",
             "title": "Also in pharmacies",
             "text": "Ask your pharmacist or find one near you."
           }
@@ -238,6 +241,7 @@
         "r1": {
           "type": "retailer",
           "settings": {
+            "icon": "box",
             "name": "Online, from us",
             "text": "Ships across Canada.",
             "link_label": "Shop now",
@@ -247,6 +251,7 @@
         "r2": {
           "type": "retailer",
           "settings": {
+            "icon": "pharmacy",
             "name": "Shoppers Drug Mart",
             "text": "Selected stores in the GTA and Surrey, BC.",
             "link_label": "See stores",
@@ -256,6 +261,7 @@
         "r3": {
           "type": "retailer",
           "settings": {
+            "icon": "pharmacy",
             "name": "Origins Pharmacy",
             "text": "Three locations.",
             "link_label": "See stores",
@@ -265,6 +271,7 @@
         "r4": {
           "type": "retailer",
           "settings": {
+            "icon": "pin",
             "name": "Find a pharmacy",
             "text": "Search by city or postal code.",
             "link_label": "Search",

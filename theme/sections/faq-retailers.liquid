@@ -1,5 +1,6 @@
 {%- comment -%}
-  Two columns: questions on the left, where-to-buy tiles on the right.
+  Two columns: questions on the left, a where-to-buy list on the right.
+  Each where-to-buy row is one link. It shows the retailer logo, or a small icon when there is no logo.
   Questions use the browser's own <details> element, so they work without JavaScript.
 {%- endcomment -%}
 <section class="section wrap">
@@ -19,21 +20,29 @@
     </div>
     <div>
       <div class="section-head"><h2 class="h2">{{ section.settings.retailers_heading | escape }}</h2></div>
-      <ul class="retailers">
+      <ul class="buy-list">
         {%- for block in section.blocks -%}
           {%- if block.type == 'retailer' -%}
-            <li class="retailer" {{ block.shopify_attributes }}>
-              <span class="retailer__logo xs">
-                {%- if block.settings.logo -%}
-                  <img src="{{ block.settings.logo | image_url: width: 320 }}" alt="" width="{{ block.settings.logo.width }}" height="{{ block.settings.logo.height }}" loading="lazy">
-                {%- else -%}
-                  <mark class="todo">[logo]</mark>
-                {%- endif -%}
+            {%- capture row -%}
+              {%- if block.settings.logo -%}
+                <span class="buy-row__mark buy-row__mark--logo"><img src="{{ block.settings.logo | image_url: width: 160 }}" alt="" width="{{ block.settings.logo.width }}" height="{{ block.settings.logo.height }}" loading="lazy"></span>
+              {%- elsif block.settings.icon != 'none' -%}
+                <span class="buy-row__mark">{% render 'icon-service', icon: block.settings.icon %}</span>
+              {%- endif -%}
+              <span class="buy-row__text">
+                <span class="strong">{{ block.settings.name | escape }}</span>
+                {%- if block.settings.text != blank -%}<span class="small muted">{% render 'copy', text: block.settings.text %}</span>{%- endif -%}
               </span>
-              <p class="strong">{{ block.settings.name | escape }}</p>
-              <p class="small muted">{% render 'copy', text: block.settings.text %}</p>
-              {%- if block.settings.link_label != blank -%}
-                <a class="link" href="{{ block.settings.link | default: '#' }}">{{ block.settings.link_label | escape }}<span class="visually-hidden">: {{ block.settings.name | escape }}</span> {% render 'arrow' %}</a>
+            {%- endcapture -%}
+            <li {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}
+                <a class="buy-row" href="{{ block.settings.link }}">
+                  {{ row }}
+                  {%- if block.settings.link_label != blank -%}<span class="visually-hidden">{{ block.settings.link_label | escape }}</span>{%- endif -%}
+                  {% render 'arrow' %}
+                </a>
+              {%- else -%}
+                <div class="buy-row">{{ row }}</div>
               {%- endif -%}
             </li>
           {%- endif -%}
@@ -52,7 +61,7 @@
   "settings": [
     { "type": "text", "id": "faq_heading", "label": "Questions heading", "default": "Good questions." },
     { "type": "text", "id": "retailers_heading", "label": "Where to buy heading", "default": "Where to buy." },
-    { "type": "text", "id": "retailers_note", "label": "Note under the tiles" }
+    { "type": "text", "id": "retailers_note", "label": "Note under the list" }
   ],
   "blocks": [
     {
@@ -65,12 +74,22 @@
     },
     {
       "type": "retailer",
-      "name": "Where-to-buy tile",
+      "name": "Where-to-buy row",
       "settings": [
-        { "type": "image_picker", "id": "logo", "label": "Logo" },
+        { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Optional. Replaces the icon." },
+        {
+          "type": "select", "id": "icon", "label": "Icon (used when there is no logo)", "default": "pharmacy",
+          "options": [
+            { "value": "box", "label": "Box (online order)" },
+            { "value": "pharmacy", "label": "Cross (pharmacy)" },
+            { "value": "pin", "label": "Map pin" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "none", "label": "No icon" }
+          ]
+        },
         { "type": "text", "id": "name", "label": "Name", "default": "Retailer" },
         { "type": "text", "id": "text", "label": "Text" },
-        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "text", "id": "link_label", "label": "Link label", "info": "Not shown. Read out by screen readers." },
         { "type": "url", "id": "link", "label": "Link" }
       ]
     }

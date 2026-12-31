@@ -41,12 +41,12 @@
       {%- endfor -%}
     </div>
 
-    {%- comment -%} Social links come from Theme settings > Social. A link that is left empty does not show. {%- endcomment -%}
+    {%- comment -%} Social links come from Theme settings > Social. A link that is left empty does not show. Each one is an icon in a circle; the network name is read out by screen readers. {%- endcomment -%}
     {%- capture social -%}
-      {%- if settings.social_instagram_link != blank -%}<li><a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram<span class="visually-hidden"> {{ 'accessibility.new_tab' | t }}</span></a></li>{%- endif -%}
-      {%- if settings.social_linkedin_link != blank -%}<li><a href="{{ settings.social_linkedin_link }}" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> {{ 'accessibility.new_tab' | t }}</span></a></li>{%- endif -%}
-      {%- if settings.social_youtube_link != blank -%}<li><a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener">YouTube<span class="visually-hidden"> {{ 'accessibility.new_tab' | t }}</span></a></li>{%- endif -%}
-      {%- if settings.social_facebook_link != blank -%}<li><a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener">Facebook<span class="visually-hidden"> {{ 'accessibility.new_tab' | t }}</span></a></li>{%- endif -%}
+      {%- if settings.social_instagram_link != blank -%}<li><a href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">{% render 'icon-social', icon: 'instagram' %}<span class="visually-hidden">Instagram {{ 'accessibility.new_tab' | t }}</span></a></li>{%- endif -%}
+      {%- if settings.social_linkedin_link != blank -%}<li><a href="{{ settings.social_linkedin_link }}" target="_blank" rel="noopener">{% render 'icon-social', icon: 'linkedin' %}<span class="visually-hidden">LinkedIn {{ 'accessibility.new_tab' | t }}</span></a></li>{%- endif -%}
+      {%- if settings.social_youtube_link != blank -%}<li><a href="{{ settings.social_youtube_link }}" target="_blank" rel="noopener">{% render 'icon-social', icon: 'youtube' %}<span class="visually-hidden">YouTube {{ 'accessibility.new_tab' | t }}</span></a></li>{%- endif -%}
+      {%- if settings.social_facebook_link != blank -%}<li><a href="{{ settings.social_facebook_link }}" target="_blank" rel="noopener">{% render 'icon-social', icon: 'facebook' %}<span class="visually-hidden">Facebook {{ 'accessibility.new_tab' | t }}</span></a></li>{%- endif -%}
     {%- endcapture -%}
     {%- if social != blank -%}
       <div class="footer__social">

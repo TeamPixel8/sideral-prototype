@@ -17,8 +17,13 @@
     <ul class="trust">
       {%- for block in section.blocks -%}
         <li class="trust__item" {{ block.shopify_attributes }}>
-          <p class="strong">{% render 'copy', text: block.settings.title %}</p>
-          <p class="small muted">{% render 'copy', text: block.settings.text %}</p>
+          {%- if block.settings.icon != 'none' -%}
+            <span class="trust__icon">{% render 'icon-service', icon: block.settings.icon %}</span>
+          {%- endif -%}
+          <div>
+            <p class="strong">{% render 'copy', text: block.settings.title %}</p>
+            <p class="small muted">{% render 'copy', text: block.settings.text %}</p>
+          </div>
         </li>
       {%- endfor -%}
     </ul>
@@ -40,6 +45,18 @@
       "type": "message",
       "name": "Service message",
       "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "check",
+          "options": [
+            { "value": "truck", "label": "Truck (shipping)" },
+            { "value": "repeat", "label": "Arrows (subscription)" },
+            { "value": "pharmacy", "label": "Cross (pharmacy)" },
+            { "value": "box", "label": "Box" },
+            { "value": "pin", "label": "Map pin" },
+            { "value": "check", "label": "Check mark" },
+            { "value": "none", "label": "No icon" }
+          ]
+        },
         { "type": "text", "id": "title", "label": "Title", "default": "Free shipping over $200" },
         { "type": "text", "id": "text", "label": "Text" }
       ]
