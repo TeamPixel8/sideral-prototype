@@ -111,14 +111,25 @@
   {%- endunless -%}
   <ul class="menu__links">
     {%- for link in section.settings.menu.links -%}
+      {%- comment -%}
+        One link per line. A sub-link that points to a product shows that product's photo.
+        (In Shopify a menu link to a product carries the product in "link.object".)
+      {%- endcomment -%}
       <li>
-        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        <a class="menu__main" href="{{ link.url }}">{{ link.title | escape }} {% render 'arrow' %}</a>
         {%- if link.links.size > 0 -%}
-          <div class="menu__sub">
+          <ul class="menu__sub">
             {%- for child in link.links -%}
-              <a href="{{ child.url }}">{{ child.title | escape }}</a>
+              <li>
+                <a href="{{ child.url }}">
+                  {%- if child.type == 'product_link' and child.object.featured_image -%}
+                    <span class="menu__thumb"><img src="{{ child.object.featured_image | image_url: width: 160 }}" alt="" width="56" height="56" loading="lazy"></span>
+                  {%- endif -%}
+                  <span>{{ child.title | escape }}</span>
+                </a>
+              </li>
             {%- endfor -%}
-          </div>
+          </ul>
         {%- endif -%}
       </li>
     {%- endfor -%}

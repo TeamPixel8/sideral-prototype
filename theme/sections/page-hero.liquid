@@ -1,11 +1,12 @@
 {%- comment -%}
   Title panel for the top of a page: heading, short text, up to two buttons.
   Used at the top of most pages. The header floats over it.
+  Optional photo: a rounded tile on the right side of the panel on desktop, under the text on phones.
 {%- endcomment -%}
 {%- assign light = false -%}
 {%- if section.settings.tone == 'blush' -%}{%- assign light = true -%}{%- endif -%}
 <section class="page-hero">
-  <div class="page-hero__panel tone-{{ section.settings.tone }}">
+  <div class="page-hero__panel tone-{{ section.settings.tone }}{% if section.settings.image %} page-hero__panel--photo{% endif %}">
     <h1 class="h1">{{ section.settings.heading | default: page.title | default: blog.title | escape | newline_to_br }}</h1>
     {%- if section.settings.text != blank -%}
       <p class="lead">{% render 'copy', text: section.settings.text %}</p>
@@ -20,6 +21,11 @@
         {%- endif -%}
       </div>
     {%- endif -%}
+    {%- if section.settings.image -%}
+      <div class="page-hero__photo">
+        <img src="{{ section.settings.image | image_url: width: 1600 }}" alt="{{ section.settings.image.alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" fetchpriority="high"{% if section.settings.image.presentation.focal_point %} style="object-position: {{ section.settings.image.presentation.focal_point }}"{% endif %}>
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -30,6 +36,7 @@
     { "type": "select", "id": "tone", "label": "Colour", "default": "red", "options": [
       { "value": "red", "label": "Red" }, { "value": "blush", "label": "Light pink" }, { "value": "wine", "label": "Dark wine" }, { "value": "ink", "label": "Black" }
     ] },
+    { "type": "image_picker", "id": "image", "label": "Photo (optional)", "info": "Sits on the right side of the panel on desktop, under the text on phones. Cropped to fit: set the focal point on the photo in Content > Files." },
     { "type": "textarea", "id": "heading", "label": "Heading", "info": "Leave empty to use the page title." },
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "text", "id": "button_label", "label": "Button 1 label" },

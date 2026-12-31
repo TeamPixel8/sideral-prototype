@@ -285,12 +285,20 @@ Rule: real photos first, graphics rarely.
 | Product page, "Researched since 2003." | `sections/photo-text.liquid` (new, "Photo with text") | Lab bench with a SiderAL® box |
 | Welcome page, professionals card | `sections/gateway.liquid` | Pipette in the lab. A dark fade sits under the white text |
 | Professionals page, "How Sucrosomial® iron works." | `sections/pro-mechanism.liquid` | Pipette in the lab |
+| Home, "Once a day." | `sections/photo-text.liquid` | Stock: woman reading in a kitchen |
+| Shop all, title panel | `sections/main-collection.liquid` | Stock: two friends walking |
+| Subscribe & Save, title panel | `sections/page-hero.liquid` | Stock: parcel at a front door |
+| Where to buy, title panel | `sections/page-hero.liquid` | Stock: pharmacy street entrance |
+| Quiz, title panel | `sections/page-hero.liquid` | Stock: mother and son reading |
 
+- Any page title panel can take a photo ("Photo (optional)" in the section). Desktop: a rounded tile on the right, below the header. Phones: under the text. With no photo the panel looks as before.
+- The five stock photos are placeholders from Burst, Shopify's free stock library. File names start with `stock-` in `preview/media/`. Before launch, replace them with Sigma's own photos or check the Burst licence for each one. The people in them are models, not customers: do not put them next to reviews or claims.
 - "Photo with text" can be added to any page in the theme editor. Use it when a page needs a photo.
 - The three lab photos come from the current sideraliron.ca site. In the preview they are in `preview/media/`. On the store: upload them in Content > Files, then pick them in each section.
 - Photos are cropped to fill their tile. To choose which part stays in view, set the focal point on the photo in Content > Files. The theme reads it.
 - "One sucrosome, three stops" on the Science page is now three text cards with no pictures.
-- Still needed: photos of people (lifestyle photos). Neither current site has any we can reuse.
+- Still needed: real photos of people from Sigma, to replace the stock placeholders.
+- Phone menu: one link per line. A sub-link that points to a product shows the product photo (Shopify gives the product in `link.object`). No setup needed: add product links to the menu in Navigation.
 
 ## Things to check with the client
 
@@ -333,10 +341,10 @@ Notes:
 - Headings use Albert Sans SemiBold in Figma. On the site they use Insignia LT. Sizes and line breaks match.
 - The home hero shows the video's still image.
 - Layers are plain frames and text. No auto layout, styles, variables or components.
-- 26 page types are in Figma, each at 1440 and 390 wide. The first nine: Home, Shop all, Product, Science, Where to buy, Professionals, Welcome, Blog, Article. Added after: FAQ, Contact, Quiz, Subscribe & Save, Iron deficiency 101, Clinical evidence, Use cases, Case studies, Pharmacy ordering, Wholesale, About, Cart, Search, Page not found, Collections list, Password, Policy. The professional side was later cut to four pages. Its current frames are at the right end of each page and start with "Professionals v2": Overview, Clinical evidence, Ordering, Contact, About. The older frames (Professionals, Clinical evidence, Use cases, Case studies, Pharmacy ordering, Wholesale, About) are still in the file and show the old layout.
+- 26 page types are in Figma, each at 1440 and 390 wide. The first nine: Home, Shop all, Product, Science, Where to buy, Professionals, Welcome, Blog, Article. Added after: FAQ, Contact, Quiz, Subscribe & Save, Iron deficiency 101, Clinical evidence, Use cases, Case studies, Pharmacy ordering, Wholesale, About, Cart, Search, Page not found, Collections list, Password, Policy. The professional side was later cut to four pages, so Use cases, Case studies and Wholesale have no frame any more. The frames Professionals, Clinical evidence, Ordering (professionals), Contact (professionals) and About were remade to match.
 - One frame stands for each template. "About" covers both About pages and "Policy" covers all the policy pages. The gift card page is not in Figma.
 - The product card changed after the Figma frames were made. It is now one white card: the photo sits in a pink 4:3 tile, and the facts are one line of text instead of pills. Frames with product cards still show the old card.
-- The ring pattern was removed and photos were added after the Figma frames were made. All frames still show the rings. Frames for Home, Product, Science, Welcome and Professionals also show the old pictures.
+- The ring pattern was removed and photos were added after the Figma frames were made. Most frames still show the rings and none show the new photos (Home, Shop all, Product, Science, Welcome, Subscribe & Save, Where to buy, Quiz, Professionals). The phone menu also changed and has no frame yet.
 - The header changed after the Figma frames were made (top row with text tabs, taller main bar, round menu button on phones). The desktop Home frame has the designer's own draft of it. All other frames still show the old header.
 - The first nine frames were made before the footer details and the Where to buy pharmacy list changed. In those nine, the footer address, email and legal links, and the pharmacy list, are older than the site. The theme is correct.
 - Long text pages can be a few pixels taller in Figma than in the browser, because Figma rounds line heights to whole pixels.

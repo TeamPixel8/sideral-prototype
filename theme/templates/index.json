@@ -359,12 +359,24 @@
         "heading": "In their words.",
         "note": "Real customers, shared with their permission."
       }
+    },
+    "routine": {
+      "type": "photo-text",
+      "settings": {
+        "side": "right",
+        "label": "How to take it",
+        "heading": "Once a day.",
+        "text": "Forte INT. is one capsule a day with water. Folic is one sachet a day, dissolved in the mouth. Gocce P is 1 mL a day for children 1 to 12.",
+        "link_label": "Shop all",
+        "link": "/collections/all"
+      }
     }
   },
   "order": [
     "hero",
     "quiz",
     "products",
+    "routine",
     "save",
     "compare",
     "stories",

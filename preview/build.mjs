@@ -56,6 +56,11 @@ for (const p of Object.values(products)) {
   if (c.related) c.related = { value: c.related.value.map((h) => products[h]).filter(Boolean) };
 }
 const ordered = store.collection_order.map((h) => products[h]);
+// Menu links that point to a product carry the product itself, as on Shopify (link.type and link.object)
+for (const menu of Object.values(store.menus)) for (const top of menu.links || []) for (const l of [top, ...(top.links || [])]) {
+  const m = /^\/products\/(.+)$/.exec(decodeURI(l.url || ''));
+  if (m && products[m[1]]) { l.type = 'product_link'; l.object = products[m[1]]; }
+}
 const collectionAll = { title: 'Shop all', handle: 'all', url: '/collections/all', description: '', products: ordered, products_count: ordered.length, all_products_count: ordered.length };
 const collections = { all: collectionAll, 'full-selection': collectionAll };
 
@@ -228,8 +233,9 @@ function resolveSettings(defs = [], values = {}) {
 }
 async function renderSection(id, cfg, group) {
   const { body, schema } = splitSchema(read(path.join(THEME, 'sections', cfg.type + '.liquid')));
-  // media that only exists in the preview. "type" applies to every section of that type; "type@key" to one section in one template
-  const override = { ...(store.preview_settings[cfg.type] || {}), ...(store.preview_settings[cfg.type + '@' + id.split('__').pop()] || {}) };
+  // media that only exists in the preview. "type" applies to every section of that type; "type@key" to sections with that key; "type@template/key" to one section in one template
+  const key = id.split('__').pop(), ps = store.preview_settings;
+  const override = { ...(ps[cfg.type] || {}), ...(ps[cfg.type + '@' + key] || {}), ...(ps[cfg.type + '@' + (page?.template || '') + '/' + key] || {}) };
   const settings = resolveSettings(schema.settings, { ...cfg.settings, ...override });
   const order = cfg.block_order || Object.keys(cfg.blocks || {});
   const blocks = order.map((bid) => {

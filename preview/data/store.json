@@ -49,6 +49,31 @@
       1600,
       842,
       "82% 60%"
+    ],
+    "stock-kitchen.jpg": [
+      1600,
+      1067,
+      "55% 40%"
+    ],
+    "stock-friends-walking.jpg": [
+      1600,
+      1067,
+      "60% 55%"
+    ],
+    "stock-doorstep.jpg": [
+      1600,
+      1067,
+      "50% 45%"
+    ],
+    "stock-pharmacy.jpg": [
+      1200,
+      1800,
+      "50% 55%"
+    ],
+    "stock-reading.jpg": [
+      1600,
+      1068,
+      "45% 40%"
     ]
   },
   "preview_settings": {
@@ -74,8 +99,23 @@
     "pro-mechanism": {
       "image": "photo-lab-pipette.jpg"
     },
-    "photo-text": {
+    "photo-text@index/routine": {
+      "image": "stock-kitchen.jpg"
+    },
+    "photo-text@product/photo": {
       "image": "photo-lab-microscope.jpg"
+    },
+    "main-collection": {
+      "image": "stock-friends-walking.jpg"
+    },
+    "page-hero@page.subscribe/hero": {
+      "image": "stock-doorstep.jpg"
+    },
+    "page-hero@page.where-to-buy/hero": {
+      "image": "stock-pharmacy.jpg"
+    },
+    "page-hero@page.quiz/hero": {
+      "image": "stock-reading.jpg"
     }
   },
   "menus": {
