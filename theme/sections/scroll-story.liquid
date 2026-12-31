@@ -1,6 +1,6 @@
 {%- comment -%}
   Three text cards that tell the journey of one sucrosome: stomach, intestine, body.
-  Used on the Science page. No pictures: number, small label, heading and one line of text.
+  Used on the Science page. Each card: a line icon, its number, a small label, a heading and one line of text.
   Later idea (not built): pin the section and move through the cards as the visitor scrolls.
 {%- endcomment -%}
 <section class="section wrap">
@@ -10,8 +10,14 @@
       {%- assign tone = block.settings.tone -%}
       {%- if tone == 'dark' -%}{%- assign tone = section.settings.dark_tone -%}{%- endif -%}
       <li class="story-card tone-{{ tone }}{% unless tone == 'blush' %} on-dark{% endunless %}" {{ block.shopify_attributes }}>
-        <p class="story-card__top"><span class="story-card__num">{{ forloop.index | prepend: '0' }}</span><span class="label">{{ block.settings.label | escape }}</span></p>
+        <div class="story-card__top">
+          {%- if block.settings.icon != 'none' -%}
+            <span class="story-card__icon">{% render 'icon-body', icon: block.settings.icon %}</span>
+          {%- endif -%}
+          <span class="story-card__num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+        </div>
         <div class="story-card__copy">
+          <p class="label">{{ block.settings.label | escape }}</p>
           <h3 class="h4">{{ block.settings.title | escape }}</h3>
           <p>{% render 'copy', text: block.settings.text %}</p>
         </div>
@@ -33,6 +39,10 @@
     { "type": "stop", "name": "Card", "settings": [
       { "type": "select", "id": "tone", "label": "Colour", "default": "red", "options": [
         { "value": "red", "label": "Red" }, { "value": "dark", "label": "Dark" }, { "value": "blush", "label": "Light pink" }
+      ] },
+      { "type": "select", "id": "icon", "label": "Icon", "default": "stomach", "options": [
+        { "value": "stomach", "label": "Stomach" }, { "value": "intestine", "label": "Intestine" }, { "value": "blood", "label": "Drop of blood" },
+        { "value": "cell", "label": "Red blood cell" }, { "value": "capsule", "label": "Capsule" }, { "value": "none", "label": "No icon" }
       ] },
       { "type": "text", "id": "label", "label": "Small label", "default": "Stomach" },
       { "type": "text", "id": "title", "label": "Title", "default": "It stays whole." },

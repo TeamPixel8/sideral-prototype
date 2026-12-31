@@ -578,36 +578,64 @@ sup a { text-decoration: underline; text-underline-offset: 2px; }
 @media (min-width: 1100px) { .layers { grid-template-columns: minmax(0, 560px) minmax(0, 620px); justify-content: space-between; padding-block: 96px; } }
 
 /* ---------- Two routes ---------- */
-.routes { display: grid; gap: var(--gap); }
-.route { display: grid; gap: 24px; padding: 24px; border-radius: var(--r-lg); background: var(--white); }
-.route--ours { background: var(--red); color: var(--white); }
-.route__name { display: flex; align-items: center; gap: 16px; }
-.route__icon { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--blush-2); display: grid; place-items: center; }
-.route--ours .route__icon { background: none; }
-.route__label { display: block; margin-bottom: 4px; color: var(--muted); }
-.route--ours .route__label { color: var(--on-dark); }
-.route__stops { display: grid; gap: 20px; }
-.stop { position: relative; display: grid; gap: 6px; padding-left: 28px; }
-.stop::before { content: ""; position: absolute; left: 0; top: 7px; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #C9BDBA; background: var(--white); z-index: 1; }
-.stop::after { content: ""; position: absolute; left: 5.5px; top: 19px; bottom: -27px; width: 1px; background: #C9BDBA; }
-.stop:last-child::after { display: none; }
-.route--ours .stop::before { border-color: var(--white); }
-.route--ours .stop::after { background: rgba(255, 255, 255, .7); }
+/* "Two routes": a table. Phones first: grouped by stop, one card per route under each stop name */
+.journey { display: grid; gap: 8px; width: 100%; text-align: left; }
+.journey thead, .journey tbody, .journey tr { display: contents; }
+.journey th { font-weight: inherit; }
+.journey__corner, .journey__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.journey__stop { order: calc(var(--stop) * 10); display: flex; align-items: center; gap: 12px; }
+.journey__stop + .journey__stop { margin-top: 20px; }
+.journey__node { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--white); font-family: var(--font-display); font-size: 16px; line-height: 1; }
+.journey__cell { order: calc(var(--stop) * 10 + var(--route)); display: grid; gap: 6px; justify-items: start; padding: 16px 20px; border-radius: var(--r-md); background: var(--white); }
+.journey__cell::before { content: attr(data-route); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.journey__route--ours .journey__cell { background: var(--red); color: var(--white); }
+.journey__route--ours .journey__cell::before { color: var(--on-dark); }
+.journey__runner { display: none; }
 @media (min-width: 900px) {
-  .route { grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 40px; padding: 28px 56px 28px 32px; }
-  .route__stops { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .stop { padding: 28px 0 0; }
-  .stop::before { top: 0; }
-  .stop::after { left: 12px; right: -24px; top: 6px; bottom: auto; width: auto; height: 1px; }
+  /* Desktop: stop names once at the top on a line, each route is one rounded row */
+  .journey { grid-template-columns: 250px repeat(3, minmax(0, 1fr)); gap: 12px 0; container-type: inline-size; }
+  .journey__corner, .journey__name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+  .journey__corner { position: relative; }
+  .journey__stop, .journey__cell { order: 0; }
+  .journey__stop { position: relative; padding: 0 0 12px 28px; }
+  .journey__stop + .journey__stop { margin-top: 0; }
+  .journey__stop:not(:last-child)::after { content: ""; position: absolute; left: 80px; right: -16px; top: 20px; height: 1.5px; background: var(--line); }
+  .journey__stop .strong { position: relative; z-index: 1; padding-right: 12px; background: var(--cream); }
+  .journey__node { position: relative; z-index: 1; }
+  .journey__name, .journey__cell { padding: 28px; border-radius: 0; background: var(--white); }
+  .journey__name { display: flex; align-items: center; gap: 14px; border-radius: var(--r-lg) 0 0 var(--r-lg); }
+  .journey__cell { display: block; align-content: center; box-shadow: inset 1px 0 0 var(--line); }
+  .journey__cell:last-child { border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+  .journey__cell::before { content: none; }
+  .journey__label { display: block; margin-bottom: 4px; color: var(--muted); }
+  .journey__route--ours .journey__name, .journey__route--ours .journey__cell { background: var(--red); color: var(--white); }
+  .journey__route--ours .journey__cell { box-shadow: inset 1px 0 0 rgba(255, 255, 255, .28); }
+  .journey__route--ours .journey__label { color: var(--on-dark); }
+  /* The mark beside each name: plain iron is a bare dot, Sucrosomial iron is a dot inside a shell */
+  .journey__mark { flex: none; width: 14px; height: 14px; margin: 0 8px; border-radius: 50%; background: var(--muted); }
+  .journey__route--ours .journey__mark { background: var(--white); box-shadow: 0 0 0 4px var(--red), 0 0 0 6px var(--white); }
+  /* A small dot travels along the line from stop 1 to stop 3, and waits a moment at each stop */
+  .journey__runner { display: block; position: absolute; top: 14px; left: calc(100% + 42px); width: 12px; height: 12px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px var(--cream), 0 0 0 5px var(--red); opacity: 0; --journey-step: calc((100cqw - 250px) / 3); animation: journey-run 7s ease-in-out infinite; }
 }
+@keyframes journey-run {
+  0% { transform: translateX(0); opacity: 0; }
+  8% { transform: translateX(0); opacity: 1; }
+  42%, 50% { transform: translateX(var(--journey-step, 320px)); opacity: 1; }
+  84%, 92% { transform: translateX(calc(var(--journey-step, 320px) * 2)); opacity: 1; }
+  100% { transform: translateX(calc(var(--journey-step, 320px) * 2)); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .journey__runner { animation: none; } }
 
 /* ---------- Journey in three cards ---------- */
 .story-grid { display: grid; gap: var(--gap); }
-.story-card { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 56px; min-height: 260px; padding: 28px; border-radius: var(--r-xl); }
-.story-card__top { display: flex; align-items: baseline; gap: 12px; }
-.story-card__num { font-family: var(--font-display); font-size: 26px; line-height: 1; }
+.story-card { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 36px; padding: 28px; border-radius: var(--r-xl); }
+.story-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.story-card__icon { display: grid; place-items: center; width: 80px; height: 80px; border-radius: 50%; background: rgba(255, 255, 255, .14); }
+.tone-blush .story-card__icon { background: var(--white); color: var(--red); }
+.icon-body { width: 44px; height: 44px; }
+.story-card__num { margin-left: auto; font-family: var(--font-display); font-size: 20px; line-height: 1; opacity: .75; }
 .story-card__copy { display: grid; gap: 12px; }
-@media (min-width: 900px) { .story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .story-card { min-height: 300px; } }
+@media (min-width: 900px) { .story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .story-card { gap: 48px; } }
 
 /* ---------- Timeline ---------- */
 .timeline { display: grid; gap: 40px; }

@@ -1,0 +1,19 @@
+{%- comment -%}
+  Line icons for the stops on the Science page.
+  Usage: {% render 'icon-body', icon: 'stomach' %}
+  Icons: stomach, intestine, blood (a drop), cell (a red blood cell), capsule
+{%- endcomment -%}
+<svg class="icon-body" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {%- case icon -%}
+    {%- when 'stomach' -%}
+      <path d="M26 5v8c0 4 13 5 13 16 0 8-6 13-14 13-6 0-8-3-12-3-3 0-5 2-5 5"/><path d="M19 5v9c0 6-5 7-5 13 0 2 .5 3.5 1 4.5-6 .5-11 4-11 12"/>
+    {%- when 'intestine' -%}
+      <path d="M17 43v-4a4 4 0 0 0-4-4h-1a5 5 0 0 1-5-5V13a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v17a5 5 0 0 1-5 5h-7a4 4 0 0 0-4 4v4"/><path d="M15 16h16a3.5 3.5 0 0 1 0 7H17a3.5 3.5 0 0 0 0 7h12"/>
+    {%- when 'blood' -%}
+      <path d="M24 5S10 19.5 10 29.5a14 14 0 0 0 28 0C38 19.5 24 5 24 5Z"/><path d="M17 30a7 7 0 0 0 6 6.5"/>
+    {%- when 'cell' -%}
+      <ellipse cx="24" cy="24" rx="19" ry="14"/><ellipse cx="24" cy="24" rx="8" ry="4.5"/>
+    {%- else -%}
+      <g transform="rotate(-35 24 24)"><rect x="5" y="16" width="38" height="16" rx="8"/><path d="M24 16v16"/></g>
+  {%- endcase -%}
+</svg>

@@ -136,11 +136,8 @@
             "ours": false,
             "label": "Conventional",
             "name": "Iron salts",
-            "stop_1_title": "Stomach",
             "stop_1_text": "[client-approved claim]",
-            "stop_2_title": "Intestine",
             "stop_2_text": "[client-approved claim]",
-            "stop_3_title": "Bloodstream",
             "stop_3_text": "[client-approved claim]"
           }
         },
@@ -150,11 +147,8 @@
             "ours": true,
             "label": "SiderAL®",
             "name": "Sucrosomial® iron",
-            "stop_1_title": "Stomach",
             "stop_1_text": "[client-approved claim]",
-            "stop_2_title": "Intestine",
             "stop_2_text": "[client-approved claim]",
-            "stop_3_title": "Bloodstream",
             "stop_3_text": "[client-approved claim]"
           }
         }
@@ -166,7 +160,10 @@
       "settings": {
         "anchor": "the-journey",
         "heading": "Two routes through the body.",
-        "note": "The same three stops, side by side. Each line below needs an approved claim and a source."
+        "note": "The same three stops, side by side. Each line needs an approved claim and a source.",
+        "stop_1": "Stomach",
+        "stop_2": "Intestine",
+        "stop_3": "Bloodstream"
       }
     },
     "story": {
@@ -175,6 +172,7 @@
         "s1": {
           "type": "stop",
           "settings": {
+            "icon": "stomach",
             "tone": "red",
             "label": "Stomach",
             "title": "It stays whole.",
@@ -184,6 +182,7 @@
         "s2": {
           "type": "stop",
           "settings": {
+            "icon": "intestine",
             "tone": "dark",
             "label": "Intestine",
             "title": "It gets absorbed.",
@@ -193,6 +192,7 @@
         "s3": {
           "type": "stop",
           "settings": {
+            "icon": "cell",
             "tone": "blush",
             "label": "Body",
             "title": "It goes to work.",
