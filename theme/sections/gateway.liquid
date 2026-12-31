@@ -36,7 +36,7 @@
         <a class="btn btn--white" href="{{ routes.root_url }}" data-gateway-choice="shop">{{ section.settings.shop_button | escape }} {% render 'arrow' %}</a>
       </div>
     </div>
-    <div class="gateway-card tone-ink on-dark">
+    <div class="gateway-card tone-wine on-dark">
       {%- if pro_image -%}
         <img class="gateway-card__photo" src="{{ pro_image | image_url: width: 1400 }}" alt="" width="{{ pro_image.width }}" height="{{ pro_image.height }}"{% if pro_image.presentation.focal_point %} style="object-position: {{ pro_image.presentation.focal_point }}"{% endif %}>
       {%- endif -%}

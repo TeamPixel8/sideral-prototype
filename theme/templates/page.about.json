@@ -4,7 +4,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "tone": "ink",
+        "tone": "wine",
         "heading": "",
         "text": ""
       }
@@ -19,7 +19,7 @@
         "c1": {
           "type": "card",
           "settings": {
-            "tone": "ink",
+            "tone": "wine",
             "label": "The technology",
             "heading": "Inside the sucrosome.",
             "text": "How Sucrosomial® iron is built and absorbed.",

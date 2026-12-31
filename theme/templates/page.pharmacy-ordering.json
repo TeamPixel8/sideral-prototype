@@ -4,7 +4,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "tone": "ink",
+        "tone": "wine",
         "heading": "Ordering.",
         "text": "SiderAL® is available to all pharmacies through McKesson, and to many through LPG Logistics and the Shoppers Drug Mart distribution centres.",
         "button_label": "Order numbers",
@@ -53,7 +53,7 @@
         "c1": {
           "type": "card",
           "settings": {
-            "tone": "ink",
+            "tone": "wine",
             "label": "Wholesale",
             "heading": "Buying for a clinic or a chain?",
             "text": "[Who can open a wholesale account, the minimum order and the terms, from Sigma]",

@@ -1,10 +1,10 @@
 {%- comment -%}
-  Professionals home page, top panel (black, kept short): small label, heading, one line of text,
+  Professionals home page, top panel (dark red, kept short): small label, heading, one line of text,
   an optional claim line, an optional photo, then up to three "jump" links to the parts of the page people come for.
   Each jump link is one block. With a photo, the jump links sit in one row under the text and photo on desktop.
 {%- endcomment -%}
 <section class="page-hero" id="overview">
-  <div class="page-hero__panel tone-ink on-dark pro-top{% if section.settings.image %} pro-top--photo{% endif %}">
+  <div class="page-hero__panel tone-wine on-dark pro-top{% if section.settings.image %} pro-top--photo{% endif %}">
     <div class="pro-top__copy">
       {%- if section.settings.label != blank -%}
         <p class="chip chip--glass"><span class="chip__dot" aria-hidden="true"></span>{{ section.settings.label | escape }}</p>

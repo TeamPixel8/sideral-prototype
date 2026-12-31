@@ -69,7 +69,7 @@ The blog in the preview is a sample: seven real article titles, placeholder text
 | Layout file | Used by | What is different |
 | --- | --- | --- |
 | `layout/theme.liquid` | All shop pages | Shop header and red footer |
-| `layout/theme.professionals.liquid` | Professionals page, its three sub-pages (Clinical evidence, Ordering, Contact) and the two About pages | Professional menu, "Pro" label, no cart, black footer. Set in `sections/header-pro-group.json` and `footer-pro-group.json` |
+| `layout/theme.professionals.liquid` | Professionals page, its three sub-pages (Clinical evidence, Ordering, Contact) and the two About pages | Professional menu, "Pro" label, no cart, dark red footer. Set in `sections/header-pro-group.json` and `footer-pro-group.json` |
 | `layout/theme.bare.liquid` | Welcome page | No header, no footer |
 | `layout/password.liquid` | Password page | No header, no footer |
 
@@ -299,7 +299,7 @@ Rule: real photos first, graphics rarely.
 | Home, "The iron is on the inside." | `sections/science-teaser.liquid` | A capsule being opened |
 | Product page, "Researched since 2003." | `sections/photo-text.liquid` (new, "Photo with text") | Lab bench with a SiderAL® box |
 | Welcome page, professionals card | `sections/gateway.liquid` | Pipette in the lab. A dark fade sits under the white text |
-| Professionals page, "How Sucrosomial® iron works." | `sections/pro-mechanism.liquid` | Pipette in the lab |
+| Professionals page, "How Sucrosomial® iron works." | `sections/pro-mechanism.liquid` | None by default (optional; a photo makes the section taller) |
 | Professionals page, top panel | `sections/pro-hero.liquid` | Hands opening a capsule (also used on the home page; needs its own photo) |
 | Science, top panel | `sections/science-hero.liquid` | Lab bench with a SiderAL® box (same photo as the product page) |
 | Home, "Once a day." | `sections/photo-text.liquid` | Stock: woman reading in a kitchen |
@@ -337,7 +337,8 @@ Rule: real photos first, graphics rarely.
 - Clinical evidence, Ordering (wholesale card) and About pages: the layouts are ready, most of the text is still to come from Sigma.
 - The professional side has four pages: Overview, Clinical evidence, Ordering, Contact. Use cases and Case studies are now parts of Clinical evidence (`#use-cases`, `#case-studies`). Wholesale is a card on Ordering (`#wholesale`) that leads to the professional Contact page. The footer on these pages uses "Heading size: Small".
 - Blog: article pictures, summaries, dates, and a short bio for Dr Rozario.
-- Professionals home page, "How Sucrosomial® iron works.": a dark red panel with a large photo on the left, three steps with icons (`snippets/icon-body.liquid`) and a numbered reference list. A step can carry a reference number; it links to that line in the list. The wording is taken from the current site (sideraliron.ca, Sucrosomial® Technology pages), shortened but not reworded. Sigma must still approve it for the new site.
+- Professionals home page, "How Sucrosomial® iron works.": a dark red panel with three steps side by side, each with an icon (`snippets/icon-body.liquid`) and a numbered reference list. A step can carry a reference number; it links to that line in the list. The wording is taken from the current site (sideraliron.ca, Sucrosomial® Technology pages), shortened but not reworded. Sigma must still approve it for the new site.
+- Colour of the professional side: dark red (`--wine`) for the top panels, the "How it works" panel, the contact band and the footer. It was black before. The colour is a setting on each of those sections, so it can be changed in the theme editor.
 - Professionals home page, top panel: an optional photo. With a photo, the three jump links sit in one row under the text and photo on desktop.
 - Professionals home page, resource cards: each card can have a small icon (`snippets/icon-service.liquid`).
 - Where the numbers come from: "150+ clinical studies" and "14 patents" are from pharmanutra-us.com. "2010, Sucrosomial® Technology introduced" and "2016, Readers Ingredient of the Year" are from sideraliron.ca. The three study references are cited on sideraliron.ca. The dates 2003 (research begins) and 2005 (launch in Italy) were not found on either site and are tagged to confirm.

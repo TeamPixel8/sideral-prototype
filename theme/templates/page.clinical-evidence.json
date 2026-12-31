@@ -4,7 +4,7 @@
     "hero": {
       "type": "page-hero",
       "settings": {
-        "tone": "ink",
+        "tone": "wine",
         "heading": "Clinical evidence.",
         "text": "[One or two lines on the evidence base for Sucrosomial® iron, from Sigma]",
         "button_label": "Studies",
