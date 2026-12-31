@@ -527,9 +527,12 @@ sup a { text-decoration: underline; text-underline-offset: 2px; }
 .page-hero .hero-split__copy .lead { max-width: 560px; }
 .hero-split__art { position: relative; width: min(100%, 560px); aspect-ratio: 1; margin-inline: auto; display: grid; place-items: center; }
 .hero-split__art img { position: relative; width: 62%; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .35)); }
+.hero-split__art--photo { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-lg); }
+.hero-split__art--photo img { width: 100%; height: 100%; object-fit: cover; filter: none; }
 @media (min-width: 1100px) {
   .hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 48px; }
   .page-hero__panel:has(.hero-split) { padding-block: 112px 24px; }
+  .page-hero__panel:has(.hero-split__art--photo) { padding-block: 136px 48px; }
 }
 
 /* ---------- Numbered cards and resource cards ---------- */
@@ -543,6 +546,34 @@ sup a { text-decoration: underline; text-underline-offset: 2px; }
 .diagram { width: 100%; height: auto; }
 .layers { display: grid; gap: 32px; padding-block: 48px; align-items: center; }
 .layers__art { width: min(100%, 520px); margin-inline: auto; }
+/* The stage is a square. It holds the flat drawing (fallback), the 3D canvas, and the label with its pointer line */
+.layers__stage { position: relative; aspect-ratio: 1; }
+.layers__stage::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 170, 80, .2), rgba(255, 170, 80, 0)); opacity: 0; transition: opacity .6s ease; }
+.layers__stage::after { content: ""; position: absolute; left: 24%; right: 24%; bottom: 3%; height: 7%; border-radius: 50%; background: rgba(0, 0, 0, .45); filter: blur(16px); opacity: 0; transition: opacity .6s ease; }
+.layers__flat { position: absolute; inset: 6%; transition: opacity .3s ease; }
+.layers__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.layers__stage canvas:active { cursor: grabbing; }
+.layers__pointer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+/* The pointer line is white with a dark edge, so it shows on the pale layers and on the dark panel */
+.layers__pointer polyline { stroke: var(--white); stroke-width: 1.5; stroke-linejoin: round; }
+.layers__pointer .layers__pointer-edge { stroke: rgba(59, 10, 18, .7); stroke-width: 4; }
+.layers__pointer circle { fill: var(--white); stroke: rgba(59, 10, 18, .7); stroke-width: 2.5; }
+.layers__label { position: absolute; top: 3%; right: 0; display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 999px; background: var(--white); color: var(--ink); font-weight: 600; font-size: 15px; line-height: 1.2; pointer-events: none; opacity: 0; }
+.layers__label-number { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--red); color: var(--white); font-size: 12px; }
+.layers__hint { margin-top: 8px; text-align: center; color: var(--on-dark); visibility: hidden; }
+.layers.is-loading .layers__flat, .layers.is-3d .layers__flat { opacity: 0; }
+.layers.is-3d .layers__stage canvas, .layers.is-3d .layers__pointer, .layers.is-3d .layers__stage::before, .layers.is-3d .layers__stage::after { opacity: 1; }
+.layers.is-3d .layers__hint { visibility: visible; }
+.layers.is-3d .layers__label.is-in { opacity: 1; animation: layer-label .35s ease both; }
+@keyframes layer-label { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .layers.is-3d .layers__label.is-in { animation: none; } }
+/* The list of layers is a set of buttons: the picked one is filled */
+.steps--pick > li { display: block; }
+.steps--pick .step { width: 100%; text-align: left; font: inherit; color: inherit; background: transparent; cursor: pointer; transition: background-color .2s ease, border-color .2s ease; }
+.steps--pick .step::before { background: transparent; color: inherit; transition: background-color .2s ease, color .2s ease; }
+.steps--pick .step:hover { border-color: rgba(255, 255, 255, .7); }
+.steps--pick .step[aria-pressed="true"] { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .7); }
+.steps--pick .step[aria-pressed="true"]::before { background: var(--white); color: var(--red); }
 .layers__copy { display: grid; gap: 20px; justify-items: start; }
 @media (min-width: 1100px) { .layers { grid-template-columns: minmax(0, 560px) minmax(0, 620px); justify-content: space-between; padding-block: 96px; } }
 

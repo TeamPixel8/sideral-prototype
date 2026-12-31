@@ -209,6 +209,37 @@
   document.addEventListener('shopify:section:load', buildToc);
   document.addEventListener('preview:page', buildToc);
 
+  /* ---- Science page: the 3D sucrosome and its list of layers ----
+     The list buttons work on their own. The 3D file (assets/sucrosome-3d.js) is large,
+     so it is loaded only when the section comes near the screen. */
+  function initSucrosomes() {
+    document.querySelectorAll('[data-sucrosome]').forEach(function (root) {
+      if (root.sucrosomeReady) return;
+      root.sucrosomeReady = true;
+      var buttons = root.querySelectorAll('[data-layer]');
+      buttons.forEach(function (button, index) {
+        button.addEventListener('click', function () {
+          buttons.forEach(function (other) { other.setAttribute('aria-pressed', other === button ? 'true' : 'false'); });
+          root.dispatchEvent(new CustomEvent('sucrosome:select', { detail: { index: index } }));
+        });
+      });
+      var file = root.getAttribute('data-sucrosome');
+      if (!file || !('IntersectionObserver' in window)) return;
+      var watcher = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        watcher.disconnect();
+        root.classList.add('is-loading');
+        import(new URL(file, document.baseURI).href)
+          .then(function (module) { module.default(root); })
+          .catch(function () { root.classList.remove('is-loading'); });
+      }, { rootMargin: '600px' });
+      watcher.observe(root);
+    });
+  }
+  initSucrosomes();
+  document.addEventListener('shopify:section:load', initSucrosomes);
+  document.addEventListener('preview:page', initSucrosomes);
+
   /* ---- Welcome page: returning visitors (only when switched on in the section settings) ---- */
   (function () {
     var gateway = document.querySelector('[data-gateway][data-gateway-redirect]');

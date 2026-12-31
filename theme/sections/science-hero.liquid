@@ -1,5 +1,6 @@
 {%- comment -%}
-  Science page, top panel: label, heading, short text and jump links on the left, sucrosome picture on the right.
+  Science page, top panel: label, heading, short text and jump links on the left, a photo on the right.
+  The sucrosome itself is shown once on this page, in the 3D "Science: layers" section, so the top panel uses a photo.
   Each jump link goes to a section lower on the page. The "Jump to" value must match that section's "Section name for links".
 {%- endcomment -%}
 {%- assign image = section.settings.image -%}
@@ -22,11 +23,11 @@
           </ul>
         {%- endif -%}
       </div>
-      <div class="hero-split__art">
-        {%- if image -%}
-          <img src="{{ image | image_url: width: 900 }}" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" fetchpriority="high">
-        {%- endif -%}
-      </div>
+      {%- if image -%}
+        <div class="hero-split__art{% if section.settings.image_style == 'photo' %} hero-split__art--photo{% endif %}">
+          <img src="{{ image | image_url: width: 1200 }}" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" fetchpriority="high"{% if image.presentation.focal_point %} style="object-position: {{ image.presentation.focal_point }}"{% endif %}>
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </section>
@@ -38,7 +39,14 @@
     { "type": "text", "id": "label", "label": "Small label", "default": "The science" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "How Sucrosomial® iron works." },
     { "type": "textarea", "id": "text", "label": "Text" },
-    { "type": "image_picker", "id": "image", "label": "Picture", "info": "Sucrosome picture with a transparent background." }
+    { "type": "image_picker", "id": "image", "label": "Picture" },
+    {
+      "type": "select", "id": "image_style", "label": "Picture type", "default": "photo",
+      "options": [
+        { "value": "photo", "label": "Photo (fills a rounded tile)" },
+        { "value": "cutout", "label": "Cut-out with a transparent background" }
+      ]
+    }
   ],
   "blocks": [
     { "type": "link", "name": "Jump link", "settings": [

@@ -1,7 +1,21 @@
-{%- comment -%} Science page, dark panel: drawing of the sucrosome on the left, its layers as a numbered list on the right. {%- endcomment -%}
+{%- comment -%}
+  Science page, dark panel: a 3D sucrosome on the left, its layers as a list of buttons on the right.
+
+  - Picking a layer (in the list, or by clicking the 3D ball) fades the layers outside it and shows a label on the ball.
+  - The 3D ball is drawn by assets/sucrosome-3d.js. theme.js loads that file only when this section comes near the screen.
+  - Without JavaScript or WebGL the flat drawing shows instead, and the list still reads as plain text.
+  - The order of the layer blocks must be: outer shell first, iron core last. The 3D ball has four layers.
+{%- endcomment -%}
 <section class="section panel-wrap" id="{{ section.settings.anchor | handleize }}">
-  <div class="panel tone-wine on-dark layers">
-    <div class="layers__art">{% render 'sucrosome-diagram' %}</div>
+  <div class="panel tone-wine on-dark layers" data-sucrosome="{{ 'sucrosome-3d.js' | asset_url }}">
+    <div class="layers__art">
+      <div class="layers__stage" data-sucrosome-stage>
+        <div class="layers__flat">{% render 'sucrosome-diagram' %}</div>
+        <svg class="layers__pointer" data-sucrosome-pointer aria-hidden="true" focusable="false"><polyline class="layers__pointer-edge" data-sucrosome-line fill="none"/><polyline data-sucrosome-line fill="none"/><circle data-sucrosome-dot r="4.5"/></svg>
+        <p class="layers__label" data-sucrosome-label aria-hidden="true"><span class="layers__label-number" data-number></span><span data-name></span></p>
+      </div>
+      <p class="xs layers__hint" aria-hidden="true">{{ 'general.sucrosome_hint' | t }}</p>
+    </div>
     <div class="layers__copy">
       {%- if section.settings.label != blank -%}
         <p class="chip chip--glass"><span class="chip__dot" aria-hidden="true"></span>{{ section.settings.label | escape }}</p>
@@ -10,10 +24,12 @@
       {%- if section.settings.text != blank -%}
         <p>{% render 'copy', text: section.settings.text %}{% if section.settings.footnote != blank %} <sup><a href="#ref-{{ section.settings.footnote | escape }}">{{ section.settings.footnote | escape }}</a></sup>{% endif %}</p>
       {%- endif -%}
-      <ol class="steps">
+      <ol class="steps steps--pick">
         {%- for block in section.blocks -%}
-          <li class="step" {{ block.shopify_attributes }}>
-            <span><span class="step__title">{{ block.settings.title | escape }}</span><span class="step__text">{% render 'copy', text: block.settings.text %}</span></span>
+          <li {{ block.shopify_attributes }}>
+            <button type="button" class="step" data-layer aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+              <span><span class="step__title" data-layer-name>{{ block.settings.title | escape }}</span><span class="step__text">{% render 'copy', text: block.settings.text %}</span></span>
+            </button>
           </li>
         {%- endfor -%}
       </ol>

@@ -271,13 +271,27 @@ The shape and height of Shopify's buttons are set at the end of `assets/base.css
 | Analytics | Google tags (already on the live shop) | Add them again through the Google & YouTube app or Customer events, not in theme code |
 | Professional content behind a login | Custom work or an app | Not built |
 
+## 3D sucrosome (Science page)
+
+The "Four layers, one job." panel shows one sucrosome in 3D. This is custom code, not a Shopify feature.
+
+- What people can do: drag the ball to turn it, and pick a layer in the list or on the ball. The layers outside the picked one fade, and a label points at it.
+- Files: `sections/science-layers.liquid` (markup), `assets/sucrosome-3d.js` (the 3D drawing, built file), `src/sucrosome-3d.js` (its source), a short loader in `assets/theme.js`, styles under "Sucrosome drawing and its layers" in `assets/base.css`.
+- To change the 3D drawing: edit `src/sucrosome-3d.js`, then run `npm run build:3d`. Do not edit `assets/sucrosome-3d.js` by hand. Colours, layer sizes and the resting angle are at the top of the source file.
+- It uses the three.js library, bundled into the file. Size: about 560 KB (about 145 KB when the server compresses it). It loads only on this section, and only when the section comes near the screen.
+- Layer blocks must be in this order: outer shell first, iron core last. The ball always has four layers.
+- Fallbacks: with no WebGL or no JavaScript the flat drawing shows and the list is still readable. With "reduce motion" switched on in the device settings, the ball does not move by itself.
+- The canvas is hidden from screen readers. The list of buttons holds the same information.
+- Client check: the look of each layer (colours, thickness, beads) is an illustration. PharmaNutra or Sigma should confirm it is a fair picture of the sucrosome.
+- The sucrosome picture is used once on the Science page. The top panel uses a photo instead.
+
 ## Photos and graphics
 
 Rule: real photos first, graphics rarely.
 
 - The ring pattern is used in one place only: the top right corner of the coloured title panel at the top of a page (`snippets/halo.liquid`). One switch turns it off for the whole site: Theme settings > Brand > "Show the ring pattern in page title panels".
 - Title panels have no photos. Photos go in "Photo with text" bands lower on the page.
-- The 3D sucrosome picture is used once, in the top panel of the Science page. The line drawing of the sucrosome is used only on the Science page.
+- The sucrosome is shown once on the Science page, as the 3D model in "Four layers, one job." (see "3D sucrosome" above). The flat line drawing is only its fallback, and is also on the professionals page when no photo is set.
 - Photo slots. Each one is a "Photo" setting in the theme editor:
 
 | Where | Section | Photo in the preview |
@@ -286,6 +300,7 @@ Rule: real photos first, graphics rarely.
 | Product page, "Researched since 2003." | `sections/photo-text.liquid` (new, "Photo with text") | Lab bench with a SiderAL® box |
 | Welcome page, professionals card | `sections/gateway.liquid` | Pipette in the lab. A dark fade sits under the white text |
 | Professionals page, "How Sucrosomial® iron works." | `sections/pro-mechanism.liquid` | Pipette in the lab |
+| Science, top panel | `sections/science-hero.liquid` | Lab bench with a SiderAL® box (same photo as the product page) |
 | Home, "Once a day." | `sections/photo-text.liquid` | Stock: woman reading in a kitchen |
 | Shop all, "Delivered across Canada." (under the products) | `sections/photo-text.liquid` | Stock: parcel at a front door |
 | Subscribe & Save, "One less thing to remember." | `sections/photo-text.liquid` | Stock: two friends walking |

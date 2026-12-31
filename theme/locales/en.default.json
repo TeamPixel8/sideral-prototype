@@ -21,7 +21,8 @@
     "next": "Next",
     "pro": "Pro",
     "follow": "Follow SiderAL®",
-    "search": "Search"
+    "search": "Search",
+    "sucrosome_hint": "Drag to turn it. Pick a layer to look inside."
   },
   "products": {
     "add_to_cart": "Add to cart",
