@@ -16,7 +16,10 @@ The preview site on Vercel shows a "Coming soon" page to everyone. The real page
 - See the locked page again after you are in: open `/lock`.
 - Open the site to everyone again: delete `middleware.js`, then commit and push.
 - This does not touch the Shopify store. The theme has its own password page (`templates/password.json`), which Shopify shows when the store password is on.
-- Not covered: this repository is public on GitHub, so the theme code can still be read there. Older Vercel deployment links may also still open; they can be deleted in the Vercel dashboard.
+- Changing the password also signs out everyone who entered the old one.
+- A page that someone already has open stays on their screen until they reload or click a link. Then they get the coming-soon page. This cannot be forced from the server.
+- The other Vercel addresses of this project (per-deployment links) ask for a Vercel login, because Vercel's own "Deployment Protection" is on. Keep it on in the Vercel project settings.
+- Not covered: this repository is public on GitHub, so the theme code can still be read there. Make the repository private in GitHub to close that.
 
 ## See it on your computer
 
