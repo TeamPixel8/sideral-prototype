@@ -1,5 +1,7 @@
 {%- comment -%}
-  Professionals home page: how the ingredient works. A dark red panel.
+  How the ingredient works: one coloured panel with three steps.
+  The same section is used on both sides so the story is told the same way:
+  the Science page on the shop side (red) and the Professionals home page (dark red).
   Without a photo (the default): heading and one short paragraph, then up to three steps
   side by side, each with an icon (stomach, intestine, body), then the list of references.
   With a photo: the photo fills the left half and the steps stack on the right. This makes the section taller.
@@ -10,28 +12,28 @@
 {%- endcomment -%}
 {%- assign refs = section.settings.references | newline_to_br | split: '<br />' -%}
 <section class="section panel-wrap" id="{{ section.settings.anchor | handleize }}">
-  <div class="panel tone-wine on-dark pro-how{% if section.settings.image %} pro-how--photo{% endif %}">
+  <div class="panel tone-{{ section.settings.tone }} on-dark how-steps{% if section.settings.image %} how-steps--photo{% endif %}">
     {%- if section.settings.show_rings -%}{% render 'halo' %}{%- endif -%}
     {%- if section.settings.image -%}
-      <div class="pro-how__photo">
+      <div class="how-steps__photo">
         <img src="{{ section.settings.image | image_url: width: 1400 }}" alt="{{ section.settings.image.alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" loading="lazy"{% if section.settings.image.presentation.focal_point %} style="object-position: {{ section.settings.image.presentation.focal_point }}"{% endif %}>
       </div>
     {%- endif -%}
-    <div class="pro-how__body">
-      <div class="pro-how__copy">
+    <div class="how-steps__body">
+      <div class="how-steps__copy">
         {%- if section.settings.label != blank -%}<p class="label">{{ section.settings.label | escape }}</p>{%- endif -%}
         <h2 class="h3">{{ section.settings.heading | escape | newline_to_br }}</h2>
         {%- if section.settings.text != blank -%}
           <p>{% render 'copy', text: section.settings.text %}</p>
         {%- endif -%}
       </div>
-      <ol class="pro-how__steps">
+      <ol class="how-steps__steps">
         {%- for block in section.blocks -%}
-          <li class="pro-how__step" {{ block.shopify_attributes }}>
+          <li class="how-steps__step" {{ block.shopify_attributes }}>
             {%- if block.settings.icon != 'none' -%}
-              <span class="pro-how__icon">{% render 'icon-body', icon: block.settings.icon %}</span>
+              <span class="how-steps__icon">{% render 'icon-body', icon: block.settings.icon %}</span>
             {%- endif -%}
-            <div class="pro-how__text">
+            <div class="how-steps__text">
               <p class="label">{{ forloop.index | prepend: '0' }}{% if block.settings.label != blank %} · {{ block.settings.label | escape }}{% endif %}</p>
               <h3 class="h6">{{ block.settings.title | escape }}</h3>
               {%- if block.settings.text != blank -%}
@@ -45,7 +47,7 @@
         <a class="btn btn--ghost btn--sm" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label | escape }} {% render 'arrow' %}</a>
       {%- endif -%}
       {%- if section.settings.references != blank -%}
-        <ol class="pro-how__refs xs">
+        <ol class="how-steps__refs xs">
           {%- for ref in refs -%}
             {%- assign line = ref | strip -%}
             {%- if line != blank -%}<li id="{{ section.id }}-ref-{{ forloop.index }}">{% render 'copy', text: line %}</li>{%- endif -%}
@@ -58,9 +60,12 @@
 
 {% schema %}
 {
-  "name": "Pro: how it works",
+  "name": "How it works: 3 steps",
   "settings": [
     { "type": "text", "id": "anchor", "label": "Section name for links", "default": "technology" },
+    { "type": "select", "id": "tone", "label": "Colour", "default": "red", "options": [
+      { "value": "red", "label": "Red (shop pages)" }, { "value": "wine", "label": "Dark red (professional pages)" }
+    ] },
     { "type": "text", "id": "label", "label": "Small label above the heading" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "How it works." },
     { "type": "textarea", "id": "text", "label": "Text" },
@@ -91,6 +96,6 @@
       ]
     }
   ],
-  "presets": [{ "name": "Pro: how it works" }]
+  "presets": [{ "name": "How it works: 3 steps" }]
 }
 {% endschema %}

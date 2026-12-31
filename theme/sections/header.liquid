@@ -51,7 +51,6 @@
   <div class="header-wrap">
     <header class="header">
       <a class="header__logo" href="{{ home_url }}">{{ logo }}</a>
-      {%- if section.settings.professional -%}<span class="label muted header__badge">{{ 'general.pro' | t }}</span>{%- endif -%}
 
       <nav class="header__nav" aria-label="{{ 'general.main_menu' | t }}">
         {%- for link in section.settings.menu.links -%}
@@ -166,7 +165,7 @@
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Second-level links show as a drop-down." },
     { "type": "checkbox", "id": "show_audience_switch", "label": "Show the For You / For Professionals tabs", "info": "Desktop: in the top row. Phones: inside the menu.", "default": true },
-    { "type": "checkbox", "id": "professional", "label": "This is the professional site", "info": "Adds the Pro label, marks For Professionals as the current tab, and hides Account and Cart.", "default": false },
+    { "type": "checkbox", "id": "professional", "label": "This is the professional site", "info": "Marks For Professionals as the current tab, and hides Account and Cart.", "default": false },
     { "type": "header", "content": "Top row (desktop)" },
     { "type": "text", "id": "top_link_label", "label": "Link text", "default": "Find a store" },
     { "type": "url", "id": "top_link", "label": "Link" },

@@ -168,7 +168,7 @@
       }
     },
     "mechanism": {
-      "type": "pro-mechanism",
+      "type": "how-it-works",
       "blocks": {
         "s1": {
           "type": "step",
@@ -213,7 +213,9 @@
         "link_label": "Read the science",
         "link": "/pages/science",
         "label": "Mechanism",
-        "references": "Brilli E, Romano A, Fabiano A, Zambito Y, Di Raimondo F, Tarantino G. Sucrosomial technology is able to promote ferric iron absorption: pre-clinical and clinical evidences. Blood. 2016;128(22):3618.\nGómez-Ramírez S, Brilli E, Tarantino G, Girelli D, Muñoz M. Sucrosomial® Iron: An Updated Review of Its Clinical Efficacy for the Treatment of Iron Deficiency. Pharmaceuticals (Basel). 2023;16(6):847."
+        "references": "Brilli E, Romano A, Fabiano A, Zambito Y, Di Raimondo F, Tarantino G. Sucrosomial technology is able to promote ferric iron absorption: pre-clinical and clinical evidences. Blood. 2016;128(22):3618.\nGómez-Ramírez S, Brilli E, Tarantino G, Girelli D, Muñoz M. Sucrosomial® Iron: An Updated Review of Its Clinical Efficacy for the Treatment of Iron Deficiency. Pharmaceuticals (Basel). 2023;16(6):847.",
+        "tone": "wine",
+        "show_rings": true
       }
     },
     "resources": {

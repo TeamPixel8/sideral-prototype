@@ -69,7 +69,7 @@ The blog in the preview is a sample: seven real article titles, placeholder text
 | Layout file | Used by | What is different |
 | --- | --- | --- |
 | `layout/theme.liquid` | All shop pages | Shop header and red footer |
-| `layout/theme.professionals.liquid` | Professionals page, its three sub-pages (Clinical evidence, Ordering, Contact) and the two About pages | Professional menu, "Pro" label, no cart, dark red footer. Set in `sections/header-pro-group.json` and `footer-pro-group.json` |
+| `layout/theme.professionals.liquid` | Professionals page, its three sub-pages (Clinical evidence, Ordering, Contact) and the two About pages | Professional menu, no cart, dark red footer. Set in `sections/header-pro-group.json` and `footer-pro-group.json` |
 | `layout/theme.bare.liquid` | Welcome page | No header, no footer |
 | `layout/password.liquid` | Password page | No header, no footer |
 
@@ -106,7 +106,7 @@ Create one blog with the handle `learn`.
 
 ## What is not built yet
 
-- Scroll animation on "One sucrosome, three stops". It is three still cards for now.
+- Scroll animation on "One sucrosome, three stops". It is a still panel with three steps for now.
 - Cart drawer. Add to cart shows a short message and updates the cart count.
 - The full list of reviews on the product page. The "Customer stories" section is built and has a slot for a reviews app. See "Customer stories" below.
 - Sticky header, sticky buy bar on phones, French.
@@ -299,7 +299,7 @@ Rule: real photos first, graphics rarely.
 | Home, "The iron is on the inside." | `sections/science-teaser.liquid` | A capsule being opened |
 | Product page, "Researched since 2003." | `sections/photo-text.liquid` (new, "Photo with text") | Lab bench with a SiderAL® box |
 | Welcome page, professionals card | `sections/gateway.liquid` | Pipette in the lab. A dark fade sits under the white text |
-| Professionals page, "How Sucrosomial® iron works." | `sections/pro-mechanism.liquid` | None by default (optional; a photo makes the section taller) |
+| Professionals page, "How Sucrosomial® iron works." | `sections/how-it-works.liquid` | None by default (optional; a photo makes the section taller) |
 | Professionals page, top panel | `sections/pro-hero.liquid` | Hands opening a capsule (also used on the home page; needs its own photo) |
 | Science, top panel | `sections/science-hero.liquid` | Lab bench with a SiderAL® box (same photo as the product page) |
 | Home, "Once a day." | `sections/photo-text.liquid` | Stock: woman reading in a kitchen |
@@ -310,7 +310,7 @@ Rule: real photos first, graphics rarely.
 - "Photo with text" can be added to any page in the theme editor. Use it when a page needs a photo.
 - The three lab photos come from the current sideraliron.ca site. In the preview they are in `preview/media/`. On the store: upload them in Content > Files, then pick them in each section.
 - Photos are cropped to fill their tile. To choose which part stays in view, set the focal point on the photo in Content > Files. The theme reads it.
-- "One sucrosome, three stops" on the Science page: three cards, each with a line icon (`snippets/icon-body.liquid`: stomach, intestine, drop of blood, red blood cell, capsule). The icon is picked per card in the theme editor.
+- "One sucrosome, three stops" on the Science page: the shared "How it works" panel in red (see below). The icons come from `snippets/icon-body.liquid`: stomach, intestine, drop of blood, red blood cell, capsule. The icon is picked per step in the theme editor.
 - "Two routes through the body" on the Science page is a table (`sections/science-pathway.liquid`): the three stop names are set once in the section, each route is one block. On desktop a small dot travels along the line of stops (CSS only, off with "reduce motion"). On phones the same table is regrouped by stop.
 - Still needed: real photos of people from Sigma, to replace the stock placeholders.
 - Icons: two small sets of line icons, used sparingly. `snippets/icon-service.liquid` (truck, arrows, cross, box, pin, check) for the three service messages under the home product cards, and for a where-to-buy tile that has no logo ("Find a pharmacy"). `snippets/icon-social.liquid` for the footer social links. Each is picked from a drop-down in the theme editor; a retailer logo, once uploaded, replaces the icon in its tile.
@@ -338,6 +338,8 @@ Rule: real photos first, graphics rarely.
 - The professional side has four pages: Overview, Clinical evidence, Ordering, Contact. Use cases and Case studies are now parts of Clinical evidence (`#use-cases`, `#case-studies`). Wholesale is a card on Ordering (`#wholesale`) that leads to the professional Contact page. The footer on these pages uses "Heading size: Small".
 - Blog: article pictures, summaries, dates, and a short bio for Dr Rozario.
 - Professionals home page, "How Sucrosomial® iron works.": a dark red panel with the ring pattern in the top right corner (a checkbox on the section) and three steps side by side, each with an icon (`snippets/icon-body.liquid`) and a numbered reference list. A step can carry a reference number; it links to that line in the list. The wording is taken from the current site (sideraliron.ca, Sucrosomial® Technology pages), shortened but not reworded. Sigma must still approve it for the new site.
+- "How it works" is one shared section (`sections/how-it-works.liquid`), used on both sides with the same three steps, icons, wording and references: the Science page (red, "One sucrosome, three stops.") and the Professionals home page (dark red). If the wording changes, change it in both templates (`page.science.json` and `page.professionals.json`). The home page teaser ("The iron is on the inside.") uses the same first sentence. The older card version (`sections/scroll-story.liquid`) is still in the theme but no page uses it.
+- Professional footer, "For patients" column: includes a link to Iron deficiency 101. On Shopify this is the menu `footer-pro-patients` (Online Store > Navigation).
 - Colour of the professional side: dark red (`--wine`) for the top panels, the "How it works" panel, the contact band and the footer. It was black before. The colour is a setting on each of those sections, so it can be changed in the theme editor.
 - Professionals home page, top panel: an optional photo. With a photo, the three jump links sit in one row under the text and photo on desktop.
 - Professionals home page, resource cards: each card can have a small icon (`snippets/icon-service.liquid`).

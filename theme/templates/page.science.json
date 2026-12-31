@@ -167,36 +167,36 @@
       }
     },
     "story": {
-      "type": "scroll-story",
+      "type": "how-it-works",
       "blocks": {
         "s1": {
-          "type": "stop",
+          "type": "step",
           "settings": {
             "icon": "stomach",
-            "tone": "red",
             "label": "Stomach",
-            "title": "It stays whole.",
-            "text": "[client-approved claim: passes through the stomach]"
+            "title": "Passes through the stomach intact.",
+            "text": "Sucrosomial® Iron is able to pass through the gastric acid environment intact, thanks to the protection provided by the Sucrosomial® matrix surrounding the iron pyrophosphate.",
+            "footnote": "1"
           }
         },
         "s2": {
-          "type": "stop",
+          "type": "step",
           "settings": {
             "icon": "intestine",
-            "tone": "dark",
             "label": "Intestine",
-            "title": "It gets absorbed.",
-            "text": "[client-approved claim: absorbed in the intestine]"
+            "title": "Absorbed in the intestine.",
+            "text": "Absorbed via multiple pathways (paracellular, and transcellular via M cells and enterocytes), mostly as intact particles. Absorption is less reliant on the DMT1 pathway and more resistant to hepcidin upregulation.",
+            "footnote": "2"
           }
         },
         "s3": {
-          "type": "stop",
+          "type": "step",
           "settings": {
             "icon": "cell",
-            "tone": "blush",
             "label": "Body",
-            "title": "It goes to work.",
-            "text": "[client-approved claim: red blood cells, tiredness and fatigue]"
+            "title": "Used to form haemoglobin.",
+            "text": "Iron is an essential nutrient for the formation of haemoglobin contained in red blood cells, and therefore for the transport of oxygen in the blood.",
+            "footnote": ""
           }
         }
       },
@@ -206,8 +206,15 @@
         "s3"
       ],
       "settings": {
+        "anchor": "three-stops",
         "heading": "One sucrosome, three stops.",
-        "dark_tone": "wine"
+        "text": "Sucrosomial® Iron contains iron pyrophosphate conveyed inside a phospholipid and sucrester matrix. This structure, as a whole, is known as a Sucrosome®.",
+        "link_label": "",
+        "link": "",
+        "label": "",
+        "references": "Brilli E, Romano A, Fabiano A, Zambito Y, Di Raimondo F, Tarantino G. Sucrosomial technology is able to promote ferric iron absorption: pre-clinical and clinical evidences. Blood. 2016;128(22):3618.\nGómez-Ramírez S, Brilli E, Tarantino G, Girelli D, Muñoz M. Sucrosomial® Iron: An Updated Review of Its Clinical Efficacy for the Treatment of Iron Deficiency. Pharmaceuticals (Basel). 2023;16(6):847.",
+        "tone": "red",
+        "show_rings": true
       }
     },
     "timeline": {

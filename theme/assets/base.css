@@ -713,8 +713,6 @@ sup a { text-decoration: underline; text-underline-offset: 2px; }
 /* ---------- Professional pages ---------- */
 .site-pro { background: var(--white); }
 .site-pro .header { box-shadow: inset 0 0 0 1px var(--line); }
-.header__badge { margin-left: -6px; align-self: center; }
-@media (min-width: 1100px) { .header__badge { margin-left: -22px; } }
 .callouts { display: none; }
 @media (min-width: 1100px) {
   .callouts { display: block; }
@@ -1122,46 +1120,46 @@ body.search-open { overflow: hidden; }
 }
 
 /* How it works: short text, small drawing, three numbered steps. */
-.pro-how { display: grid; padding: 0; }
-.pro-how .halo { width: 340px; height: 340px; right: -140px; top: -170px; color: rgba(255, 255, 255, .16); }
-.pro-how > :not(.halo) { position: relative; }
-.pro-how__photo { aspect-ratio: 4 / 3; }
-.pro-how__photo img { width: 100%; height: 100%; object-fit: cover; }
-.pro-how__body { display: grid; gap: 28px; justify-items: start; align-content: start; padding: 32px var(--panel-pad) 36px; min-width: 0; }
-.pro-how__copy { display: grid; gap: 14px; }
-.pro-how__copy .label { color: var(--on-dark); }
-.pro-how__copy > p:not(.label) { max-width: 560px; font-size: 18px; line-height: 1.5; color: var(--on-dark); }
-.pro-how__steps { display: grid; width: 100%; }
-.pro-how__step { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding-bottom: 24px; }
-.pro-how__step:last-child { padding-bottom: 0; }
+.how-steps { display: grid; padding: 0; }
+.how-steps .halo { width: 340px; height: 340px; right: -140px; top: -170px; color: rgba(255, 255, 255, .16); }
+.how-steps > :not(.halo) { position: relative; }
+.how-steps__photo { aspect-ratio: 4 / 3; }
+.how-steps__photo img { width: 100%; height: 100%; object-fit: cover; }
+.how-steps__body { display: grid; gap: 28px; justify-items: start; align-content: start; padding: 32px var(--panel-pad) 36px; min-width: 0; }
+.how-steps__copy { display: grid; gap: 14px; }
+.how-steps__copy .label { color: var(--on-dark); }
+.how-steps__copy > p:not(.label) { max-width: 560px; font-size: 18px; line-height: 1.5; color: var(--on-dark); }
+.how-steps__steps { display: grid; width: 100%; }
+.how-steps__step { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding-bottom: 24px; }
+.how-steps__step:last-child { padding-bottom: 0; }
 /* the thin line that joins one icon to the next */
-.pro-how__step:not(:last-child)::before { content: ""; position: absolute; left: 27px; top: 56px; bottom: 0; width: 1px; background: rgba(255, 255, 255, .28); }
-.pro-how__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
-.pro-how__icon .icon-body { width: 30px; height: 30px; }
-.pro-how__text { display: grid; gap: 6px; padding-top: 4px; }
-.pro-how__text .label { color: var(--on-dark); }
-.pro-how__text .small { max-width: 520px; color: var(--on-dark); }
-.pro-how__text sup { margin-left: 2px; font-size: 11px; font-weight: 600; }
-.pro-how__text sup a { padding: 0 3px; color: var(--white); text-decoration: underline; text-underline-offset: 2px; }
-.pro-how__refs { display: grid; gap: 6px; width: 100%; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .22); padding-left: 1.4em; list-style: decimal; color: var(--on-dark); }
-.pro-how__refs li { padding-left: 4px; overflow-wrap: anywhere; }
-.pro-how__refs li:target { color: var(--white); }
+.how-steps__step:not(:last-child)::before { content: ""; position: absolute; left: 27px; top: 56px; bottom: 0; width: 1px; background: rgba(255, 255, 255, .28); }
+.how-steps__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+.how-steps__icon .icon-body { width: 30px; height: 30px; }
+.how-steps__text { display: grid; gap: 6px; padding-top: 4px; }
+.how-steps__text .label { color: var(--on-dark); }
+.how-steps__text .small { max-width: 520px; color: var(--on-dark); }
+.how-steps__text sup { margin-left: 2px; font-size: 11px; font-weight: 600; }
+.how-steps__text sup a { padding: 0 3px; color: var(--white); text-decoration: underline; text-underline-offset: 2px; }
+.how-steps__refs { display: grid; gap: 6px; width: 100%; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .22); padding-left: 1.4em; list-style: decimal; color: var(--on-dark); }
+.how-steps__refs li { padding-left: 4px; overflow-wrap: anywhere; }
+.how-steps__refs li:target { color: var(--white); }
 @media (min-width: 1000px) {
-  .pro-how--photo { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-  .pro-how__photo { aspect-ratio: auto; position: relative; min-height: 100%; }
-  .pro-how__photo img { position: absolute; inset: 0; }
-  .pro-how__body { gap: 32px; padding: 64px 56px; }
-  .pro-how .halo { width: 580px; height: 580px; right: -170px; top: -270px; }
+  .how-steps--photo { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .how-steps__photo { aspect-ratio: auto; position: relative; min-height: 100%; }
+  .how-steps__photo img { position: absolute; inset: 0; }
+  .how-steps__body { gap: 32px; padding: 64px 56px; }
+  .how-steps .halo { width: 580px; height: 580px; right: -170px; top: -270px; }
   /* no photo: heading and button on one row, the three steps side by side, references in two columns */
-  .pro-how:not(.pro-how--photo) .pro-how__body { grid-template-columns: minmax(0, 1fr) auto; gap: 44px 40px; align-items: end; padding: 64px var(--panel-pad) 48px; }
-  .pro-how:not(.pro-how--photo) .pro-how__copy > p:not(.label) { max-width: 640px; }
-  .pro-how:not(.pro-how--photo) .pro-how__copy { grid-area: 1 / 1; }
-  .pro-how:not(.pro-how--photo) .pro-how__body > .btn { grid-area: 1 / 2; }
-  .pro-how:not(.pro-how--photo) .pro-how__steps { grid-area: 2 / 1 / 3 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: start; }
-  .pro-how:not(.pro-how--photo) .pro-how__step { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 0; }
-  .pro-how:not(.pro-how--photo) .pro-how__step:not(:last-child)::before { left: 72px; right: -24px; top: 28px; bottom: auto; width: auto; height: 1px; }
-  .pro-how:not(.pro-how--photo) .pro-how__refs { grid-area: 3 / 1 / 4 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 56px; }
-  .pro-how__step { gap: 20px; padding-bottom: 28px; }
+  .how-steps:not(.how-steps--photo) .how-steps__body { grid-template-columns: minmax(0, 1fr) auto; gap: 44px 40px; align-items: end; padding: 64px var(--panel-pad) 48px; }
+  .how-steps:not(.how-steps--photo) .how-steps__copy > p:not(.label) { max-width: 640px; }
+  .how-steps:not(.how-steps--photo) .how-steps__copy { grid-area: 1 / 1; }
+  .how-steps:not(.how-steps--photo) .how-steps__body > .btn { grid-area: 1 / 2; }
+  .how-steps:not(.how-steps--photo) .how-steps__steps { grid-area: 2 / 1 / 3 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; align-items: start; }
+  .how-steps:not(.how-steps--photo) .how-steps__step { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 0; }
+  .how-steps:not(.how-steps--photo) .how-steps__step:not(:last-child)::before { left: 72px; right: -24px; top: 28px; bottom: auto; width: auto; height: 1px; }
+  .how-steps:not(.how-steps--photo) .how-steps__refs { grid-area: 3 / 1 / 4 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 56px; }
+  .how-steps__step { gap: 20px; padding-bottom: 28px; }
 }
 
 /* Professional sub-pages: the title panel is kept short (smaller heading, no ring pattern), to match the Overview page */
