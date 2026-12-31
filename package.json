@@ -8,8 +8,7 @@
     "build": "node preview/build.mjs",
     "serve": "node preview/build.mjs && npx --yes http-server dist -p 4173 -c-1 -s",
     "check": "npx --yes @shopify/cli@5 theme check --path theme",
-    "build:3d": "esbuild src/sucrosome-3d.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=theme/assets/sucrosome-3d.js",
-    "password": "node scripts/set-password.mjs"
+    "build:3d": "esbuild src/sucrosome-3d.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --outfile=theme/assets/sucrosome-3d.js"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

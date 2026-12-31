@@ -306,20 +306,6 @@ for (const p of pages) {
   console.log('built', p.file);
 }
 
-/* Coming-soon page for the locked Vercel site (see middleware.js). One file: fonts, logo and ring pattern are put inside it. */
-{
-  const uri = (file, mime) => `data:${mime};base64,` + fs.readFileSync(file).toString('base64');
-  const fonts = [['Insignia LT', 'insignia-lt.woff2', 400], ['Titillium Web', 'titillium-web-400.woff2', 400], ['Titillium Web', 'titillium-web-600.woff2', 600]]
-    .map(([family, file, weight]) => `@font-face { font-family: "${family}"; src: url("${uri(path.join(THEME, 'assets', file), 'font/woff2')}") format("woff2"); font-weight: ${weight}; font-display: swap; }`).join('\n');
-  const rings = read(path.join(THEME, 'snippets/halo.liquid')).replace(/\{%-? comment[\s\S]*?endcomment -?%\}\s*/, '').replace('class="halo"', 'class="rings"').trim();
-  const [logoW, logoH] = store.media['logo.png'];
-  const page = read(path.join(PREVIEW, 'coming-soon.html'))
-    .replace('%FONTS%', () => fonts).replace('%RINGS%', () => rings)
-    .replace('%LOGO%', () => uri(path.join(PREVIEW, 'media/logo.png'), 'image/png')).replace('%LOGO_W%', logoW).replace('%LOGO_H%', logoH);
-  fs.writeFileSync(path.join(DIST, 'coming-soon.html'), page);
-  console.log('built coming-soon.html', Math.round(page.length / 1024) + ' KB');
-}
-
 /* One self-contained page for sharing (styles, fonts and scripts inlined; no <html>/<head>/<body> wrapper).
    The other pages load into it on demand. */
 {

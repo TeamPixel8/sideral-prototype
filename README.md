@@ -5,22 +5,6 @@ A working prototype of the new SiderAL® Iron Canada shop. It is built as a real
 - `theme/` is the Shopify theme. This is what goes to the store.
 - `preview/` is a small tool that shows the theme in a browser without a Shopify store. It is not part of the theme.
 
-## The Vercel site is locked (coming soon page)
-
-The preview site on Vercel shows a "Coming soon" page to everyone. The real pages open only after the password is entered.
-
-- How it works: `middleware.js` (project root) runs on Vercel before every request. Without the cookie, every address, files included, shows `coming-soon.html`. The right password sets a cookie for 14 days.
-- The coming-soon page: `preview/coming-soon.html`. The build copies it to `dist/` with the fonts, logo and ring pattern inside it.
-- The password is not saved in this repository. `middleware.js` only holds a one-way fingerprint of it.
-- Change the password: `npm run password -- "the new password"`, then commit and push. Use 16 characters or more, because this repository is public.
-- See the locked page again after you are in: open `/lock`.
-- Open the site to everyone again: delete `middleware.js`, then commit and push.
-- This does not touch the Shopify store. The theme has its own password page (`templates/password.json`), which Shopify shows when the store password is on.
-- Changing the password also signs out everyone who entered the old one.
-- A page that someone already has open stays on their screen until they reload or click a link. Then they get the coming-soon page. This cannot be forced from the server.
-- The other Vercel addresses of this project (per-deployment links) ask for a Vercel login, because Vercel's own "Deployment Protection" is on. Keep it on in the Vercel project settings.
-- Not covered: this repository is public on GitHub, so the theme code can still be read there. Make the repository private in GitHub to close that.
-
 ## See it on your computer
 
 You need Node.js 20 or newer.
