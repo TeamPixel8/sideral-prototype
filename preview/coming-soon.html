@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  Coming-soon page for the Vercel preview site.
+  While the site is locked, middleware.js (project root) shows this page for every address.
+  The password box posts to /unlock. A wrong password comes back to /#wrong, which shows the error line.
+  The build puts the fonts, the logo and the ring pattern inside this page, so it needs no other file.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SiderAL® Iron Canada: coming soon</title>
+<style>
+%FONTS%
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { padding: 12px; background: #FBF6F3; color: #fff; font: 400 17px/1.5 "Titillium Web", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.panel { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 100%; padding: 20px; border-radius: 32px; background: #AA182C; }
+.rings { position: absolute; width: 620px; height: 620px; right: -200px; top: -150px; color: rgba(255, 255, 255, .26); pointer-events: none; }
+.logo { position: relative; align-self: flex-start; display: block; padding: 14px 24px; border-radius: 999px; background: #fff; }
+.logo img { display: block; width: auto; height: 34px; }
+.copy { position: relative; display: grid; gap: 20px; justify-items: start; max-width: 560px; padding: 0 8px 12px; }
+h1 { margin: 0; font: 400 clamp(48px, 9vw, 96px)/1 "Insignia LT", Georgia, serif; letter-spacing: -0.02em; }
+p { margin: 0; }
+.lead { font-size: 20px; line-height: 1.45; }
+form { width: 100%; max-width: 440px; margin-top: 12px; }
+label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #F1DDE0; }
+.field { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 6px 6px 24px; border-radius: 999px; background: #fff; }
+.field:focus-within { outline: 3px solid #fff; outline-offset: 3px; }
+input { flex: 1; min-width: 0; border: 0; outline: none; background: none; color: #231F20; font: inherit; font-size: 16px; }
+button { flex: none; min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: #231F20; color: #fff; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
+button:hover { background: #3B0A12; }
+button:focus-visible { outline: 3px solid #AA182C; outline-offset: 2px; }
+.wrong { display: none; margin-top: 12px; padding: 10px 16px; border-radius: 12px; background: #fff; color: #AA182C; font-weight: 600; font-size: 15px; }
+.wrong:target { display: block; }
+@media (max-width: 749px) { .rings { width: 420px; height: 420px; right: -170px; top: -130px; } }
+@media (min-width: 750px) { .panel { padding: 28px; } .copy { padding: 0 28px 36px; } .logo img { height: 40px; } }
+</style>
+</head>
+<body>
+  <main class="panel">
+    %RINGS%
+    <span class="logo"><img src="%LOGO%" alt="SiderAL®" width="%LOGO_W%" height="%LOGO_H%"></span>
+    <div class="copy">
+      <h1>Coming soon.</h1>
+      <p class="lead">The new SiderAL® Iron Canada website is on its way.</p>
+      <form method="post" action="/unlock">
+        <label for="password">Have a password?</label>
+        <div class="field">
+          <input id="password" type="password" name="password" autocomplete="current-password" placeholder="Password" required>
+          <button type="submit">Enter</button>
+        </div>
+        <p class="wrong" id="wrong" role="alert">That password is not right. Please try again.</p>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
