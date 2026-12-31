@@ -289,7 +289,7 @@ The "Four layers, one job." panel shows one sucrosome in 3D. This is custom code
 
 Rule: real photos first, graphics rarely.
 
-- The ring pattern is used in one place only: the top right corner of the coloured title panel at the top of a page (`snippets/halo.liquid`). One switch turns it off for the whole site: Theme settings > Brand > "Show the ring pattern in page title panels".
+- The ring pattern is used in two places only: the top right corner of the coloured title panel at the top of a page (`snippets/halo.liquid`), and the corner of the "How Sucrosomial® iron works." panel on the Professionals page (its own checkbox on that section). One switch turns it off for the whole site: Theme settings > Brand > "Show the ring pattern in page title panels".
 - Title panels have no photos. Photos go in "Photo with text" bands lower on the page.
 - The sucrosome is shown once on the Science page, as the 3D model in "Four layers, one job." (see "3D sucrosome" above). The flat line drawing is only its fallback, and is also on the professionals page when no photo is set.
 - Photo slots. Each one is a "Photo" setting in the theme editor:
@@ -337,7 +337,7 @@ Rule: real photos first, graphics rarely.
 - Clinical evidence, Ordering (wholesale card) and About pages: the layouts are ready, most of the text is still to come from Sigma.
 - The professional side has four pages: Overview, Clinical evidence, Ordering, Contact. Use cases and Case studies are now parts of Clinical evidence (`#use-cases`, `#case-studies`). Wholesale is a card on Ordering (`#wholesale`) that leads to the professional Contact page. The footer on these pages uses "Heading size: Small".
 - Blog: article pictures, summaries, dates, and a short bio for Dr Rozario.
-- Professionals home page, "How Sucrosomial® iron works.": a dark red panel with three steps side by side, each with an icon (`snippets/icon-body.liquid`) and a numbered reference list. A step can carry a reference number; it links to that line in the list. The wording is taken from the current site (sideraliron.ca, Sucrosomial® Technology pages), shortened but not reworded. Sigma must still approve it for the new site.
+- Professionals home page, "How Sucrosomial® iron works.": a dark red panel with the ring pattern in the top right corner (a checkbox on the section) and three steps side by side, each with an icon (`snippets/icon-body.liquid`) and a numbered reference list. A step can carry a reference number; it links to that line in the list. The wording is taken from the current site (sideraliron.ca, Sucrosomial® Technology pages), shortened but not reworded. Sigma must still approve it for the new site.
 - Colour of the professional side: dark red (`--wine`) for the top panels, the "How it works" panel, the contact band and the footer. It was black before. The colour is a setting on each of those sections, so it can be changed in the theme editor.
 - Professionals home page, top panel: an optional photo. With a photo, the three jump links sit in one row under the text and photo on desktop.
 - Professionals home page, resource cards: each card can have a small icon (`snippets/icon-service.liquid`).

@@ -3,6 +3,7 @@
   Without a photo (the default): heading and one short paragraph, then up to three steps
   side by side, each with an icon (stomach, intestine, body), then the list of references.
   With a photo: the photo fills the left half and the steps stack on the right. This makes the section taller.
+  The ring pattern from the pack can show in the top right corner (one checkbox).
   The step text is a health claim: use only wording Sigma has approved.
   A step can carry a reference number. It prints as a small raised number after the text
   and points to the same number in the reference list.
@@ -10,6 +11,7 @@
 {%- assign refs = section.settings.references | newline_to_br | split: '<br />' -%}
 <section class="section panel-wrap" id="{{ section.settings.anchor | handleize }}">
   <div class="panel tone-wine on-dark pro-how{% if section.settings.image %} pro-how--photo{% endif %}">
+    {%- if section.settings.show_rings -%}{% render 'halo' %}{%- endif -%}
     {%- if section.settings.image -%}
       <div class="pro-how__photo">
         <img src="{{ section.settings.image | image_url: width: 1400 }}" alt="{{ section.settings.image.alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" loading="lazy"{% if section.settings.image.presentation.focal_point %} style="object-position: {{ section.settings.image.presentation.focal_point }}"{% endif %}>
@@ -65,6 +67,7 @@
     { "type": "text", "id": "link_label", "label": "Button text", "default": "Read the science" },
     { "type": "url", "id": "link", "label": "Button link" },
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "Optional. Leave empty for the short version with the three steps side by side. With a photo the section is taller: the photo fills the left half." },
+    { "type": "checkbox", "id": "show_rings", "label": "Show the ring pattern in the corner", "default": true },
     { "type": "textarea", "id": "references", "label": "References", "info": "One reference per line. Line 1 is reference 1, line 2 is reference 2." }
   ],
   "blocks": [
