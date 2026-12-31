@@ -64,6 +64,14 @@
       1600,
       1067,
       "50% 45%"
+    ],
+    "logo-shoppers-drug-mart.png": [
+      694,
+      122
+    ],
+    "logo-origins-pharmacy.png": [
+      720,
+      196
     ]
   },
   "preview_settings": {
@@ -100,6 +108,26 @@
     },
     "photo-text@page.subscribe/photo": {
       "image": "stock-friends-walking.jpg"
+    },
+    "faq-retailers@index/faq": {
+      "_blocks": {
+        "r1": {
+          "logo": "logo.png"
+        },
+        "r2": {
+          "logo": "logo-shoppers-drug-mart.png"
+        },
+        "r3": {
+          "logo": "logo-origins-pharmacy.png"
+        }
+      }
+    },
+    "retailer-grid@page.where-to-buy/retailers": {
+      "_blocks": {
+        "r1": {
+          "logo": "logo.png"
+        }
+      }
     }
   },
   "menus": {

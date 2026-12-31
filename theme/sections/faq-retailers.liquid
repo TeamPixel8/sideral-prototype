@@ -1,6 +1,6 @@
 {%- comment -%}
-  Two columns: questions on the left, a where-to-buy list on the right.
-  Each where-to-buy row is one link. It shows the retailer logo, or a small icon when there is no logo.
+  Two columns: questions on the left, where-to-buy tiles on the right.
+  Each tile shows the retailer logo. A tile with no logo can show a small icon instead (for example "Find a pharmacy").
   Questions use the browser's own <details> element, so they work without JavaScript.
 {%- endcomment -%}
 <section class="section wrap">
@@ -20,29 +20,23 @@
     </div>
     <div>
       <div class="section-head"><h2 class="h2">{{ section.settings.retailers_heading | escape }}</h2></div>
-      <ul class="buy-list">
+      <ul class="retailers">
         {%- for block in section.blocks -%}
           {%- if block.type == 'retailer' -%}
-            {%- capture row -%}
-              {%- if block.settings.logo -%}
-                <span class="buy-row__mark buy-row__mark--logo"><img src="{{ block.settings.logo | image_url: width: 160 }}" alt="" width="{{ block.settings.logo.width }}" height="{{ block.settings.logo.height }}" loading="lazy"></span>
-              {%- elsif block.settings.icon != 'none' -%}
-                <span class="buy-row__mark">{% render 'icon-service', icon: block.settings.icon %}</span>
-              {%- endif -%}
-              <span class="buy-row__text">
-                <span class="strong">{{ block.settings.name | escape }}</span>
-                {%- if block.settings.text != blank -%}<span class="small muted">{% render 'copy', text: block.settings.text %}</span>{%- endif -%}
+            <li class="retailer" {{ block.shopify_attributes }}>
+              <span class="retailer__logo xs">
+                {%- if block.settings.logo -%}
+                  <img src="{{ block.settings.logo | image_url: width: 480 }}" alt="" width="{{ block.settings.logo.width }}" height="{{ block.settings.logo.height }}" loading="lazy">
+                {%- elsif block.settings.icon != 'none' -%}
+                  {% render 'icon-service', icon: block.settings.icon %}
+                {%- else -%}
+                  <mark class="todo">[logo]</mark>
+                {%- endif -%}
               </span>
-            {%- endcapture -%}
-            <li {{ block.shopify_attributes }}>
-              {%- if block.settings.link != blank -%}
-                <a class="buy-row" href="{{ block.settings.link }}">
-                  {{ row }}
-                  {%- if block.settings.link_label != blank -%}<span class="visually-hidden">{{ block.settings.link_label | escape }}</span>{%- endif -%}
-                  {% render 'arrow' %}
-                </a>
-              {%- else -%}
-                <div class="buy-row">{{ row }}</div>
+              <p class="strong">{{ block.settings.name | escape }}</p>
+              <p class="small muted">{% render 'copy', text: block.settings.text %}</p>
+              {%- if block.settings.link_label != blank -%}
+                <a class="link" href="{{ block.settings.link | default: '#' }}">{{ block.settings.link_label | escape }}<span class="visually-hidden">: {{ block.settings.name | escape }}</span> {% render 'arrow' %}</a>
               {%- endif -%}
             </li>
           {%- endif -%}
@@ -61,7 +55,7 @@
   "settings": [
     { "type": "text", "id": "faq_heading", "label": "Questions heading", "default": "Good questions." },
     { "type": "text", "id": "retailers_heading", "label": "Where to buy heading", "default": "Where to buy." },
-    { "type": "text", "id": "retailers_note", "label": "Note under the list" }
+    { "type": "text", "id": "retailers_note", "label": "Note under the tiles" }
   ],
   "blocks": [
     {
@@ -74,11 +68,11 @@
     },
     {
       "type": "retailer",
-      "name": "Where-to-buy row",
+      "name": "Where-to-buy tile",
       "settings": [
-        { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Optional. Replaces the icon." },
+        { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Transparent PNG or SVG. Replaces the icon." },
         {
-          "type": "select", "id": "icon", "label": "Icon (used when there is no logo)", "default": "pharmacy",
+          "type": "select", "id": "icon", "label": "Icon (used when there is no logo)", "default": "none",
           "options": [
             { "value": "box", "label": "Box (online order)" },
             { "value": "pharmacy", "label": "Cross (pharmacy)" },
@@ -89,7 +83,7 @@
         },
         { "type": "text", "id": "name", "label": "Name", "default": "Retailer" },
         { "type": "text", "id": "text", "label": "Text" },
-        { "type": "text", "id": "link_label", "label": "Link label", "info": "Not shown. Read out by screen readers." },
+        { "type": "text", "id": "link_label", "label": "Link label" },
         { "type": "url", "id": "link", "label": "Link" }
       ]
     }

@@ -335,19 +335,12 @@ body.menu-open { overflow: hidden; }
 .faq__answer p + p { margin-top: 12px; }
 
 /* ---------- Retailer tiles ---------- */
-/* Where-to-buy list beside the questions: rows the same size and shape as the question rows */
-.buy-list { display: grid; gap: 8px; }
-.buy-row { display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 12px 20px 12px 12px; background: var(--white); border-radius: var(--r-md); }
-.buy-row__mark { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--blush); color: var(--red); overflow: hidden; }
-.buy-row__mark--logo { background: none; }
-.buy-row__mark--logo img { width: 100%; height: 100%; object-fit: contain; }
-.buy-row__text { flex: 1; display: grid; min-width: 0; }
-.buy-row > .arrow { flex: none; width: 18px; height: 18px; color: var(--red); transition: transform .2s ease; }
-a.buy-row:hover > .arrow { transform: translateX(3px); }
 .retailers { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .retailer { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--white); border-radius: var(--r-lg); }
 .retailer__logo { display: grid; place-items: center; height: 72px; border-radius: var(--r-sm); background: var(--blush); color: var(--muted); overflow: hidden; }
-.retailer__logo img { max-height: 48px; width: auto; }
+.retailer__logo { padding: 0 20px; }
+.retailer__logo img { max-height: 40px; max-width: 100%; width: auto; object-fit: contain; }
+.retailer__logo .icon-service { width: 28px; height: 28px; color: var(--red); }
 .retailer .link { margin-top: auto; padding-top: 8px; }
 @media (max-width: 479px) { .retailers { grid-template-columns: 1fr; } }
 
