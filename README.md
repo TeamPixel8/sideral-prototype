@@ -300,6 +300,7 @@ Rule: real photos first, graphics rarely.
 | Product page, "Researched since 2003." | `sections/photo-text.liquid` (new, "Photo with text") | Lab bench with a SiderAL® box |
 | Welcome page, professionals card | `sections/gateway.liquid` | Pipette in the lab. A dark fade sits under the white text |
 | Professionals page, "How Sucrosomial® iron works." | `sections/pro-mechanism.liquid` | Pipette in the lab |
+| Professionals page, top panel | `sections/pro-hero.liquid` | Hands opening a capsule (also used on the home page; needs its own photo) |
 | Science, top panel | `sections/science-hero.liquid` | Lab bench with a SiderAL® box (same photo as the product page) |
 | Home, "Once a day." | `sections/photo-text.liquid` | Stock: woman reading in a kitchen |
 | Shop all, "Delivered across Canada." (under the products) | `sections/photo-text.liquid` | Stock: parcel at a front door |
@@ -336,6 +337,10 @@ Rule: real photos first, graphics rarely.
 - Clinical evidence, Ordering (wholesale card) and About pages: the layouts are ready, most of the text is still to come from Sigma.
 - The professional side has four pages: Overview, Clinical evidence, Ordering, Contact. Use cases and Case studies are now parts of Clinical evidence (`#use-cases`, `#case-studies`). Wholesale is a card on Ordering (`#wholesale`) that leads to the professional Contact page. The footer on these pages uses "Heading size: Small".
 - Blog: article pictures, summaries, dates, and a short bio for Dr Rozario.
+- Professionals home page, "How Sucrosomial® iron works.": a dark red panel with a large photo on the left, three steps with icons (`snippets/icon-body.liquid`) and a numbered reference list. A step can carry a reference number; it links to that line in the list. The wording is taken from the current site (sideraliron.ca, Sucrosomial® Technology pages), shortened but not reworded. Sigma must still approve it for the new site.
+- Professionals home page, top panel: an optional photo. With a photo, the three jump links sit in one row under the text and photo on desktop.
+- Professionals home page, resource cards: each card can have a small icon (`snippets/icon-service.liquid`).
+- Where the numbers come from: "150+ clinical studies" and "14 patents" are from pharmanutra-us.com. "2010, Sucrosomial® Technology introduced" and "2016, Readers Ingredient of the Year" are from sideraliron.ca. The three study references are cited on sideraliron.ca. The dates 2003 (research begins) and 2005 (launch in Italy) were not found on either site and are tagged to confirm.
 - Professionals home page: the order is top panel with three jump links, product cards, clinical evidence, how it works, ordering and resources. "Request samples", "Book a meeting" and "Contact a rep" were removed until they exist; the black band now gives the medical email address and a contact button.
 
 ## Figma and the theme (one-to-one)

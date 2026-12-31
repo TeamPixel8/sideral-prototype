@@ -101,50 +101,53 @@
         "e1": {
           "type": "stat",
           "settings": {
-            "value": "[00]+",
-            "label": "clinical studies\n[number from Sigma]"
+            "value": "150+",
+            "label": "clinical studies\n[PharmaNutra figure: confirm for Canada]"
           }
         },
         "e2": {
           "type": "stat",
           "settings": {
-            "value": "[00]",
-            "label": "patents\n[number from Sigma]"
+            "value": "14",
+            "label": "patents worldwide\n[PharmaNutra figure: confirm for Canada]"
           }
         },
         "e3": {
           "type": "stat",
           "settings": {
-            "value": "2003",
-            "label": "research began\nat PharmaNutra"
+            "value": "2016",
+            "label": "Ingredient of the Year,\nNutraIngredients readers"
           }
         },
         "e4": {
           "type": "stat",
           "settings": {
             "value": "2010",
-            "label": "Sucrosomial® Iron\npatent secured"
+            "label": "Sucrosomial® Technology\nintroduced"
           }
         },
         "d1": {
           "type": "study",
           "settings": {
             "author": "Giordano et al., 2021",
-            "title": "[Study title and journal, from Sigma]"
+            "title": "Oral high-dose sucrosomial iron vs intravenous iron in sideropenic anemia patients intolerant/refractory to iron sulfate: a multicentric randomized study. Ann Hematol. 2021;100(9):2173-2179.",
+            "link": "https://doi.org/10.1007/s00277-020-04361-3"
           }
         },
         "d2": {
           "type": "study",
           "settings": {
             "author": "Gómez-Ramírez et al., 2023",
-            "title": "[Study title and journal, from Sigma]"
+            "title": "Sucrosomial® Iron: An Updated Review of Its Clinical Efficacy for the Treatment of Iron Deficiency. Pharmaceuticals (Basel). 2023;16(6):847.",
+            "link": "https://doi.org/10.3390/ph16060847"
           }
         },
         "d3": {
           "type": "study",
           "settings": {
-            "author": "[Author, year]",
-            "title": "[Study title and journal, from Sigma]"
+            "author": "Fabiano et al., 2018",
+            "title": "Ex Vivo and in Vivo Study of Sucrosomial® Iron Intestinal Absorption and Bioavailability. Int J Mol Sci. 2018;19(9):2722.",
+            "link": "https://doi.org/10.3390/ijms19092722"
           }
         }
       },
@@ -170,25 +173,31 @@
         "s1": {
           "type": "step",
           "settings": {
+            "icon": "stomach",
             "label": "Stomach",
-            "title": "It stays whole.",
-            "text": "[client-approved claim: passes through the stomach]"
+            "title": "Passes through the stomach intact.",
+            "text": "Sucrosomial® Iron is able to pass through the gastric acid environment intact, thanks to the protection provided by the Sucrosomial® matrix surrounding the iron pyrophosphate.",
+            "footnote": "1"
           }
         },
         "s2": {
           "type": "step",
           "settings": {
+            "icon": "intestine",
             "label": "Intestine",
-            "title": "It gets absorbed.",
-            "text": "[client-approved claim: absorbed in the intestine]"
+            "title": "Absorbed in the intestine.",
+            "text": "Absorbed via multiple pathways (paracellular, and transcellular via M cells and enterocytes), mostly as intact particles. Absorption is less reliant on the DMT1 pathway and more resistant to hepcidin upregulation.",
+            "footnote": "2"
           }
         },
         "s3": {
           "type": "step",
           "settings": {
+            "icon": "cell",
             "label": "Body",
-            "title": "It goes to work.",
-            "text": "[client-approved claim: red blood cells, tiredness and fatigue]"
+            "title": "Used to form haemoglobin.",
+            "text": "Iron is an essential nutrient for the formation of haemoglobin contained in red blood cells, and therefore for the transport of oxygen in the blood.",
+            "footnote": ""
           }
         }
       },
@@ -200,10 +209,11 @@
       "settings": {
         "anchor": "technology",
         "heading": "How Sucrosomial® iron works.",
-        "text": "Each sucrosome holds ferric pyrophosphate inside a matrix of phospholipids and sucrose esters.",
+        "text": "Sucrosomial® Iron contains iron pyrophosphate conveyed inside a phospholipid and sucrester matrix. This structure, as a whole, is known as a Sucrosome®.",
         "link_label": "Read the science",
         "link": "/pages/science",
-        "show_diagram": true
+        "label": "Mechanism",
+        "references": "Brilli E, Romano A, Fabiano A, Zambito Y, Di Raimondo F, Tarantino G. Sucrosomial technology is able to promote ferric iron absorption: pre-clinical and clinical evidences. Blood. 2016;128(22):3618.\nGómez-Ramírez S, Brilli E, Tarantino G, Girelli D, Muñoz M. Sucrosomial® Iron: An Updated Review of Its Clinical Efficacy for the Treatment of Iron Deficiency. Pharmaceuticals (Basel). 2023;16(6):847."
       }
     },
     "resources": {
@@ -215,7 +225,8 @@
             "title": "Pharmacy ordering",
             "text": "Order numbers for McKesson, LPG Logistics, Shoppers Drug Mart and Imperial, and the pharmacies that stock SiderAL®.",
             "link_label": "See ordering details",
-            "link": "/pages/pharmacy-ordering"
+            "link": "/pages/pharmacy-ordering",
+            "icon": "pharmacy"
           }
         },
         "q2": {
@@ -224,7 +235,8 @@
             "title": "Wholesale",
             "text": "Buying for a clinic or a chain? Open an account with Sigma Life Sciences.",
             "link_label": "See wholesale",
-            "link": "/pages/pharmacy-ordering#wholesale"
+            "link": "/pages/pharmacy-ordering#wholesale",
+            "icon": "box"
           }
         },
         "q3": {
@@ -233,7 +245,8 @@
             "title": "Product monographs",
             "text": "[PDF downloads from Sigma]",
             "link_label": "Download",
-            "link": ""
+            "link": "",
+            "icon": "document"
           }
         }
       },

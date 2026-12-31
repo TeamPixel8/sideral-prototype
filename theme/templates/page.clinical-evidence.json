@@ -19,50 +19,53 @@
         "e1": {
           "type": "stat",
           "settings": {
-            "value": "[00]+",
-            "label": "clinical studies\n[number from Sigma]"
+            "value": "150+",
+            "label": "clinical studies\n[PharmaNutra figure: confirm for Canada]"
           }
         },
         "e2": {
           "type": "stat",
           "settings": {
-            "value": "[00]",
-            "label": "patents\n[number from Sigma]"
+            "value": "14",
+            "label": "patents worldwide\n[PharmaNutra figure: confirm for Canada]"
           }
         },
         "e3": {
           "type": "stat",
           "settings": {
-            "value": "2003",
-            "label": "research began\nat PharmaNutra"
+            "value": "2016",
+            "label": "Ingredient of the Year,\nNutraIngredients readers"
           }
         },
         "e4": {
           "type": "stat",
           "settings": {
             "value": "2010",
-            "label": "Sucrosomial® Iron\npatent secured"
+            "label": "Sucrosomial® Technology\nintroduced"
           }
         },
         "d1": {
           "type": "study",
           "settings": {
             "author": "Giordano et al., 2021",
-            "title": "[Study title and journal, from Sigma]"
+            "title": "Oral high-dose sucrosomial iron vs intravenous iron in sideropenic anemia patients intolerant/refractory to iron sulfate: a multicentric randomized study. Ann Hematol. 2021;100(9):2173-2179.",
+            "link": "https://doi.org/10.1007/s00277-020-04361-3"
           }
         },
         "d2": {
           "type": "study",
           "settings": {
             "author": "Gómez-Ramírez et al., 2023",
-            "title": "[Study title and journal, from Sigma]"
+            "title": "Sucrosomial® Iron: An Updated Review of Its Clinical Efficacy for the Treatment of Iron Deficiency. Pharmaceuticals (Basel). 2023;16(6):847.",
+            "link": "https://doi.org/10.3390/ph16060847"
           }
         },
         "d3": {
           "type": "study",
           "settings": {
-            "author": "[Author, year]",
-            "title": "[Study title and journal, from Sigma]"
+            "author": "Fabiano et al., 2018",
+            "title": "Ex Vivo and in Vivo Study of Sucrosomial® Iron Intestinal Absorption and Bioavailability. Int J Mol Sci. 2018;19(9):2722.",
+            "link": "https://doi.org/10.3390/ijms19092722"
           }
         }
       },

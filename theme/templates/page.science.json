@@ -218,7 +218,7 @@
           "settings": {
             "year": "2003",
             "title": "Research begins",
-            "text": "PharmaNutra sets out to solve the problems people have with iron."
+            "text": "PharmaNutra sets out to solve the problems people have with iron. [date to confirm with Sigma]"
           }
         },
         "m2": {
@@ -226,15 +226,15 @@
           "settings": {
             "year": "2005",
             "title": "SiderAL® launches",
-            "text": "First sold in Italy."
+            "text": "First sold in Italy. [date to confirm with Sigma]"
           }
         },
         "m3": {
           "type": "milestone",
           "settings": {
             "year": "2010",
-            "title": "Patent secured",
-            "text": "Sucrosomial® Iron is patented."
+            "title": "Technology introduced",
+            "text": "Sucrosomial® Technology is introduced."
           }
         },
         "m4": {
@@ -263,29 +263,29 @@
         "e1": {
           "type": "stat",
           "settings": {
-            "value": "[00]+",
-            "label": "clinical studies\n[number from Sigma]"
+            "value": "150+",
+            "label": "clinical studies\n[PharmaNutra figure: confirm for Canada]"
           }
         },
         "e2": {
           "type": "stat",
           "settings": {
-            "value": "[00]",
-            "label": "patents\n[number from Sigma]"
+            "value": "14",
+            "label": "patents worldwide\n[PharmaNutra figure: confirm for Canada]"
           }
         },
         "e3": {
           "type": "stat",
           "settings": {
-            "value": "2003",
-            "label": "research began\nat PharmaNutra"
+            "value": "2016",
+            "label": "Ingredient of the Year,\nNutraIngredients readers"
           }
         },
         "e4": {
           "type": "stat",
           "settings": {
             "value": "2010",
-            "label": "Sucrosomial® Iron\npatent secured"
+            "label": "Sucrosomial® Technology\nintroduced"
           }
         }
       },

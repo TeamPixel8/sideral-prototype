@@ -128,6 +128,9 @@
           "logo": "logo.png"
         }
       }
+    },
+    "pro-hero": {
+      "image": "photo-capsule.jpg"
     }
   },
   "menus": {

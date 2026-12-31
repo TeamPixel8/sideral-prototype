@@ -1,6 +1,6 @@
 {%- comment -%}
   Professionals home page: resource cards, then a slim contact band.
-  Each card is one block. The band shows only when it has a heading.
+  Each card is one block and can have a small icon. The band shows only when it has a heading.
 {%- endcomment -%}
 <section class="section wrap" id="{{ section.settings.anchor | handleize }}">
   <div class="section-head"><h2 class="h3">{{ section.settings.heading | escape }}</h2></div>
@@ -8,6 +8,9 @@
     {%- for block in section.blocks -%}
       {%- if block.type == 'resource' -%}
         <li class="tile tile--bone" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != 'none' -%}
+            <span class="tile__icon">{% render 'icon-service', icon: block.settings.icon %}</span>
+          {%- endif -%}
           <h3 class="h6">{{ block.settings.title | escape }}</h3>
           <p class="muted">{% render 'copy', text: block.settings.text %}</p>
           {%- if block.settings.link_label != blank -%}
@@ -51,6 +54,15 @@
   ],
   "blocks": [
     { "type": "resource", "name": "Resource card", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "none", "options": [
+        { "value": "none", "label": "No icon" },
+        { "value": "pharmacy", "label": "Pharmacy cross" },
+        { "value": "box", "label": "Box" },
+        { "value": "document", "label": "Document" },
+        { "value": "truck", "label": "Truck" },
+        { "value": "pin", "label": "Map pin" },
+        { "value": "check", "label": "Check mark" }
+      ] },
       { "type": "text", "id": "title", "label": "Title", "default": "Pharmacy ordering" },
       { "type": "textarea", "id": "text", "label": "Text" },
       { "type": "text", "id": "link_label", "label": "Link label", "default": "Download" },

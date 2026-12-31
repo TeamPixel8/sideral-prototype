@@ -1,37 +1,56 @@
 {%- comment -%}
-  Professionals home page: how the ingredient works, kept short.
-  Left: heading, one or two sentences and a link to the full Science page.
-  Middle: a photo if one is chosen. If not, the sucrosome drawing on a small black tile.
-  Right: up to three numbered steps (stomach, intestine, body). Each step is one block.
+  Professionals home page: how the ingredient works. A dark red panel.
+  Left: a large photo, edge to edge (optional). Right: heading, one short paragraph,
+  up to three steps with an icon (stomach, intestine, body), a link to the Science page,
+  and the list of references.
   The step text is a health claim: use only wording Sigma has approved.
+  A step can carry a reference number. It prints as a small raised number after the text
+  and points to the same number in the reference list.
 {%- endcomment -%}
-<section class="section wrap" id="{{ section.settings.anchor | handleize }}">
-  <div class="pro-how">
-    <div class="pro-how__copy">
-      <h2 class="h3">{{ section.settings.heading | escape | newline_to_br }}</h2>
-      {%- if section.settings.text != blank -%}
-        <p>{% render 'copy', text: section.settings.text %}</p>
-      {%- endif -%}
+{%- assign refs = section.settings.references | newline_to_br | split: '<br />' -%}
+<section class="section panel-wrap" id="{{ section.settings.anchor | handleize }}">
+  <div class="panel tone-wine on-dark pro-how{% if section.settings.image %} pro-how--photo{% endif %}">
+    {%- if section.settings.image -%}
+      <div class="pro-how__photo">
+        <img src="{{ section.settings.image | image_url: width: 1400 }}" alt="{{ section.settings.image.alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" loading="lazy"{% if section.settings.image.presentation.focal_point %} style="object-position: {{ section.settings.image.presentation.focal_point }}"{% endif %}>
+      </div>
+    {%- endif -%}
+    <div class="pro-how__body">
+      <div class="pro-how__copy">
+        {%- if section.settings.label != blank -%}<p class="label">{{ section.settings.label | escape }}</p>{%- endif -%}
+        <h2 class="h3">{{ section.settings.heading | escape | newline_to_br }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p>{% render 'copy', text: section.settings.text %}</p>
+        {%- endif -%}
+      </div>
+      <ol class="pro-how__steps">
+        {%- for block in section.blocks -%}
+          <li class="pro-how__step" {{ block.shopify_attributes }}>
+            {%- if block.settings.icon != 'none' -%}
+              <span class="pro-how__icon">{% render 'icon-body', icon: block.settings.icon %}</span>
+            {%- endif -%}
+            <div class="pro-how__text">
+              <p class="label">{{ forloop.index | prepend: '0' }}{% if block.settings.label != blank %} · {{ block.settings.label | escape }}{% endif %}</p>
+              <h3 class="h6">{{ block.settings.title | escape }}</h3>
+              {%- if block.settings.text != blank -%}
+                <p class="small">{% render 'copy', text: block.settings.text %}{% if block.settings.footnote != blank %}&#8288;<sup><a href="#{{ section.id }}-ref-{{ block.settings.footnote | escape }}" aria-label="{{ 'professionals.reference' | t }} {{ block.settings.footnote | escape }}">{{ block.settings.footnote | escape }}</a></sup>{% endif %}</p>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
       {%- if section.settings.link_label != blank -%}
-        <a class="link" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label | escape }} {% render 'arrow' %}</a>
+        <a class="btn btn--ghost btn--sm" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label | escape }} {% render 'arrow' %}</a>
+      {%- endif -%}
+      {%- if section.settings.references != blank -%}
+        <ol class="pro-how__refs xs">
+          {%- for ref in refs -%}
+            {%- assign line = ref | strip -%}
+            {%- if line != blank -%}<li id="{{ section.id }}-ref-{{ forloop.index }}">{% render 'copy', text: line %}</li>{%- endif -%}
+          {%- endfor -%}
+        </ol>
       {%- endif -%}
     </div>
-    {%- if section.settings.image -%}
-      <div class="pro-how__art pro-how__art--photo">
-        <img src="{{ section.settings.image | image_url: width: 800 }}" alt="{{ section.settings.image.alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" loading="lazy"{% if section.settings.image.presentation.focal_point %} style="object-position: {{ section.settings.image.presentation.focal_point }}"{% endif %}>
-      </div>
-    {%- elsif section.settings.show_diagram -%}
-      <div class="pro-how__art tone-ink">{% render 'sucrosome-diagram' %}</div>
-    {%- endif -%}
-    <ol class="pro-how__steps">
-      {%- for block in section.blocks -%}
-        <li class="pro-how__step" {{ block.shopify_attributes }}>
-          <span class="label muted">{{ forloop.index | prepend: '0' }}{% if block.settings.label != blank %} · {{ block.settings.label | escape }}{% endif %}</span>
-          <span class="strong">{{ block.settings.title | escape }}</span>
-          {%- if block.settings.text != blank -%}<span class="small">{% render 'copy', text: block.settings.text %}</span>{%- endif -%}
-        </li>
-      {%- endfor -%}
-    </ol>
   </div>
 </section>
 
@@ -40,12 +59,13 @@
   "name": "Pro: how it works",
   "settings": [
     { "type": "text", "id": "anchor", "label": "Section name for links", "default": "technology" },
+    { "type": "text", "id": "label", "label": "Small label above the heading" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "How it works." },
     { "type": "textarea", "id": "text", "label": "Text" },
-    { "type": "text", "id": "link_label", "label": "Link text", "default": "Read the science" },
-    { "type": "url", "id": "link", "label": "Link" },
-    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Shown in the middle. It is cropped to a square." },
-    { "type": "checkbox", "id": "show_diagram", "label": "Show the sucrosome drawing when there is no photo", "default": true }
+    { "type": "text", "id": "link_label", "label": "Button text", "default": "Read the science" },
+    { "type": "url", "id": "link", "label": "Button link" },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Shown large on the left, edge to edge. A dark photo works best on the dark red panel." },
+    { "type": "textarea", "id": "references", "label": "References", "info": "One reference per line. Line 1 is reference 1, line 2 is reference 2." }
   ],
   "blocks": [
     {
@@ -53,9 +73,18 @@
       "name": "Step",
       "limit": 3,
       "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "capsule", "options": [
+          { "value": "stomach", "label": "Stomach" },
+          { "value": "intestine", "label": "Intestine" },
+          { "value": "blood", "label": "Drop of blood" },
+          { "value": "cell", "label": "Red blood cell" },
+          { "value": "capsule", "label": "Capsule" },
+          { "value": "none", "label": "No icon" }
+        ] },
         { "type": "text", "id": "label", "label": "Where (for example Stomach)" },
         { "type": "text", "id": "title", "label": "Title" },
-        { "type": "textarea", "id": "text", "label": "Text", "info": "A health claim. Use only wording Sigma has approved." }
+        { "type": "textarea", "id": "text", "label": "Text", "info": "A health claim. Use only wording Sigma has approved." },
+        { "type": "text", "id": "footnote", "label": "Reference number", "info": "For example 1. It points to that line in the reference list." }
       ]
     }
   ],

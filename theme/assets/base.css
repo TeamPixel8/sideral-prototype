@@ -539,6 +539,7 @@ sup a { text-decoration: underline; text-underline-offset: 2px; }
 .tile-grid { display: grid; gap: var(--gap); }
 .tile { display: grid; gap: 12px; align-content: start; justify-items: start; padding: 24px; background: var(--white); border-radius: var(--r-lg); }
 .tile--bone { background: var(--bone); padding: 28px; }
+.tile__icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 8px; border-radius: 50%; background: var(--white); color: var(--red); }
 .tile__num { color: var(--red); }
 @media (min-width: 900px) { .tile-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
@@ -1076,9 +1077,18 @@ body.search-open { overflow: hidden; }
 .pro-jump__text .small { color: var(--on-dark); }
 .pro-jump__arrow { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .5); transition: background .2s ease, color .2s ease; }
 .pro-jump__link:hover .pro-jump__arrow { background: var(--white); color: var(--ink); }
+.pro-top__photo { overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--r-lg); }
+.pro-top__photo img { width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 1000px) {
   .pro-top { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 64px; }
   .page-hero__panel.pro-top { padding-block: 152px 56px; }
+  /* with a photo: text and photo side by side, the jump links in one row under them */
+  .pro-top--photo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 56px; }
+  .page-hero__panel.pro-top--photo { padding-block: 128px 40px; }
+  .pro-top--photo .pro-top__copy { align-content: center; }
+  .pro-top--photo .pro-top__photo { aspect-ratio: auto; height: 100%; min-height: 340px; max-height: 420px; }
+  .pro-top--photo .pro-jump { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; border-top: 0; }
+  .pro-top--photo .pro-jump li { border-top: 1px solid rgba(255, 255, 255, .28); border-bottom: 0; }
 }
 
 /* Product sheets: one card per product. On desktop the rows line up across the cards. */
@@ -1112,21 +1122,35 @@ body.search-open { overflow: hidden; }
 }
 
 /* How it works: short text, small drawing, three numbered steps. */
-.pro-how { display: grid; gap: 32px; padding-block: 8px; }
-.pro-how__copy { display: grid; gap: 16px; justify-items: start; align-content: start; }
-.pro-how__copy p { max-width: 420px; color: var(--muted); }
-.pro-how__art { display: grid; place-items: center; width: 200px; aspect-ratio: 1; padding: 20px; border-radius: var(--r-lg); }
-.pro-how__art .diagram { width: 100%; height: auto; }
-.pro-how__art--photo { padding: 0; overflow: hidden; }
-.pro-how__art--photo img { width: 100%; height: 100%; object-fit: cover; }
-.pro-how__steps { counter-reset: none; border-top: 1px solid var(--line); }
-.pro-how__step { display: grid; gap: 4px; padding-block: 18px; border-bottom: 1px solid var(--line); }
-.pro-how__step .strong { font-size: 19px; }
-.pro-how__step .small { color: var(--muted); }
-.pro-how__step .todo { justify-self: start; }
+.pro-how { display: grid; padding: 0; }
+.pro-how__photo { aspect-ratio: 4 / 3; }
+.pro-how__photo img { width: 100%; height: 100%; object-fit: cover; }
+.pro-how__body { display: grid; gap: 28px; justify-items: start; align-content: start; padding: 32px var(--panel-pad) 36px; min-width: 0; }
+.pro-how__copy { display: grid; gap: 14px; }
+.pro-how__copy .label { color: var(--on-dark); }
+.pro-how__copy > p:not(.label) { max-width: 560px; font-size: 18px; line-height: 1.5; color: var(--on-dark); }
+.pro-how__steps { display: grid; width: 100%; }
+.pro-how__step { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding-bottom: 24px; }
+.pro-how__step:last-child { padding-bottom: 0; }
+/* the thin line that joins one icon to the next */
+.pro-how__step:not(:last-child)::before { content: ""; position: absolute; left: 27px; top: 56px; bottom: 0; width: 1px; background: rgba(255, 255, 255, .28); }
+.pro-how__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+.pro-how__icon .icon-body { width: 30px; height: 30px; }
+.pro-how__text { display: grid; gap: 6px; padding-top: 4px; }
+.pro-how__text .label { color: var(--on-dark); }
+.pro-how__text .small { max-width: 520px; color: var(--on-dark); }
+.pro-how__text sup { margin-left: 2px; font-size: 11px; font-weight: 600; }
+.pro-how__text sup a { padding: 0 3px; color: var(--white); text-decoration: underline; text-underline-offset: 2px; }
+.pro-how__refs { display: grid; gap: 6px; width: 100%; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .22); padding-left: 1.4em; list-style: decimal; color: var(--on-dark); }
+.pro-how__refs li { padding-left: 4px; overflow-wrap: anywhere; }
+.pro-how__refs li:target { color: var(--white); }
 @media (min-width: 1000px) {
-  .pro-how { grid-template-columns: minmax(0, 1fr) 240px minmax(0, 1.1fr); gap: 56px; align-items: start; }
-  .pro-how__art { width: 240px; }
+  .pro-how--photo { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .pro-how__photo { aspect-ratio: auto; position: relative; min-height: 100%; }
+  .pro-how__photo img { position: absolute; inset: 0; }
+  .pro-how__body { gap: 32px; padding: 64px 56px; }
+  .pro-how:not(.pro-how--photo) .pro-how__body { padding-inline: var(--panel-pad); }
+  .pro-how__step { gap: 20px; padding-bottom: 28px; }
 }
 
 /* Professional sub-pages: the title panel is kept short (smaller heading, no ring pattern), to match the Overview page */
