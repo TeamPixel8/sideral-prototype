@@ -1,6 +1,6 @@
 {%- if section.settings.text != blank -%}
   <p class="announcement{% if section.settings.mobile_only %} announcement--mobile-only{% endif %}">
-    <span class="announcement__dot" aria-hidden="true"></span>{{ section.settings.text | escape }}
+    {{ section.settings.text | escape }}
   </p>
 {%- endif -%}
 

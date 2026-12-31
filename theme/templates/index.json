@@ -160,7 +160,6 @@
     "science": {
       "type": "science-teaser",
       "settings": {
-        "label": "Sucrosomial® Technology",
         "heading": "The iron is on the inside.",
         "text": "Sucrosomial® Iron contains iron pyrophosphate conveyed inside a phospholipid and sucrester matrix. This structure, as a whole, is known as a Sucrosome®.",
         "link_label": "See how it works",
@@ -371,7 +370,6 @@
       "type": "photo-text",
       "settings": {
         "side": "right",
-        "label": "How to take it",
         "heading": "Once a day.",
         "text": "Forte INT. is one capsule a day with water. Folic is one sachet a day, dissolved in the mouth. Gocce P is 1 mL a day for children 1 to 12.",
         "link_label": "Shop all",

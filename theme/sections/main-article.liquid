@@ -30,7 +30,7 @@
       {%- if article.tags.size > 0 %} / <a href="{{ blog.url }}/tagged/{{ article.tags.first | handleize }}">{{ article.tags.first | escape }}</a>{% endif -%}
     </nav>
     {%- if article.tags.size > 0 -%}
-      <p class="chip chip--blush"><span class="chip__dot" aria-hidden="true"></span>{{ article.tags.first | escape }}</p>
+      <p class="chip chip--blush">{{ article.tags.first | escape }}</p>
     {%- endif -%}
     <h1 class="h2">{{ article.title | escape }}</h1>
     {%- if article.excerpt != blank -%}

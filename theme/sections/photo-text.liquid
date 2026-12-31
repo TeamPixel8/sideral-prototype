@@ -13,9 +13,6 @@
       {%- endif -%}
     </div>
     <div class="photo-text__copy">
-      {%- if section.settings.label != blank -%}
-        <p class="label muted">{{ section.settings.label | escape }}</p>
-      {%- endif -%}
       <h2 class="h3">{{ section.settings.heading | escape | newline_to_br }}</h2>
       {%- if section.settings.text != blank -%}
         <p>{% render 'copy', text: section.settings.text %}</p>
@@ -35,7 +32,6 @@
     { "type": "select", "id": "side", "label": "Photo side (desktop)", "default": "left", "options": [
       { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }
     ] },
-    { "type": "text", "id": "label", "label": "Small label" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Heading" },
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "text", "id": "link_label", "label": "Link label" },

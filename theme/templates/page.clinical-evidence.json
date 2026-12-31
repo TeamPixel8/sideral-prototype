@@ -91,7 +91,6 @@
         "c1": {
           "type": "card",
           "settings": {
-            "label": "",
             "title": "Iron deficiency",
             "text": "Iron deficiency usually manifests itself as a general feeling of tiredness, fatigue, and difficulty concentrating. It can occur as a result of a poor dietary intake of iron, in cases of specific physiological conditions, such as heavy menstrual cycles or pregnancy, as well as in cases of certain diseases that decrease the absorption of iron.",
             "link_label": "Read more",
@@ -101,7 +100,6 @@
         "c2": {
           "type": "card",
           "settings": {
-            "label": "",
             "title": "Low serum iron",
             "text": "Low serum iron indicates that iron levels in the blood are below physiological levels. This may be due to: low iron intake through diet or increased demand (pregnancy, growth in children), bleeding or pathological conditions that reduce iron absorption.",
             "link_label": "Read more",
@@ -111,7 +109,6 @@
         "c3": {
           "type": "card",
           "settings": {
-            "label": "",
             "title": "Iron absorption",
             "text": "The absorption of iron occurs mainly in the intestine, specifically in the duodenum. Certain acute or chronic pathological conditions can lead to malabsorption of iron introduced through diet.",
             "link_label": "Read more",
@@ -121,7 +118,6 @@
         "c4": {
           "type": "card",
           "settings": {
-            "label": "",
             "title": "Low hemoglobin",
             "text": "Hemoglobin is a protein that plays a very important role in our body: it facilitates the transport of oxygen in the blood. Low hemoglobin occurs when blood levels of this protein are below physiological levels. Among many causes, low hemoglobin may be due to an insufficient iron intake through diet or physiological conditions (pregnancy, menstruation).",
             "link_label": "Read more",
@@ -150,7 +146,6 @@
         "c1": {
           "type": "card",
           "settings": {
-            "label": "Case study",
             "title": "[Case study title]",
             "text": "[Patient profile, what was given and the result, from Sigma]",
             "link_label": "Read the case",
@@ -160,7 +155,6 @@
         "c2": {
           "type": "card",
           "settings": {
-            "label": "Case study",
             "title": "[Case study title]",
             "text": "[Patient profile, what was given and the result, from Sigma]",
             "link_label": "Read the case",
@@ -170,7 +164,6 @@
         "c3": {
           "type": "card",
           "settings": {
-            "label": "Case study",
             "title": "[Case study title]",
             "text": "[Patient profile, what was given and the result, from Sigma]",
             "link_label": "Read the case",

@@ -130,7 +130,6 @@
           "type": "card",
           "settings": {
             "tone": "wine",
-            "label": "For pharmacists",
             "heading": "Stock SiderAL® in your pharmacy.",
             "text": "Order through McKesson, LPG Logistics or the Shoppers Drug Mart distribution centres. The order numbers are on the Pharmacy ordering page.",
             "button_label": "Pharmacy ordering",
@@ -141,7 +140,6 @@
           "type": "card",
           "settings": {
             "tone": "blush",
-            "label": "Not near you?",
             "heading": "We ship across Canada.",
             "text": "$9.99 in the GTA, $14.99 elsewhere. Free on orders over $200.",
             "button_label": "Shop SiderAL®",

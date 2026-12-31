@@ -8,9 +8,6 @@
       </div>
     {%- endif -%}
     <div class="teaser__copy">
-      {%- if section.settings.label != blank -%}
-        <p class="chip chip--white"><span class="chip__dot" aria-hidden="true"></span>{{ section.settings.label | escape }}</p>
-      {%- endif -%}
       <h2 class="h2">{{ section.settings.heading | escape }}</h2>
       {%- if section.settings.text != blank -%}
         <p class="lead">{% render 'copy', text: section.settings.text %}</p>
@@ -27,7 +24,6 @@
   "name": "Science teaser",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "A real photo works best here. It is cropped to fill the tile." },
-    { "type": "text", "id": "label", "label": "Small label", "default": "Sucrosomial® Technology" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "The iron is on the inside." },
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "text", "id": "link_label", "label": "Link label", "default": "See how it works" },

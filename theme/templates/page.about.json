@@ -20,7 +20,6 @@
           "type": "card",
           "settings": {
             "tone": "wine",
-            "label": "The technology",
             "heading": "Inside the sucrosome.",
             "text": "How Sucrosomial® iron is built and absorbed.",
             "button_label": "See the technology",
@@ -31,7 +30,6 @@
           "type": "card",
           "settings": {
             "tone": "bone",
-            "label": "Get in touch",
             "heading": "Talk to Sigma Life Sciences.",
             "text": "Monday to Friday, 9 to 5.",
             "button_label": "Contact us",

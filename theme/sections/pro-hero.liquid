@@ -1,14 +1,11 @@
 {%- comment -%}
-  Professionals home page, top panel (dark red, kept short): small label, heading, one line of text,
+  Professionals home page, top panel (dark red, kept short): heading, one line of text,
   an optional claim line, an optional photo, then up to three "jump" links to the parts of the page people come for.
   Each jump link is one block. With a photo, the jump links sit in one row under the text and photo on desktop.
 {%- endcomment -%}
 <section class="page-hero" id="overview">
   <div class="page-hero__panel tone-wine on-dark pro-top{% if section.settings.image %} pro-top--photo{% endif %}">
     <div class="pro-top__copy">
-      {%- if section.settings.label != blank -%}
-        <p class="chip chip--glass"><span class="chip__dot" aria-hidden="true"></span>{{ section.settings.label | escape }}</p>
-      {%- endif -%}
       <h1 class="h2">{{ section.settings.heading | escape | newline_to_br }}</h1>
       {%- if section.settings.text != blank -%}
         <p class="lead">{% render 'copy', text: section.settings.text %}</p>
@@ -44,7 +41,6 @@
 {
   "name": "Professionals: top panel",
   "settings": [
-    { "type": "text", "id": "label", "label": "Small label", "default": "For healthcare professionals in Canada" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Dosing, evidence and ordering for SiderAL®." },
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "textarea", "id": "claim", "label": "Claim line", "info": "Use only a claim Sigma has approved for professionals." },

@@ -8,9 +8,6 @@
   <div class="page-hero__panel tone-wine on-dark">
     <div class="hero-split">
       <div class="hero-split__copy">
-        {%- if section.settings.label != blank -%}
-          <p class="chip chip--glass"><span class="chip__dot" aria-hidden="true"></span>{{ section.settings.label | escape }}</p>
-        {%- endif -%}
         <h1 class="h1">{{ section.settings.heading | escape | newline_to_br }}</h1>
         {%- if section.settings.text != blank -%}
           <p class="lead">{% render 'copy', text: section.settings.text %}</p>
@@ -36,7 +33,6 @@
 {
   "name": "Science: top panel",
   "settings": [
-    { "type": "text", "id": "label", "label": "Small label", "default": "The science" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "How Sucrosomial® iron works." },
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "image_picker", "id": "image", "label": "Picture" },

@@ -14,7 +14,6 @@
     "dosing": {
       "type": "product-dosing",
       "settings": {
-        "label": "How to take it",
         "warning_title": "Keep out of reach of children",
         "warning_text": "There is enough iron in this package to seriously harm a child. Always read and follow the label."
       }
@@ -160,7 +159,6 @@
       "type": "photo-text",
       "settings": {
         "side": "left",
-        "label": "Made in Italy by PharmaNutra",
         "heading": "Researched since 2003.",
         "text": "PharmaNutra introduced Sucrosomial® Technology in 2010. [2003 start date to confirm with Sigma]",
         "link_label": "See the science",

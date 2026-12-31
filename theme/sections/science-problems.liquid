@@ -1,4 +1,4 @@
-{%- comment -%} Science page: heading, a short note, and up to three numbered cards. {%- endcomment -%}
+{%- comment -%} Science page: heading, a short note, and up to three cards. The text under a card title is optional. {%- endcomment -%}
 <section class="section wrap" id="{{ section.settings.anchor | handleize }}">
   <div class="section-head">
     <h2 class="h2">{{ section.settings.heading | escape }}{% if section.settings.footnote != blank %} <sup><a href="#ref-{{ section.settings.footnote | escape }}">{{ section.settings.footnote | escape }}</a></sup>{% endif %}</h2>
@@ -6,15 +6,14 @@
       <p class="section-head__note">{% render 'copy', text: section.settings.note %}</p>
     {%- endif -%}
   </div>
-  <ol class="tile-grid tile-grid--3">
+  <ul class="tile-grid tile-grid--3">
     {%- for block in section.blocks -%}
       <li class="tile" {{ block.shopify_attributes }}>
-        <span class="label tile__num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
         <h3 class="h5">{{ block.settings.title | escape }}</h3>
-        <p>{% render 'copy', text: block.settings.text %}</p>
+        {%- if block.settings.text != blank -%}<p>{% render 'copy', text: block.settings.text %}</p>{%- endif -%}
       </li>
     {%- endfor -%}
-  </ol>
+  </ul>
 </section>
 
 {% schema %}
@@ -29,7 +28,7 @@
   "blocks": [
     { "type": "problem", "name": "Card", "settings": [
       { "type": "text", "id": "title", "label": "Title", "default": "Metallic aftertaste" },
-      { "type": "textarea", "id": "text", "label": "Text", "default": "[client-approved claim]" }
+      { "type": "textarea", "id": "text", "label": "Text" }
     ] }
   ],
   "max_blocks": 3,

@@ -271,6 +271,16 @@ The shape and height of Shopify's buttons are set at the end of `assets/base.css
 | Analytics | Google tags (already on the live shop) | Add them again through the Google & YouTube app or Customer events, not in theme code |
 | Professional content behind a login | Custom work or an app | Not built |
 
+## Small labels above headings
+
+There are none. The small "eyebrow" label (a pill with a dot, or small capitals above a heading) was removed from every section, together with its setting, and the dot was removed from the announcement bar. Do not add it back: let the heading carry the section.
+
+Small text that is still there, because it does a job:
+
+- Jump links at the top of the Science page (they scroll to a section).
+- The category tag on articles ("Guides") and the tag on a product card.
+- Field labels (How many, How often), table labels (NPN, Directions), footer column titles and the small headings inside an article (In this article, Share, About the author).
+
 ## Movement (animations)
 
 All movement is in two places: the "MOTION" block at the end of `assets/base.css`, and "Movement on scroll" in `assets/theme.js`. No library.
@@ -336,7 +346,7 @@ Rule: real photos first, graphics rarely.
 - The three lab photos come from the current sideraliron.ca site. In the preview they are in `preview/media/`. On the store: upload them in Content > Files, then pick them in each section.
 - Photos are cropped to fill their tile. To choose which part stays in view, set the focal point on the photo in Content > Files. The theme reads it.
 - "One sucrosome, three stops" on the Science page: the shared "How it works" panel in red (see below). The icons come from `snippets/icon-body.liquid`: stomach, intestine, drop of blood, red blood cell, capsule. The icon is picked per step in the theme editor.
-- "Two routes through the body" on the Science page is a table (`sections/science-pathway.liquid`): the three stop names are set once in the section, each route is one block. On desktop a small dot travels along the line of stops (CSS only, off with "reduce motion"). On phones the same table is regrouped by stop.
+- `sections/science-pathway.liquid` ("Two routes", a comparison table) is no longer on the Science page. It repeated the three stops shown right below it and every cell was waiting for approved wording. The section is still in the theme and can be added back in the editor once Sigma supplies the wording.
 - Still needed: real photos of people from Sigma, to replace the stock placeholders.
 - Icons: two small sets of line icons, used sparingly. `snippets/icon-service.liquid` (truck, arrows, cross, box, pin, check) for the three service messages under the home product cards, and for a where-to-buy tile that has no logo ("Find a pharmacy"). `snippets/icon-social.liquid` for the footer social links. Each is picked from a drop-down in the theme editor; a retailer logo, once uploaded, replaces the icon in its tile.
 - Retailer logos: `preview/media/logo-shoppers-drug-mart.png` (from Wikimedia Commons) and `preview/media/logo-origins-pharmacy.png` (from originspharmacy.ca) are in the home "Where to buy" tiles. Sigma must confirm it may use both logos, and should send official files, before launch. In Shopify, upload each logo in the tile's "Logo" setting.

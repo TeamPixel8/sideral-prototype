@@ -1,5 +1,5 @@
 {%- comment -%}
-  A heading and a row of cards. Each card has an optional small label, a title, text and a link.
+  A heading and a row of cards. Each card has a title, text and a link. The cards can be numbered when they are steps in order.
   Turn on "Number the cards" for steps (01, 02, 03).
   Used on FAQ, Subscribe & Save, Iron deficiency 101 and the professional pages.
 {%- endcomment -%}
@@ -17,8 +17,6 @@
       <li class="tile{% if section.settings.style == 'bone' %} tile--bone{% endif %}" {{ block.shopify_attributes }}>
         {%- if section.settings.numbered -%}
           <span class="label tile__num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
-        {%- elsif block.settings.label != blank -%}
-          <span class="label tile__num">{% render 'copy', text: block.settings.label %}</span>
         {%- endif -%}
         <h3 class="h5">{% render 'copy', text: block.settings.title %}</h3>
         {%- if block.settings.text != blank -%}
@@ -49,7 +47,6 @@
   ],
   "blocks": [
     { "type": "card", "name": "Card", "settings": [
-      { "type": "text", "id": "label", "label": "Small label" },
       { "type": "text", "id": "title", "label": "Title", "default": "Card title" },
       { "type": "textarea", "id": "text", "label": "Text" },
       { "type": "text", "id": "link_label", "label": "Link label" },

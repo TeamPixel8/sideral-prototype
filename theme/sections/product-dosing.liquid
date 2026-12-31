@@ -17,9 +17,6 @@
   <section class="section panel-wrap">
     <div class="panel dosing on-dark">
       <div class="dosing__copy">
-        {%- if section.settings.label != blank -%}
-          <p class="chip chip--glass">{{ section.settings.label | escape }}</p>
-        {%- endif -%}
         <h2 class="h1">{{ dosing.heading | escape | newline_to_br }}</h2>
         <ol class="steps">
           {%- for step in dosing.steps -%}
@@ -51,7 +48,6 @@
 {
   "name": "Product dosing",
   "settings": [
-    { "type": "text", "id": "label", "label": "Small label", "default": "How to take it" },
     { "type": "text", "id": "warning_title", "label": "Warning title", "default": "Keep out of reach of children" },
     { "type": "textarea", "id": "warning_text", "label": "Warning text", "default": "There is enough iron in this package to seriously harm a child. Always read and follow the label." }
   ]

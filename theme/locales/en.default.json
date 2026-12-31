@@ -78,7 +78,6 @@
     "title": "We could not find that page.",
     "text": "The link may be old, or the page may have moved.",
     "button": "Back to the shop",
-    "label": "Page not found",
     "home": "Go to the home page"
   },
   "locator": {

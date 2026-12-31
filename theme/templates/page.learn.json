@@ -14,7 +14,6 @@
         "c1": {
           "type": "card",
           "settings": {
-            "label": "Topic",
             "title": "Iron deficiency",
             "text": "Iron deficiency usually manifests itself as a general feeling of tiredness, fatigue, and difficulty concentrating. It can occur as a result of a poor dietary intake of iron, in cases of specific physiological conditions, such as heavy menstrual cycles or pregnancy, as well as in cases of certain diseases that decrease the absorption of iron.",
             "link_label": "Read more",
@@ -24,7 +23,6 @@
         "c2": {
           "type": "card",
           "settings": {
-            "label": "Topic",
             "title": "Low serum iron",
             "text": "Low serum iron indicates that iron levels in the blood are below physiological levels. This may be due to: low iron intake through diet or increased demand (pregnancy, growth in children), bleeding or pathological conditions that reduce iron absorption.",
             "link_label": "Read more",
@@ -34,7 +32,6 @@
         "c3": {
           "type": "card",
           "settings": {
-            "label": "Topic",
             "title": "Iron absorption",
             "text": "The absorption of iron occurs mainly in the intestine, specifically in the duodenum. Certain acute or chronic pathological conditions can lead to malabsorption of iron introduced through diet.",
             "link_label": "Read more",
@@ -44,7 +41,6 @@
         "c4": {
           "type": "card",
           "settings": {
-            "label": "Topic",
             "title": "Low hemoglobin",
             "text": "Hemoglobin is a protein that plays a very important role in our body: it facilitates the transport of oxygen in the blood. Low hemoglobin occurs when blood levels of this protein are below physiological levels. Among many causes, low hemoglobin may be due to an insufficient iron intake through diet or physiological conditions (pregnancy, menstruation).",
             "link_label": "Read more",
@@ -80,7 +76,6 @@
           "type": "card",
           "settings": {
             "tone": "red",
-            "label": "Not sure which one?",
             "heading": "Take the iron quiz.",
             "text": "Four quick questions and we will point you to the right SiderAL®.",
             "button_label": "Start the quiz",
@@ -91,7 +86,6 @@
           "type": "card",
           "settings": {
             "tone": "blush",
-            "label": "Keep reading",
             "heading": "Guides and patient stories.",
             "text": "Articles on iron, written and reviewed for Canadian readers.",
             "button_label": "Go to the blog",

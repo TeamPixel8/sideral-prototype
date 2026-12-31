@@ -21,7 +21,6 @@
     {%- endif -%}
     <div class="how-steps__body">
       <div class="how-steps__copy">
-        {%- if section.settings.label != blank -%}<p class="label">{{ section.settings.label | escape }}</p>{%- endif -%}
         <h2 class="h3">{{ section.settings.heading | escape | newline_to_br }}</h2>
         {%- if section.settings.text != blank -%}
           <p>{% render 'copy', text: section.settings.text %}</p>
@@ -34,7 +33,6 @@
               <span class="how-steps__icon">{% render 'icon-body', icon: block.settings.icon %}</span>
             {%- endif -%}
             <div class="how-steps__text">
-              <p class="label">{{ forloop.index | prepend: '0' }}{% if block.settings.label != blank %} · {{ block.settings.label | escape }}{% endif %}</p>
               <h3 class="h6">{{ block.settings.title | escape }}</h3>
               {%- if block.settings.text != blank -%}
                 <p class="small">{% render 'copy', text: block.settings.text %}{% if block.settings.footnote != blank %}&#8288;<sup><a href="#{{ section.id }}-ref-{{ block.settings.footnote | escape }}" aria-label="{{ 'professionals.reference' | t }} {{ block.settings.footnote | escape }}">{{ block.settings.footnote | escape }}</a></sup>{% endif %}</p>
@@ -66,7 +64,6 @@
     { "type": "select", "id": "tone", "label": "Colour", "default": "red", "options": [
       { "value": "red", "label": "Red (shop pages)" }, { "value": "wine", "label": "Dark red (professional pages)" }
     ] },
-    { "type": "text", "id": "label", "label": "Small label above the heading" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "How it works." },
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "text", "id": "link_label", "label": "Button text", "default": "Read the science" },
@@ -89,7 +86,6 @@
           { "value": "capsule", "label": "Capsule" },
           { "value": "none", "label": "No icon" }
         ] },
-        { "type": "text", "id": "label", "label": "Where (for example Stomach)" },
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "textarea", "id": "text", "label": "Text", "info": "A health claim. Use only wording Sigma has approved." },
         { "type": "text", "id": "footnote", "label": "Reference number", "info": "For example 1. It points to that line in the reference list." }

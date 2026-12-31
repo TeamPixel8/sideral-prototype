@@ -20,8 +20,8 @@
         "l3": {
           "type": "link",
           "settings": {
-            "label": "The journey",
-            "anchor": "the-journey"
+            "label": "The three stops",
+            "anchor": "three-stops"
           }
         },
         "l4": {
@@ -39,7 +39,6 @@
         "l4"
       ],
       "settings": {
-        "label": "The science",
         "heading": "How Sucrosomial® iron works.",
         "text": "A plain-language tour of the technology inside every SiderAL® product, from PharmaNutra's research in Pisa."
       }
@@ -50,22 +49,22 @@
         "p1": {
           "type": "problem",
           "settings": {
-            "title": "Metallic aftertaste",
-            "text": "[client-approved claim]"
+            "title": "A metallic and unpleasant aftertaste",
+            "text": ""
           }
         },
         "p2": {
           "type": "problem",
           "settings": {
-            "title": "Stomach irritation",
-            "text": "[client-approved claim]"
+            "title": "Irritation of the gastric mucosa",
+            "text": ""
           }
         },
         "p3": {
           "type": "problem",
           "settings": {
-            "title": "Constipation",
-            "text": "[client-approved claim]"
+            "title": "Abdominal pain or constipation",
+            "text": ""
           }
         }
       },
@@ -77,8 +76,8 @@
       "settings": {
         "anchor": "the-problem",
         "heading": "Why ordinary iron can be hard to take.",
-        "footnote": "4",
-        "note": "Three things people often report with conventional iron salts. Wording and sources to be approved by Sigma."
+        "footnote": "",
+        "note": "Side-effects often associated with conventional iron supplementation. [Sigma to confirm wording and source]"
       }
     },
     "layers": {
@@ -121,49 +120,9 @@
       ],
       "settings": {
         "anchor": "the-sucrosome",
-        "label": "Inside the sucrosome",
         "heading": "Four layers, one job.",
         "text": "[client-approved claim: the layers protect the iron until it is absorbed]",
         "footnote": "2"
-      }
-    },
-    "pathway": {
-      "type": "science-pathway",
-      "blocks": {
-        "r1": {
-          "type": "route",
-          "settings": {
-            "ours": false,
-            "label": "Conventional",
-            "name": "Iron salts",
-            "stop_1_text": "[client-approved claim]",
-            "stop_2_text": "[client-approved claim]",
-            "stop_3_text": "[client-approved claim]"
-          }
-        },
-        "r2": {
-          "type": "route",
-          "settings": {
-            "ours": true,
-            "label": "SiderAL®",
-            "name": "Sucrosomial® iron",
-            "stop_1_text": "[client-approved claim]",
-            "stop_2_text": "[client-approved claim]",
-            "stop_3_text": "[client-approved claim]"
-          }
-        }
-      },
-      "block_order": [
-        "r1",
-        "r2"
-      ],
-      "settings": {
-        "anchor": "the-journey",
-        "heading": "Two routes through the body.",
-        "note": "The same three stops, side by side. Each line needs an approved claim and a source.",
-        "stop_1": "Stomach",
-        "stop_2": "Intestine",
-        "stop_3": "Bloodstream"
       }
     },
     "story": {
@@ -173,7 +132,6 @@
           "type": "step",
           "settings": {
             "icon": "stomach",
-            "label": "Stomach",
             "title": "Passes through the stomach intact.",
             "text": "Sucrosomial® Iron is able to pass through the gastric acid environment intact, thanks to the protection provided by the Sucrosomial® matrix surrounding the iron pyrophosphate.",
             "footnote": "1"
@@ -183,7 +141,6 @@
           "type": "step",
           "settings": {
             "icon": "intestine",
-            "label": "Intestine",
             "title": "Absorbed in the intestine.",
             "text": "Absorbed via multiple pathways (paracellular, and transcellular via M cells and enterocytes), mostly as intact particles. Absorption is less reliant on the DMT1 pathway and more resistant to hepcidin upregulation.",
             "footnote": "2"
@@ -193,7 +150,6 @@
           "type": "step",
           "settings": {
             "icon": "cell",
-            "label": "Body",
             "title": "Used to form haemoglobin.",
             "text": "Iron is an essential nutrient for the formation of haemoglobin contained in red blood cells, and therefore for the transport of oxygen in the blood.",
             "footnote": ""
@@ -211,7 +167,6 @@
         "text": "Sucrosomial® Iron contains iron pyrophosphate conveyed inside a phospholipid and sucrester matrix. This structure, as a whole, is known as a Sucrosome®.",
         "link_label": "",
         "link": "",
-        "label": "",
         "references": "Brilli E, Romano A, Fabiano A, Zambito Y, Di Raimondo F, Tarantino G. Sucrosomial technology is able to promote ferric iron absorption: pre-clinical and clinical evidences. Blood. 2016;128(22):3618.\nGómez-Ramírez S, Brilli E, Tarantino G, Girelli D, Muñoz M. Sucrosomial® Iron: An Updated Review of Its Clinical Efficacy for the Treatment of Iron Deficiency. Pharmaceuticals (Basel). 2023;16(6):847.",
         "tone": "red",
         "show_rings": true
@@ -315,25 +270,25 @@
         "f1": {
           "type": "reference",
           "settings": {
-            "text": "[Source for the absorption and tolerability claim, from Sigma]"
+            "text": "Brilli E, Romano A, Fabiano A, Zambito Y, Di Raimondo F, Tarantino G. Sucrosomial technology is able to promote ferric iron absorption: pre-clinical and clinical evidences. Blood. 2016;128(22):3618."
           }
         },
         "f2": {
           "type": "reference",
           "settings": {
-            "text": "[Source for how the sucrosome behaves in the stomach and intestine, from Sigma]"
+            "text": "Gómez-Ramírez S, Brilli E, Tarantino G, Girelli D, Muñoz M. Sucrosomial® Iron: An Updated Review of Its Clinical Efficacy for the Treatment of Iron Deficiency. Pharmaceuticals (Basel). 2023;16(6):847."
           }
         },
         "f3": {
           "type": "reference",
           "settings": {
-            "text": "[Giordano 2021 and Gómez-Ramírez 2023, cited on the current site: full citations from Sigma]"
+            "text": "Fabiano et al. Ex Vivo and in Vivo Study of Sucrosomial® Iron Intestinal Absorption and Bioavailability. Int J Mol Sci. 2018;19(9):2722."
           }
         },
         "f4": {
           "type": "reference",
           "settings": {
-            "text": "[Source for the common problems with conventional iron salts, from Sigma]"
+            "text": "Giordano et al. Oral high-dose sucrosomial iron vs intravenous iron in sideropenic anemia patients intolerant/refractory to iron sulfate: a multicentric randomized study. Ann Hematol. 2021;100(9):2173-2179."
           }
         }
       },
@@ -345,7 +300,7 @@
       ],
       "settings": {
         "heading": "References.",
-        "text": "Every claim on this page carries a number that points here."
+        "text": "The studies cited on sideraliron.ca."
       }
     }
   },
@@ -353,7 +308,6 @@
     "hero",
     "problems",
     "layers",
-    "pathway",
     "story",
     "timeline",
     "evidence",

@@ -35,7 +35,6 @@
         "j3"
       ],
       "settings": {
-        "label": "For healthcare professionals in Canada",
         "heading": "Dosing, evidence and ordering for SiderAL®.",
         "text": "Product facts, clinical studies and pharmacy ordering for Sucrosomial® iron, in one place.",
         "claim": "",
@@ -174,7 +173,6 @@
           "type": "step",
           "settings": {
             "icon": "stomach",
-            "label": "Stomach",
             "title": "Passes through the stomach intact.",
             "text": "Sucrosomial® Iron is able to pass through the gastric acid environment intact, thanks to the protection provided by the Sucrosomial® matrix surrounding the iron pyrophosphate.",
             "footnote": "1"
@@ -184,7 +182,6 @@
           "type": "step",
           "settings": {
             "icon": "intestine",
-            "label": "Intestine",
             "title": "Absorbed in the intestine.",
             "text": "Absorbed via multiple pathways (paracellular, and transcellular via M cells and enterocytes), mostly as intact particles. Absorption is less reliant on the DMT1 pathway and more resistant to hepcidin upregulation.",
             "footnote": "2"
@@ -194,7 +191,6 @@
           "type": "step",
           "settings": {
             "icon": "cell",
-            "label": "Body",
             "title": "Used to form haemoglobin.",
             "text": "Iron is an essential nutrient for the formation of haemoglobin contained in red blood cells, and therefore for the transport of oxygen in the blood.",
             "footnote": ""
@@ -212,7 +208,6 @@
         "text": "Sucrosomial® Iron contains iron pyrophosphate conveyed inside a phospholipid and sucrester matrix. This structure, as a whole, is known as a Sucrosome®.",
         "link_label": "Read the science",
         "link": "/pages/science",
-        "label": "Mechanism",
         "references": "Brilli E, Romano A, Fabiano A, Zambito Y, Di Raimondo F, Tarantino G. Sucrosomial technology is able to promote ferric iron absorption: pre-clinical and clinical evidences. Blood. 2016;128(22):3618.\nGómez-Ramírez S, Brilli E, Tarantino G, Girelli D, Muñoz M. Sucrosomial® Iron: An Updated Review of Its Clinical Efficacy for the Treatment of Iron Deficiency. Pharmaceuticals (Basel). 2023;16(6):847.",
         "tone": "wine",
         "show_rings": true

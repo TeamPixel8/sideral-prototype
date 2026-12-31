@@ -26,7 +26,7 @@
         {% render 'article-media', article: featured, index: 0, sizes: 1400 %}
         <div class="blog-featured__copy">
           {%- if featured.tags.size > 0 -%}
-            <p class="chip chip--blush"><span class="chip__dot" aria-hidden="true"></span>{{ featured.tags.first | escape }}</p>
+            <p class="chip chip--blush">{{ featured.tags.first | escape }}</p>
           {%- endif -%}
           <h2 class="h4"><a href="{{ featured.url }}">{{ featured.title | escape }}</a></h2>
           <p class="muted">{% render 'copy', text: featured.excerpt %}</p>
