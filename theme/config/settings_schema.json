@@ -21,6 +21,13 @@
         "id": "logo_text",
         "label": "Logo text (used when no logo image is set)",
         "default": "SiderAL®"
+      },
+      {
+        "type": "checkbox",
+        "id": "title_rings",
+        "label": "Show the ring pattern in page title panels",
+        "default": true,
+        "info": "The pattern from the SiderAL® pack, in the top right corner of the coloured panel at the top of a page. It is not used anywhere else."
       }
     ]
   },

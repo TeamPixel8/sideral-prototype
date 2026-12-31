@@ -115,11 +115,23 @@
         "heading": "Subscription questions.",
         "text": "The full terms are in the cancellation policy."
       }
+    },
+    "photo": {
+      "type": "photo-text",
+      "settings": {
+        "side": "right",
+        "label": "Subscribe & Save",
+        "heading": "One less thing\nto remember.",
+        "text": "A new box at your door before the last one runs out. Skip or cancel any time.",
+        "link_label": "Choose a product",
+        "link": "#products"
+      }
     }
   },
   "order": [
     "hero",
     "steps",
+    "photo",
     "products",
     "faq"
   ]

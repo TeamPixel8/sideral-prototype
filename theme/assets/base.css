@@ -379,14 +379,12 @@ body.menu-open { overflow: hidden; }
 .page-hero__panel { position: relative; overflow: hidden; border-radius: var(--r-xl); background: var(--red); color: var(--white); padding: 100px 20px 32px; }
 .page-hero p { max-width: 520px; margin-top: 16px; }
 @media (min-width: 1100px) { .page-hero__panel { padding: 150px 48px 64px; } }
-/* Title panel with a photo: a rounded tile under the text on phones, on the right side below the header on desktop */
-.page-hero__photo { overflow: hidden; margin-top: 28px; aspect-ratio: 16 / 10; border-radius: var(--r-lg); }
-.page-hero__photo img { width: 100%; height: 100%; object-fit: cover; }
-@media (min-width: 900px) {
-  .page-hero__panel--photo { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; min-height: 520px; }
-  .page-hero__panel--photo > :not(.page-hero__photo) { max-width: 46%; }
-  .page-hero__photo { position: absolute; inset: 112px 12px 12px auto; width: 47%; margin: 0; aspect-ratio: auto; }
-}
+/* Ring pattern from the pack. Only used in page title panels (Theme settings > Brand turns it off) */
+.halo { position: absolute; pointer-events: none; }
+.page-hero .halo { width: 620px; height: 620px; right: -160px; top: -120px; color: rgba(255, 255, 255, .26); }
+.page-hero__panel > :not(.halo) { position: relative; }
+.page-hero .tone-blush .halo { color: rgba(170, 24, 44, .2); }
+.site-pro .page-hero__panel:not(.pro-top) .halo { display: none; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 28px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .filter { min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); font-size: 14.5px; font-weight: 600; }

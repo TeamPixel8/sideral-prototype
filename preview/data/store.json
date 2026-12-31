@@ -64,16 +64,6 @@
       1600,
       1067,
       "50% 45%"
-    ],
-    "stock-pharmacy.jpg": [
-      1200,
-      1800,
-      "50% 55%"
-    ],
-    "stock-reading.jpg": [
-      1600,
-      1068,
-      "45% 40%"
     ]
   },
   "preview_settings": {
@@ -105,17 +95,11 @@
     "photo-text@product/photo": {
       "image": "photo-lab-microscope.jpg"
     },
-    "main-collection": {
-      "image": "stock-friends-walking.jpg"
-    },
-    "page-hero@page.subscribe/hero": {
+    "photo-text@collection/photo": {
       "image": "stock-doorstep.jpg"
     },
-    "page-hero@page.where-to-buy/hero": {
-      "image": "stock-pharmacy.jpg"
-    },
-    "page-hero@page.quiz/hero": {
-      "image": "stock-reading.jpg"
+    "photo-text@page.subscribe/photo": {
+      "image": "stock-friends-walking.jpg"
     }
   },
   "menus": {

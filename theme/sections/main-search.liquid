@@ -3,6 +3,7 @@
 {%- endcomment -%}
 <section class="page-hero">
   <div class="page-hero__panel tone-blush">
+    {%- if settings.title_rings -%}{% render 'halo' %}{%- endif -%}
     <h1 class="h2">{{ 'search.title' | t }}</h1>
     <form class="field-pill search-form" action="{{ routes.search_url }}" method="get" role="search">
       <label class="visually-hidden" for="search-q-{{ section.id }}">{{ 'search.label' | t }}</label>

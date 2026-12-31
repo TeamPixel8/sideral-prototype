@@ -10,7 +10,28 @@
         "quiz_label": "Take the quiz"
       }
     },
-    "newsletter": { "type": "newsletter", "settings": { "heading": "Iron, explained by doctors.", "text": "One short email a month. No spam, unsubscribe any time." } }
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Iron, explained by doctors.",
+        "text": "One short email a month. No spam, unsubscribe any time."
+      }
+    },
+    "photo": {
+      "type": "photo-text",
+      "settings": {
+        "side": "left",
+        "label": "Shipping",
+        "heading": "Delivered across Canada.",
+        "text": "Free shipping on orders over $200. Or pick it up at a pharmacy near you.",
+        "link_label": "Where to buy",
+        "link": "/pages/where-to-buy"
+      }
+    }
   },
-  "order": ["main", "newsletter"]
+  "order": [
+    "main",
+    "photo",
+    "newsletter"
+  ]
 }

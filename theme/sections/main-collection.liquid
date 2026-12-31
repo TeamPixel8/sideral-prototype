@@ -1,21 +1,17 @@
 {%- comment -%}
-  Collection page: red title panel (with an optional photo), filter buttons, product grid.
+  Collection page: red title panel, filter buttons, product grid.
   The filter buttons work in the browser. They read the "custom.audience" product metafield
   (adults or children). With a bigger catalogue, replace them with Shopify's own filters
   (Search & Discovery app).
 {%- endcomment -%}
 <section class="page-hero">
-  <div class="page-hero__panel{% if section.settings.image %} page-hero__panel--photo{% endif %}">
+  <div class="page-hero__panel">
+    {%- if settings.title_rings -%}{% render 'halo' %}{%- endif -%}
     <h1 class="h1">{{ collection.title | escape }}</h1>
     {%- if collection.description != blank -%}
       <div class="lead">{{ collection.description }}</div>
     {%- elsif section.settings.text != blank -%}
       <p class="lead">{% render 'copy', text: section.settings.text %}</p>
-    {%- endif -%}
-    {%- if section.settings.image -%}
-      <div class="page-hero__photo">
-        <img src="{{ section.settings.image | image_url: width: 1600 }}" alt="{{ section.settings.image.alt | escape }}" width="{{ section.settings.image.width }}" height="{{ section.settings.image.height }}" fetchpriority="high"{% if section.settings.image.presentation.focal_point %} style="object-position: {{ section.settings.image.presentation.focal_point }}"{% endif %}>
-      </div>
     {%- endif -%}
   </div>
 </section>
@@ -63,7 +59,6 @@
 {
   "name": "Collection",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Photo in the title panel (optional)", "info": "Sits on the right side of the panel on desktop, under the text on phones. Cropped to fit: set the focal point on the photo in Content > Files." },
     { "type": "textarea", "id": "text", "label": "Intro text (used when the collection has no description)", "default": "Every SiderAL® product, shipped across Canada." },
     { "type": "checkbox", "id": "show_quiz_card", "label": "Show the quiz card after the products", "default": true },
     { "type": "text", "id": "quiz_heading", "label": "Quiz card heading", "default": "Not sure which one?" },
